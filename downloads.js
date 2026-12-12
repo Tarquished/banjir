@@ -40,8 +40,8 @@ function downloadChapter() {
       <p>Saputra, H., Dasanto, B. D., Tarigan, S. D., Santikayasa, I. P., &amp; Darmawan, Y. (2026).
       <a href="https://doi.org/10.17632/d7j3s64vvr.3"><i lang="en">Daily Rainfall Observations from 460 Stations and Flood Event Records across West Java, Indonesia (2020-2025)</i></a>.
       Mendeley Data, versi 3, CC BY 4.0.</p>
-      <p><a href="https://open-meteo.com/">Open-Meteo</a> (Zippenfenig, 2023, <a href="https://doi.org/10.5281/zenodo.7970649">Zenodo</a>), CC BY 4.0, menyediakan kelembapan tanah historis dan prakiraan cuaca harian.</p>
-      <p>Batas kabupaten dan kota dari <a href="https://www.geoboundaries.org/">geoBoundaries IDN ADM2</a>, CC BY 4.0.</p>
+      <p><a href="https://open-meteo.com/">Open-Meteo</a> (Zippenfenig, 2023, <a href="https://doi.org/10.5281/zenodo.7970649">Zenodo</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, menyediakan kelembapan tanah historis dan prakiraan cuaca harian.</p>
+      <p>Batas kabupaten dan kota dari <a href="https://www.geoboundaries.org/">geoBoundaries IDN ADM2</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <p>Indeks banjir tahunan Kota Cimahi dari <a href="${irbi.url}">IRBI 2025 BNPB</a>.</p>
     </div></details>
     <table id="downloadTable">

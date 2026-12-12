@@ -53,33 +53,41 @@ const transitions = (() => {
       .map(id => {
         const el = $(id),
           rect = el.getBoundingClientRect();
-        return { el, rect, display: getComputedStyle(el).display };
+        const style = getComputedStyle(el);
+        return { el, rect, display: style.display, opacity: style.opacity };
       })
       .filter(({ rect }) => rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight);
   }
-  function fadeBehindMap({ el, rect, display }, duration) {
+  function fadePanel({ el, rect, display, opacity }, duration, direction = 0) {
     if (el.getClientRects().length || !el.animate) return;
     const previous = el.style.cssText;
+    active.get(el)?.cancel();
     el.inert = true;
     el.classList.add('departing');
+    el.style.setProperty('display', display, 'important');
     Object.assign(el.style, {
-      display,
       top: rect.top + 'px',
       left: rect.left + 'px',
       width: rect.width + 'px',
       height: rect.height + 'px'
     });
     const side = ['regions', 'detail', 'connection', 'modes'].includes(el.id);
+    const translate = direction ? -direction * 14 + 'px 0' : side ? '0 -14px' : '0 16px';
     const fade = el.animate(
       [
-        { opacity: 1, translate: '0 0' },
-        { opacity: 0, translate: side ? '0 -14px' : '0 16px' }
+        { opacity, translate: '0 0' },
+        { opacity: 0, translate }
       ],
-      { duration: duration * 0.74, easing: 'cubic-bezier(.32,0,.42,1)' }
+      {
+        duration: duration * (direction ? 0.32 : 0.74),
+        easing: 'cubic-bezier(.32,0,.42,1)',
+        fill: 'forwards'
+      }
     );
     const restore = () => {
       exits.delete(fade);
       fade.onfinish = fade.oncancel = null;
+      fade.cancel();
       el.inert = false;
       el.classList.remove('departing');
       el.style.cssText = previous;
@@ -87,19 +95,59 @@ const transitions = (() => {
     exits.set(fade, restore);
     fade.onfinish = fade.oncancel = restore;
   }
+  function switchSimulation(update) {
+    const direction = sim ? -1 : 1;
+    const outgoing = scrollY < 1 ? capturePanels([sim ? 'rainPanel' : 'timeline']) : [];
+    const duration = 440;
+    update();
+    for (const panel of outgoing) fadePanel(panel, duration, direction);
+    const incoming = sim ? $('rainPanel') : $('timeline');
+    play(
+      incoming,
+      [
+        { opacity: 0, translate: direction * 18 + 'px 0' },
+        { opacity: 0, offset: 0.58 },
+        { opacity: 1, translate: '0 0' }
+      ],
+      duration
+    );
+    for (const tab of $('modes').querySelectorAll('button:not([hidden])'))
+      play(
+        tab,
+        [
+          { opacity: 0, translate: direction * 10 + 'px 0' },
+          { opacity: 1, translate: '0 0' }
+        ],
+        duration
+      );
+    if (sim) {
+      reveal($('simMarker'), timings.medium, -6);
+      reveal($('simDistribution'), duration, -4);
+    }
+    for (const el of [$('connection'), state.selected ? $('detail') : $('regions')])
+      play(
+        el,
+        [
+          { opacity: 0, translate: '0 ' + -direction * 12 + 'px' },
+          { opacity: 1, translate: '0 0' }
+        ],
+        duration
+      );
+  }
   function layout(update, kind) {
     const tools = $('maptools'),
       bar = tools.getBoundingClientRect();
     const wasFocused = $('peta').classList.contains('wide');
     active.get(tools)?.cancel();
-    for (const [fade, restore] of exits) {
-      restore();
-      fade.cancel();
+    for (const restore of exits.values()) restore();
+    if (kind === 'simulation' && !wasFocused && !$('mapSlot').classList.contains('moving')) {
+      switchSimulation(update);
+      return;
     }
     const opening = kind === 'focus' && !wasFocused;
     const panels = opening
-      ? capturePanels(['modes', 'regions', 'detail', 'connection', 'footerMap', 'timeline'])
-      : kind === 'clock'
+      ? capturePanels(['modes', 'regions', 'detail', 'connection', 'timeline'])
+      : kind === 'timeline'
         ? capturePanels(['timeline'])
         : [];
     const duration = kind === 'focus' ? (opening ? 580 : 520) : timings.panel;
@@ -110,15 +158,15 @@ const transitions = (() => {
     const map = !$('peta').hidden;
     atlas.fitLayout(from, duration, bar, wasFocused);
     const moving = $('mapSlot').classList.contains('moving');
-    if (moving) for (const panel of panels) fadeBehindMap(panel, duration);
+    if (moving) for (const panel of panels) fadePanel(panel, duration);
     if (kind === 'focus') {
       const incoming = focused ? $('focusTime') : $('nav');
       play(incoming, [{ opacity: 0 }, { opacity: 0, offset: 0.24 }, { opacity: 1 }], duration);
       if (!focused) {
-        for (const id of ['modes', 'regions', 'detail', 'timeline', 'footerMap']) {
+        for (const id of ['modes', 'regions', 'detail', 'timeline']) {
           const el = $(id);
           if (el.hidden) continue;
-          const start = ['timeline', 'footerMap'].includes(id) ? '0 10px' : '0 -8px';
+          const start = id === 'timeline' ? '0 10px' : '0 -8px';
           play(
             el,
             [
@@ -141,7 +189,7 @@ const transitions = (() => {
       reveal(tools, timings.medium);
       if (!focused) reveal($('modes'), timings.medium);
     }
-    if (kind === 'clock') return;
+    if (kind === 'timeline') return;
     if (!focused) {
       reveal(state.selected ? $('detail') : $('regions'), timings.panel);
       reveal(sim ? $('rainPanel') : $('timeline'), timings.panel);
@@ -156,8 +204,7 @@ const transitions = (() => {
   function mode() {
     const modes = $('modes'),
       next = modes.querySelector('[aria-pressed=true]')?.id;
-    if (next && modes.dataset.active && modes.dataset.active !== next)
-      reveal(sim ? $('rainPanel') : $('strip'));
+    if (!sim && next && modes.dataset.active && modes.dataset.active !== next) reveal($('strip'));
     modes.dataset.active = next || '';
   }
   function focusInfo() {

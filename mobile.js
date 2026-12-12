@@ -6,7 +6,27 @@ const handset = (() => {
   );
   const split = () => root.classList.contains('split'),
     mobile = () => narrow() || split();
-  const top = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  let scrollFrame = 0;
+  function stopScroll() {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  }
+  function top() {
+    stopScroll();
+    const distance = scrollY;
+    if (distance < 1) return;
+    const duration = Math.min(540, timings.medium + distance * 0.22);
+    const start = performance.now();
+    const step = now => {
+      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const y = distance * (1 - t) ** 3 * (1 + 3 * t);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      scrollFrame = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    scrollFrame = requestAnimationFrame(step);
+  }
+  for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown'])
+    window.addEventListener(event, stopScroll, { passive: true, capture: true });
   let resizeFrame = 0,
     previousScroll = 0,
     fullHeight = innerHeight,
@@ -25,11 +45,9 @@ const handset = (() => {
       box.bottom <= innerHeight - $('nav').offsetHeight - 48;
     if (!visible) map.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
-  function insets(width, height, focus = Number(expanded())) {
-    const compact = width <= 600 || split() || getComputedStyle($('legend')).display === 'flex';
-    const normal = sim ? 30 : 12;
-    const top = split() ? 48 : normal + (Math.min(88, height * 0.23) - normal) * focus;
-    const bottom = compact ? $('legend').offsetHeight + 10 : 26;
+  function insets(height, focus = Number(expanded())) {
+    const top = split() ? 48 : 12 + (Math.min(88, height * 0.23) - 12) * focus;
+    const bottom = split() ? 42 : narrow() ? 45 : innerWidth <= 1280 ? 48 : 26;
     return { top, bottom };
   }
   function dismiss() {
@@ -37,6 +55,7 @@ const handset = (() => {
     if (document.activeElement === $('query')) $('query').blur();
   }
   function fullscreen(on) {
+    stopScroll();
     if (on) previousScroll = scrollY;
     root.classList.toggle('mapOpen', on);
     document.querySelector('header').inert = on;
@@ -101,5 +120,5 @@ const handset = (() => {
     }
   });
   $('surface').addEventListener('pointerdown', dismiss);
-  return { mobile, split, top, reveal, fit, fullscreen, insets, dismiss, placeSummary };
+  return { mobile, split, top, stopScroll, reveal, fit, fullscreen, insets, dismiss, placeSummary };
 })();

@@ -6,7 +6,6 @@ function renderSummary() {
   for (const id of ['current', 'history']) $(id).hidden = !!sim;
   for (const id of ['rainTab', 'manualTab']) $(id).hidden = !sim;
   $('modes').ariaLabel = sim ? 'Pilihan simulasi' : 'Mode peta';
-  updateStamp();
   updateBackView();
   const pending = waitingRisk();
   $('peta').classList.toggle('awaiting', pending);
@@ -336,7 +335,6 @@ async function loadWeather() {
     state.dates = dates;
     state.forecastReady = true;
     state.weatherError = false;
-    weatherReceived = Date.now();
     plotKey = '';
     if (sim) loadReference();
     if (activePage() === 'manual') prepareManual();
@@ -347,7 +345,6 @@ async function loadWeather() {
       state.forecastReady = false;
       state.forecast = {};
       state.dates = daysFrom(todayWIB());
-      weatherReceived = 0;
       if (sim) loadReference();
       if (waitingRisk()) stop();
     }
@@ -355,7 +352,6 @@ async function loadWeather() {
     clearTimeout(timer);
     state.weatherPending = false;
     state.loading = false;
-    updateStamp();
     render();
   }
 }
@@ -378,7 +374,6 @@ function layers(open) {
     handset.fit();
     layerState();
     suggestions.hidden = true;
-    sources(false);
   }
   panel.hidden = !open;
   if (open) {
@@ -452,14 +447,11 @@ $('focusTime').onclick = () =>
       timeline();
       transitions.reveal($('timeline'));
     }
-  }, 'clock');
+  }, 'timeline');
 $('expand').onclick = () => wide(!$('peta').classList.contains('wide'));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    if (!$('freshPanel').hidden) {
-      sources(false);
-      $('clock').focus();
-    } else if ($('peta').classList.contains('wide') && suggestions.hidden && $('layerMenu').hidden) {
+    if ($('peta').classList.contains('wide') && suggestions.hidden && $('layerMenu').hidden) {
       wide(false);
       $('expand').focus({ preventScroll: true });
     } else if (!suggestions.hidden) {

@@ -1,0 +1,673 @@
+{
+  "sel_non_angka_jadi_nan": 739,
+  "jumlah_hari": 2192,
+  "stasiun_total": 460,
+  "stasiun_dibuang": {
+    "Bendung Ampera": {
+      "kab": "Kab. Cirebon",
+      "missing_persen": 59.67
+    },
+    "Cimahi": {
+      "kab": "Kota Cimahi",
+      "missing_persen": 56.52
+    },
+    "Kuningan": {
+      "kab": "Kab. Kuningan",
+      "missing_persen": 53.38
+    },
+    "Buah Dua": {
+      "kab": "Kab. Sumedang",
+      "missing_persen": 46.53
+    },
+    "Karang Kendal": {
+      "kab": "Kab. Cirebon",
+      "missing_persen": 37.09
+    },
+    "Pamengkang": {
+      "kab": "Kab. Cirebon",
+      "missing_persen": 36.45
+    },
+    "Ambit": {
+      "kab": "Kab. Cirebon",
+      "missing_persen": 36.04
+    }
+  },
+  "stasiun_dipakai": 453,
+  "missing_total_sebelum_persen": 2.19,
+  "missing_total_sesudah_persen": 1.5,
+  "kab_tanpa_stasiun_valid": [
+    "Kota Cimahi"
+  ],
+  "jumlah_kab_dipakai": 26,
+  "stasiun_per_kab": {
+    "Kab. Bandung": 24,
+    "Kab. Bandung Barat": 14,
+    "Kab. Bekasi": 17,
+    "Kab. Bogor": 43,
+    "Kab. Ciamis": 13,
+    "Kab. Cianjur": 36,
+    "Kab. Cirebon": 27,
+    "Kab. Garut": 23,
+    "Kab. Indramayu": 34,
+    "Kab. Karawang": 33,
+    "Kab. Kuningan": 16,
+    "Kab. Majalengka": 27,
+    "Kab. Pangandaran": 8,
+    "Kab. Purwakarta": 15,
+    "Kab. Subang": 29,
+    "Kab. Sukabumi": 44,
+    "Kab. Sumedang": 12,
+    "Kab. Tasikmalaya": 10,
+    "Kota Bandung": 5,
+    "Kota Banjar": 2,
+    "Kota Bekasi": 4,
+    "Kota Bogor": 6,
+    "Kota Cirebon": 1,
+    "Kota Depok": 3,
+    "Kota Sukabumi": 4,
+    "Kota Tasikmalaya": 3
+  },
+  "kejadian_banjir_total": 4231,
+  "kejadian_per_tahun": {
+    "2020": 428,
+    "2021": 481,
+    "2022": 712,
+    "2023": 700,
+    "2024": 794,
+    "2025": 1116
+  },
+  "kejadian_per_kab_top10": {
+    "Kab. Karawang": 521,
+    "Kab. Bandung": 491,
+    "Kab. Bogor": 379,
+    "Kab. Bekasi": 363,
+    "Kab. Cirebon": 358,
+    "Kab. Sukabumi": 280,
+    "Kota Bekasi": 205,
+    "Kab. Garut": 177,
+    "Kab. Cianjur": 172,
+    "Kab. Ciamis": 135
+  },
+  "kab_hari_banjir_semua_27": 1358,
+  "kejadian_hilang_krn_kab_tanpa_stasiun": 79,
+  "kelembapan_tanah_kosong_baris": 0,
+  "baris_kab_hari_awal": 56992,
+  "hari_banjir_awal": 1318,
+  "proporsi_banjir_awal_persen": 2.313,
+  "baris_dibuang_nan": 1489,
+  "hari_banjir_dibuang_nan": 25,
+  "baris_final": 55503,
+  "hari_banjir_final": 1293,
+  "proporsi_banjir_final_persen": 2.33,
+  "banjir_per_bulan": {
+    "1": 122,
+    "2": 162,
+    "3": 175,
+    "4": 115,
+    "5": 110,
+    "6": 48,
+    "7": 55,
+    "8": 28,
+    "9": 30,
+    "10": 107,
+    "11": 174,
+    "12": 167
+  },
+  "fitur_mean_std_per_kelas": {
+    "ch_h0": {
+      "tidak_banjir": [
+        7.501,
+        11.793
+      ],
+      "banjir": [
+        18.746,
+        19.677
+      ]
+    },
+    "ch_h1": {
+      "tidak_banjir": [
+        7.612,
+        12.059
+      ],
+      "banjir": [
+        13.738,
+        13.897
+      ]
+    },
+    "ch_h2": {
+      "tidak_banjir": [
+        7.651,
+        12.096
+      ],
+      "banjir": [
+        12.158,
+        13.182
+      ]
+    },
+    "ch_h3": {
+      "tidak_banjir": [
+        7.651,
+        12.055
+      ],
+      "banjir": [
+        11.96,
+        14.355
+      ]
+    },
+    "akum_3": {
+      "tidak_banjir": [
+        22.763,
+        26.054
+      ],
+      "banjir": [
+        44.642,
+        31.403
+      ]
+    },
+    "akum_7": {
+      "tidak_banjir": [
+        53.493,
+        48.553
+      ],
+      "banjir": [
+        87.978,
+        49.882
+      ]
+    },
+    "akum_30": {
+      "tidak_banjir": [
+        230.871,
+        152.144
+      ],
+      "banjir": [
+        312.43,
+        134.964
+      ]
+    },
+    "kelembapan_tanah": {
+      "tidak_banjir": [
+        0.357,
+        0.105
+      ],
+      "banjir": [
+        0.415,
+        0.068
+      ]
+    },
+    "elevasi": {
+      "tidak_banjir": [
+        339.514,
+        296.274
+      ],
+      "banjir": [
+        395.982,
+        360.29
+      ]
+    },
+    "bulan": {
+      "tidak_banjir": [
+        6.616,
+        3.402
+      ],
+      "banjir": [
+        6.292,
+        3.953
+      ]
+    }
+  },
+  "fitur": [
+    "ch_h0",
+    "ch_h1",
+    "ch_h2",
+    "ch_h3",
+    "akum_3",
+    "akum_7",
+    "akum_30",
+    "kelembapan_tanah",
+    "elevasi",
+    "bulan"
+  ],
+  "split": {
+    "latih": {
+      "periode": "2020-2023",
+      "baris": 36708,
+      "hari_banjir": 751,
+      "persen": 2.05
+    },
+    "validasi": {
+      "periode": "2024",
+      "baris": 9305,
+      "hari_banjir": 254,
+      "persen": 2.73
+    },
+    "uji": {
+      "periode": "2025",
+      "baris": 9490,
+      "hari_banjir": 288,
+      "persen": 3.03
+    }
+  },
+  "scale_pos_weight_xgb": 47.879,
+  "model": {
+    "Random Forest": {
+      "param_terbaik": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 50,
+        "n_estimators": 300
+      },
+      "cv_pr_auc_mean": 0.09769938679982593,
+      "cv_pr_auc_std": 0.012984075858173133,
+      "ambang": {
+        "mean": 0.6513120711380521,
+        "std": 0.01652575483184729
+      },
+      "validasi": {
+        "presisi": {
+          "mean": 0.12104818920902585,
+          "std": 0.005309450796597882
+        },
+        "recall": {
+          "mean": 0.3,
+          "std": 0.031789967304230476
+        },
+        "f1": {
+          "mean": 0.17186334448431037,
+          "std": 0.002439823363480366
+        },
+        "pr_auc": {
+          "mean": 0.09371547209092883,
+          "std": 0.0008046261857016132
+        }
+      },
+      "uji": {
+        "presisi": {
+          "mean": 0.08835786828493897,
+          "std": 0.0007656700868193665
+        },
+        "recall": {
+          "mean": 0.23680555555555555,
+          "std": 0.02919558751330266
+        },
+        "f1": {
+          "mean": 0.12841264096067984,
+          "std": 0.005038509697899349
+        },
+        "pr_auc": {
+          "mean": 0.07391309025094271,
+          "std": 0.0005698423792709185
+        },
+        "akurasi": {
+          "mean": 0.9027397260273974,
+          "std": 0.007700963705202715
+        },
+        "tp": {
+          "mean": 68.2,
+          "std": 8.408329203831164
+        },
+        "fp": {
+          "mean": 703.2,
+          "std": 81.47514958562519
+        },
+        "fn": {
+          "mean": 219.8,
+          "std": 8.408329203831162
+        }
+      },
+      "uji_ambang_0_5": {
+        "presisi": {
+          "mean": 0.0680436125742945,
+          "std": 0.000918227559520156
+        },
+        "recall": {
+          "mean": 0.45138888888888884,
+          "std": 0.00347222222222221
+        },
+        "f1": {
+          "mean": 0.11825798705976998,
+          "std": 0.001405156983338008
+        },
+        "akurasi": {
+          "mean": 0.7957007376185459,
+          "std": 0.0028813597017010267
+        },
+        "tp": {
+          "mean": 130.0,
+          "std": 1.0
+        },
+        "fp": {
+          "mean": 1780.8,
+          "std": 27.70739973364516
+        },
+        "fn": {
+          "mean": 158.0,
+          "std": 1.0
+        }
+      },
+      "uji_seed0": {
+        "presisi": 0.08854166666666667,
+        "recall": 0.2361111111111111,
+        "f1": 0.12878787878787878,
+        "pr_auc": 0.07319063578738094,
+        "akurasi": 0.9030558482613277,
+        "tp": 68,
+        "fp": 700,
+        "fn": 220,
+        "tn": 8502
+      },
+      "ambang_seed0": 0.652112514642261,
+      "feature_importance_seed0": {
+        "ch_h0": 0.212,
+        "akum_3": 0.1864,
+        "kelembapan_tanah": 0.1339,
+        "akum_7": 0.1261,
+        "akum_30": 0.0862,
+        "elevasi": 0.0702,
+        "ch_h1": 0.0617,
+        "ch_h2": 0.0474,
+        "ch_h3": 0.0432,
+        "bulan": 0.033
+      }
+    },
+    "XGBoost": {
+      "param_terbaik": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "n_estimators": 200,
+        "subsample": 0.8
+      },
+      "cv_pr_auc_mean": 0.09494563569594475,
+      "cv_pr_auc_std": 0.023730325021111828,
+      "ambang": {
+        "mean": 0.7173881769180298,
+        "std": 0.017642318529056872
+      },
+      "validasi": {
+        "presisi": {
+          "mean": 0.1396050012426413,
+          "std": 0.008944995194134626
+        },
+        "recall": {
+          "mean": 0.27716535433070866,
+          "std": 0.023556339057719033
+        },
+        "f1": {
+          "mean": 0.18496807861009099,
+          "std": 0.003985306678013678
+        },
+        "pr_auc": {
+          "mean": 0.09471600725462233,
+          "std": 0.0021497374032451995
+        }
+      },
+      "uji": {
+        "presisi": {
+          "mean": 0.12513771522712247,
+          "std": 0.010568438798999413
+        },
+        "recall": {
+          "mean": 0.23194444444444445,
+          "std": 0.022287231299835022
+        },
+        "f1": {
+          "mean": 0.1616133829927923,
+          "std": 0.004707474653898065
+        },
+        "pr_auc": {
+          "mean": 0.09184196626228777,
+          "std": 0.001498925282278511
+        },
+        "akurasi": {
+          "mean": 0.9268071654373025,
+          "std": 0.008733534282213838
+        },
+        "tp": {
+          "mean": 66.8,
+          "std": 6.418722614352485
+        },
+        "fp": {
+          "mean": 473.4,
+          "std": 89.05784636964898
+        },
+        "fn": {
+          "mean": 221.2,
+          "std": 6.418722614352485
+        }
+      },
+      "uji_ambang_0_5": {
+        "presisi": {
+          "mean": 0.0765386863407127,
+          "std": 0.001276341165643249
+        },
+        "recall": {
+          "mean": 0.5680555555555555,
+          "std": 0.005810139073153282
+        },
+        "f1": {
+          "mean": 0.13489619922355822,
+          "std": 0.0019665900516946094
+        },
+        "akurasi": {
+          "mean": 0.778840885142255,
+          "std": 0.004496893563205224
+        },
+        "tp": {
+          "mean": 163.6,
+          "std": 1.6733200530681511
+        },
+        "fp": {
+          "mean": 1974.4,
+          "std": 43.638285942506954
+        },
+        "fn": {
+          "mean": 124.4,
+          "std": 1.6733200530681511
+        }
+      },
+      "uji_seed0": {
+        "presisi": 0.12432432432432433,
+        "recall": 0.23958333333333334,
+        "f1": 0.16370106761565836,
+        "pr_auc": 0.09109751140597375,
+        "akurasi": 0.9257112750263435,
+        "tp": 69,
+        "fp": 486,
+        "fn": 219,
+        "tn": 8716
+      },
+      "ambang_seed0": 0.7114161252975464,
+      "feature_importance_seed0": {
+        "ch_h0": 0.19509999454021454,
+        "akum_3": 0.19470000267028809,
+        "elevasi": 0.09889999777078629,
+        "kelembapan_tanah": 0.09610000252723694,
+        "akum_7": 0.09160000085830688,
+        "akum_30": 0.07419999688863754,
+        "bulan": 0.06539999693632126,
+        "ch_h1": 0.06310000270605087,
+        "ch_h3": 0.062199998646974564,
+        "ch_h2": 0.05849999934434891
+      }
+    }
+  },
+  "pr_auc_baseline_acak_uji": 0.0303477344573235,
+  "mcnemar_seed0": {
+    "rf_benar_xgb_salah": 90,
+    "rf_salah_xgb_benar": 305,
+    "metode": "chi-square, koreksi kontinuitas",
+    "statistik": 115.93924050632911,
+    "p_value": 4.900837405092725e-27
+  },
+  "mcnemar_per_seed": [
+    {
+      "rf_benar_xgb_salah": 90,
+      "rf_salah_xgb_benar": 305,
+      "metode": "chi-square, koreksi kontinuitas",
+      "statistik": 115.93924050632911,
+      "p_value": 4.900837405092725e-27
+    },
+    {
+      "rf_benar_xgb_salah": 143,
+      "rf_salah_xgb_benar": 237,
+      "metode": "chi-square, koreksi kontinuitas",
+      "statistik": 22.760526315789473,
+      "p_value": 1.8349627207571897e-06
+    },
+    {
+      "rf_benar_xgb_salah": 68,
+      "rf_salah_xgb_benar": 391,
+      "metode": "chi-square, koreksi kontinuitas",
+      "statistik": 225.89106753812635,
+      "p_value": 4.6931745245545906e-51
+    },
+    {
+      "rf_benar_xgb_salah": 135,
+      "rf_salah_xgb_benar": 220,
+      "metode": "chi-square, koreksi kontinuitas",
+      "statistik": 19.876056338028167,
+      "p_value": 8.262876088734219e-06
+    },
+    {
+      "rf_benar_xgb_salah": 59,
+      "rf_salah_xgb_benar": 484,
+      "metode": "chi-square, koreksi kontinuitas",
+      "statistik": 331.0791896869245,
+      "p_value": 5.5942200986487084e-74
+    }
+  ],
+  "model_terpilih": "XGBoost",
+  "uji_per_kab_model_terpilih": {
+    "Kab. Bandung": {
+      "hari_banjir": 23,
+      "terdeteksi": 18,
+      "alarm_palsu": 108
+    },
+    "Kab. Bandung Barat": {
+      "hari_banjir": 5,
+      "terdeteksi": 1,
+      "alarm_palsu": 2
+    },
+    "Kab. Bekasi": {
+      "hari_banjir": 15,
+      "terdeteksi": 1,
+      "alarm_palsu": 10
+    },
+    "Kab. Bogor": {
+      "hari_banjir": 31,
+      "terdeteksi": 12,
+      "alarm_palsu": 47
+    },
+    "Kab. Ciamis": {
+      "hari_banjir": 14,
+      "terdeteksi": 4,
+      "alarm_palsu": 16
+    },
+    "Kab. Cianjur": {
+      "hari_banjir": 13,
+      "terdeteksi": 3,
+      "alarm_palsu": 24
+    },
+    "Kab. Cirebon": {
+      "hari_banjir": 17,
+      "terdeteksi": 5,
+      "alarm_palsu": 32
+    },
+    "Kab. Garut": {
+      "hari_banjir": 12,
+      "terdeteksi": 3,
+      "alarm_palsu": 56
+    },
+    "Kab. Indramayu": {
+      "hari_banjir": 9,
+      "terdeteksi": 0,
+      "alarm_palsu": 4
+    },
+    "Kab. Karawang": {
+      "hari_banjir": 44,
+      "terdeteksi": 9,
+      "alarm_palsu": 7
+    },
+    "Kab. Kuningan": {
+      "hari_banjir": 5,
+      "terdeteksi": 0,
+      "alarm_palsu": 17
+    },
+    "Kab. Majalengka": {
+      "hari_banjir": 7,
+      "terdeteksi": 0,
+      "alarm_palsu": 16
+    },
+    "Kab. Pangandaran": {
+      "hari_banjir": 6,
+      "terdeteksi": 1,
+      "alarm_palsu": 8
+    },
+    "Kab. Purwakarta": {
+      "hari_banjir": 4,
+      "terdeteksi": 1,
+      "alarm_palsu": 9
+    },
+    "Kab. Subang": {
+      "hari_banjir": 14,
+      "terdeteksi": 0,
+      "alarm_palsu": 1
+    },
+    "Kab. Sukabumi": {
+      "hari_banjir": 22,
+      "terdeteksi": 6,
+      "alarm_palsu": 39
+    },
+    "Kab. Sumedang": {
+      "hari_banjir": 5,
+      "terdeteksi": 2,
+      "alarm_palsu": 48
+    },
+    "Kab. Tasikmalaya": {
+      "hari_banjir": 3,
+      "terdeteksi": 1,
+      "alarm_palsu": 11
+    },
+    "Kota Bandung": {
+      "hari_banjir": 10,
+      "terdeteksi": 0,
+      "alarm_palsu": 1
+    },
+    "Kota Banjar": {
+      "hari_banjir": 1,
+      "terdeteksi": 0,
+      "alarm_palsu": 0
+    },
+    "Kota Bekasi": {
+      "hari_banjir": 3,
+      "terdeteksi": 1,
+      "alarm_palsu": 5
+    },
+    "Kota Bogor": {
+      "hari_banjir": 6,
+      "terdeteksi": 0,
+      "alarm_palsu": 7
+    },
+    "Kota Cirebon": {
+      "hari_banjir": 8,
+      "terdeteksi": 0,
+      "alarm_palsu": 0
+    },
+    "Kota Depok": {
+      "hari_banjir": 6,
+      "terdeteksi": 0,
+      "alarm_palsu": 8
+    },
+    "Kota Sukabumi": {
+      "hari_banjir": 4,
+      "terdeteksi": 1,
+      "alarm_palsu": 10
+    },
+    "Kota Tasikmalaya": {
+      "hari_banjir": 1,
+      "terdeteksi": 0,
+      "alarm_palsu": 0
+    }
+  }
+}

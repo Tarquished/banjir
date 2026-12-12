@@ -5,7 +5,7 @@
 #simSummary { border-bottom: 1px solid var(--line); padding-block: 8px 16px }
 #simSummary .row b { font-size: var(--lead) }
 #changeCount, #scopeNote, #rainHelp, #coverage { color: var(--sub); font-size: var(--label) }
-#rainPanel { display: grid; grid-template-columns: minmax(218px,.85fr) minmax(0,1.18fr); align-items: start; gap: var(--gutter); padding-block: 12px }
+#rainPanel { display: grid; grid-template-columns: minmax(218px,.85fr) minmax(0,1.18fr); align-items: start; gap: var(--gutter); padding-block: 8px }
 .rainContext, #rainControls { min-width: 0 }
 #rainDateRow, .rainLine, #rainScope, #simTag, .scores { align-items: center; gap: 8px }
 #rainDateRow, .rainLine, #rainScope, .scores { display: flex; flex-wrap: wrap }
@@ -13,7 +13,7 @@
 #coverage { font-size: var(--small) }
 #coverage:empty { display: none }
 #rainDate { width: auto; max-width: 100%; padding-inline: 9px; font-weight: 570; font-size: 16px }
-#rainScope { gap: 0; margin: 10px 0; padding: 3px; border-radius: 13px; background: var(--paper); flex-wrap: nowrap }
+#rainScope { gap: 0; margin: 6px 0; padding: 3px; border-radius: 13px; background: var(--paper); flex-wrap: nowrap }
 #rainScope button { font-size: var(--label); padding: 0 4px; flex: 1 }
 #rainScope button::after { display: none }
 #rainScope [aria-pressed=true] { background: white; box-shadow: var(--shadow) }
@@ -139,6 +139,25 @@
 #examples button { width: 100%; justify-content: space-between; gap: 6px; font-size: var(--label) }
 #examples button span { margin-left: auto; font-weight: 450; color: var(--sub) }
 #jumpResult { display: none }
+@media (min-width:861px) {
+  html:not(.split) #rainControls {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 8px;
+  }
+  #rainControls > :is(.rainLine,.rainTrack,#rainQuick) { grid-column: 1/-1 }
+  #rainReset { grid-column: 2 }
+  #rainError { font-size: var(--small); line-height: 1.3 }
+  #rainPanel:has(#rainScope[hidden]) .rainContext { display: none }
+  #rainPanel:has(#rainScope[hidden]) #rainEmpty { grid-column: 1/-1 }
+}
+@media (min-width:861px) and (max-width:1050px) {
+  #scopeNote, #rainHelp { line-height: 1.28 }
+  #rainScope { margin-block: 5px }
+  #rainScope #allRain { flex: 1.15 }
+}
+@media (min-width:861px) and (max-width:970px) {
+  #dateLabel { display: none }
+  #rainDate { flex: 1 }
+}
 @media (max-width:1280px) {
   #rainPanel { gap: 12px }
   #rainScope button { font-size: 14px }
@@ -196,7 +215,6 @@
   #rainQuick button { font-size: 14px }
   #simSummary { padding-top: 0 }
   #peta.simulating #connection { order: 4 }
-  #peta.simulating #footerMap { order: 6 }
   .rainColumn .numberPreview { font-size: 15px }
   .dailyEditor .row span { margin-top: 0 }
   #comparison h3 { margin-top: 8px }

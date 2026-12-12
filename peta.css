@@ -1,7 +1,7 @@
 #peta {
   display: grid; height: calc(100dvh - var(--header)); min-height: 560px;
   grid-template-columns: minmax(0,1fr) var(--side);
-  grid-template-rows: 62px auto minmax(0,1fr) auto auto;
+  grid-template-rows: 62px auto minmax(0,1fr) 196px;
 }
 #peta > * { min-width: 0 }
 #maptools, #modes { display: flex; background: var(--surface); border-bottom: 1px solid var(--line) }
@@ -17,15 +17,15 @@
 #modes { grid-area: 1/2; border-left: 1px solid var(--line); padding-inline: var(--gutter); gap: 24px }
 #modes button { padding-inline: 4px; border-radius: 0 }
 #connection { grid-area: 2/2; border-left: 1px solid var(--line) }
-#regions, #detail { grid-area: 3/2/6; min-height: 0; border-left: 1px solid var(--line) }
+#regions, #detail { grid-area: 3/2/5; min-height: 0; border-left: 1px solid var(--line) }
 #regions { display: flex; flex-direction: column }
 #peta.selected #regions { display: none }
 #find, #simSummary { padding: 10px var(--gutter) 0 }
 #summary, #counts { display: flex; justify-content: space-between; gap: 4px; padding-block: 8px; font-size: var(--label) }
-#sort, #clock, #restoreLayers, #syncAll, #retry, #seeWeek, .jumpTime, #tryRain, #resetTime, #exitTop, #exitSim, #rainReset, #simRetry { padding-inline: 0; color: var(--accent); font-size: var(--label) }
+#sort, #restoreLayers, #retry, #seeWeek, .jumpTime, #tryRain, #resetTime, #exitTop, #exitSim, #rainReset, #simRetry { padding-inline: 0; color: var(--accent); font-size: var(--label) }
 #listGuide, .ends { display: flex; align-items: center; justify-content: space-between; font-size: var(--small); color: var(--sub) }
 #listGuide { padding-block: 8px; border-top: 1px solid var(--line) }
-#list, #detail, #suggestions, #layerMenu, #freshPanel { overflow: auto; overscroll-behavior: contain; scroll-padding: 1px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+#list, #detail, #suggestions, #layerMenu { overflow: auto; overscroll-behavior: contain; scroll-padding: 1px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
 #list { border-top: 1px solid var(--line); padding-inline: var(--gutter) }
 [data-k] {
   width: 100%; padding: 10px 4px; gap: 10px; min-height: 54px; text-align: left;
@@ -39,7 +39,7 @@
 [data-k]:last-child { border: 0 }
 #list [data-k]:active, #suggestions [data-k]:active { scale: .988 }
 #suggestions [data-k] { font-weight: 500 }
-#suggestions, #layerMenu, #freshPanel {
+#suggestions, #layerMenu {
   position: absolute; z-index: 3; background: var(--surface);
   border: 1px solid var(--line); padding-inline: 14px; box-shadow: var(--shadow); border-radius: calc(var(--corner) + 4px);
 }
@@ -148,13 +148,19 @@
 @container (max-width: 560px) {
   .placePin { font-size: 14px; padding: 6px 10px; border-radius: 8px }
 }
-#mapright { right: 12px; bottom: 48px; border: 1px solid var(--line); border-radius: var(--corner); overflow: hidden; box-shadow: var(--shadow); background: var(--surface) }
+#mapright { right: 12px; bottom: 54px; border: 1px solid var(--line); border-radius: var(--corner); overflow: hidden; box-shadow: var(--shadow); background: var(--surface) }
 #mapright button { width: 44px; border-radius: 0 }
 #mapright button + button { border-top: 1px solid var(--line) }
 #mapScale {
-  right: 18px; bottom: 14px; height: 7px; display: flex; justify-content: center; text-align: center;
-  font-size: var(--small); font-weight: 600; white-space: nowrap;
-  border: solid currentColor; border-width: 0 2px 2px; line-height: 0
+  right: 12px; bottom: 12px; display: grid; justify-items: center; gap: 3px;
+  padding: 5px 8px 6px; border-radius: 9px; background: #ffffffed;
+  box-shadow: 0 1px 4px #16354412, inset 0 0 0 1px #16354418;
+  font-size: 12px; line-height: 1.1; font-weight: 600; white-space: nowrap;
+}
+#distanceBar {
+  height: 5px; border-radius: 2px; color: var(--accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+  background: repeating-linear-gradient(to right,currentColor 0 25%,white 25% 50%);
 }
 #legend, #tip, #simMarker, #focusInfo, #callout, #overview {
   background: var(--surface); font-size: var(--small); border: 1px solid var(--line); border-radius: var(--corner); box-shadow: var(--shadow)
@@ -184,19 +190,6 @@
   border-top-color: var(--normal); border-radius: var(--round); animation: loading 1s linear infinite
 }
 @keyframes loading { to { transform: rotate(1turn) } }
-#footerMap { grid-area: 5/1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--gutter); border-top: 1px solid var(--line) }
-#credits { font-size: 12px; text-align: right; color: var(--sub) }
-#credits a { display: inline-block; color: inherit; text-decoration: none; padding-block: 7px }
-#credits a:hover { text-decoration: underline }
-#credits span { border-left: 1px solid var(--line); margin-inline: 8px }
-#clock .icon { width: 16px }
-#freshness { flex: none; position: relative }
-#clock { color: var(--sub); font-size: var(--small) }
-#freshPanel { width: min(348px,100vw - 24px); left: 0; bottom: 100%; padding-block: 16px 4px; max-height: 62dvh }
-#freshPanel h2 { font-size: var(--lead) }
-#freshPanel p, #freshRows { font-size: var(--label); margin-top: 10px }
-#freshRows > div { display: flex; flex-wrap: wrap; column-gap: 8px; justify-content: space-between; padding-block: 6px; border-bottom: 1px solid var(--line) }
-
 #timeline, #rainPanel { grid-area: 4/1; border-top: 1px solid var(--line); padding: 8px var(--gutter) 12px }
 #timeline { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: var(--gutter) }
 #weatherGate { grid-column: 1/-1 }
@@ -324,7 +317,9 @@ details[open] > :is(.foldBody,table,dl,.scale) { animation: disclose var(--mediu
 
   #list, #detail { scrollbar-gutter: stable }
 
-  html:not(.split) #timeline { min-height: 158px }
+  html:not(.split) #peta:not(.wide) > :is(#timeline,#rainPanel) {
+    min-height: 0; overflow: auto; scrollbar-width: thin; overscroll-behavior: contain;
+  }
   #plotHead .key, #annual .key { min-height: 46px; row-gap: 0 }
   #modes { padding-top: 6px }
   #modes button { padding-bottom: 5px }
@@ -336,7 +331,7 @@ details[open] > :is(.foldBody,table,dl,.scale) { animation: disclose var(--mediu
 }
 .foldBody h3 { margin-top: 8px }
 
-html:has(#peta.selected:not([hidden])), #peta.selected, #detail, #model { overflow-anchor: none }
+html:has(#peta:not([hidden])), #detail, #model { overflow-anchor: none }
 .readingFolds {
   margin-block: 18px 10px; border: 1px solid var(--line); border-radius: 16px;
   overflow: clip; container-type: inline-size;
@@ -394,7 +389,7 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   .scoreKey { display: contents }
   .scoreKey i, #legend small i { width: 18px }
   #legend .ends { display: contents }
-  #legend .swatches { order: 1 }
+  #legend .swatches { order: 1; margin-block: 0 }
   #legend .ends > span:last-child { order: 2 }
   #peta { grid-template-columns: minmax(0,1fr) 368px }
   #timeline { gap: 12px }
@@ -416,17 +411,17 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   #detail > .row { top: 50px; padding-block: 2px }
   #detail summary { scroll-margin-top: 52px }
   #timeline, #rainPanel { order: 4 }
-  #footerMap { order: 5; border-bottom: 1px solid var(--line) }
   #connection { order: 6; border: none }
   #regions { order: 7; border: none }
   #list { overflow: visible }
   #peta:not(.wide) #regions { padding-bottom: 16px }
   #legend { padding: 6px 10px }
-  #clock { padding: 0 }
-  #credits span { margin-inline: 6px }
   #overview canvas { width: 78px }
   html:not(.split) #peta:not(.wide) #mapright { top: 12px; bottom: auto }
   html:not(.split) #peta:not(.wide) #overview { left: 0; right: auto; top: 0 }
+}
+@media (min-width:601px) and (max-width:860px) {
+  html:not(.split) #peta:not(.wide) #mapframe:has(#overview:not([hidden])) #simMarker { top: 64px }
 }
 @media (max-width:600px) {
   #maptools > button { padding: 0; width: 44px }
@@ -440,7 +435,7 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   .scoreKey i, #legend small i, .flag::before { width: 15px }
   #mapright { bottom: 74px }
   html:not(.split) #peta:not(.wide) #mapSlot { min-height: 272px }
-  #mapScale { bottom: 48px }
+  #mapScale { right: 7px; bottom: 41px; padding: 4px 6px 5px }
   #overview { display: none }
   #focusInfo { width: max-content; max-width: 100%; padding: 6px; font-size: var(--small) }
   .wide.selected #simMarker { display: none }
@@ -457,8 +452,6 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   #plotHead .key { width: 100%; justify-content: space-between }
   #annual .key { justify-content: space-between }
   .key { column-gap: 5px }
-  #footerMap { display: flex; flex-wrap: wrap; gap: 0 5px }
-  #credits { text-align: left; padding-bottom: 6px }
   [data-k] { gap: 6px }
   [data-k] .mini { width: 23px; height: 23px }
   #summary, #counts { font-size: var(--small) }
@@ -468,6 +461,9 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   #legend small i { border-radius: 2px }
   #maptools .search .icon { width: 17px }
   #layerMenu label { font-size: var(--label) }
+}
+@media (max-width:319px) {
+  #mapframe:has(#legend small) #mapScale { bottom: 64px; right: 60px }
 }
 html.mapOpen nav { display: none }
 html.mapOpen:has(#mapSlot.moving) nav { display: flex; animation: exitNav 290ms ease-in forwards }
@@ -530,13 +526,13 @@ html:not(.split) .wide #focusInfo { top: auto; bottom: 18px; border-radius: 16px
   html:not(.split) .wide #mapframe #focusInfo { left: 8px; transform: none; max-width: calc(100% - 84px) }
 }
 .wide #mapSlot { flex: 1; height: auto }
-#peta.wide :is(#modes,#regions,#connection,#detail,#footerMap),
+#peta.wide :is(#modes,#regions,#connection,#detail),
 #peta.wide:not(.revealTime) #timeline { display: none }
 .wide #rainPanel { max-height: 45dvh; overflow: auto }
-.split #peta { display: grid; height: auto; min-height: 0; grid-template-columns: 49% 51%; grid-template-rows: repeat(7,auto); align-content: start }
+.split #peta { display: grid; height: auto; min-height: 0; grid-template-columns: 49% 51%; grid-template-rows: repeat(6,auto); align-content: start }
 .split #maptools, .split #mapSlot { position: sticky; grid-column: 1; grid-row-start: 1 }
 .split #maptools { top: 0; height: 48px; align-self: start }
-.split #mapSlot { margin-top: 48px; align-self: start; grid-row-end: 8; top: 48px; height: calc(100dvh - 94px) }
+.split #mapSlot { margin-top: 48px; align-self: start; grid-row-end: 7; top: 48px; height: calc(100dvh - 94px) }
 .split #maptools > button { flex: none; padding: 0; width: 44px }
 .split #maptools > button > span, .split #simMarker, .split #overview, .split #legend > b, .split #mapScale { display: none }
 .split #legend { max-width: none; inset: auto 0 0; display: flex; gap: 6px; border-radius: 0; box-shadow: none; justify-content: center; flex-wrap: wrap; padding: 5px }
@@ -546,17 +542,15 @@ html:not(.split) .wide #focusInfo { top: auto; bottom: 18px; border-radius: 16px
 .split #mapright { display: flex; top: 0; bottom: auto; border-top: 0 }
 .split #mapright button { border-top: 0 }
 .split #mapframe #focusInfo { bottom: auto; top: 0; left: 0; transform: none; max-width: min(56%, calc(100% - 196px)) }
-.split #peta > :is(#modes,#detail,#connection,#regions,#timeline,#rainPanel,#footerMap,#focusInfo) { grid-area: auto/2 }
+.split #peta > :is(#modes,#detail,#connection,#regions,#timeline,#rainPanel,#focusInfo) { grid-area: auto/2 }
 .split #modes { padding-inline: 4px; line-height: 1.1; gap: 8px }
 .split #detail, .split #list { overflow: visible }
 .split #detail > .row { top: 0 }
-.split #timeline, .split #footerMap { display: flex; flex-wrap: wrap; gap: 0 5px }
+.split #timeline { display: flex; flex-wrap: wrap; gap: 0 5px }
 .split #player, .split #transport { display: flex; max-width: none; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: 0; border: 0 }
 .split #resetTime { white-space: nowrap; font-size: var(--small) }
 .split #resetTime svg { display: none }
 .split #when { font-size: var(--small) }
-.split #credits { text-align: left }
-.split #freshPanel { width: min(340px,47vw) }
 .split #peta.wide { height: 100dvh; overflow: auto }
 .split #peta.wide #mapSlot { height: calc(100dvh - 48px) }
 .split #peta.wide:not(.revealTime,.simulating) { grid-template-columns: 100% }

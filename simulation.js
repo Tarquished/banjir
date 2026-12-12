@@ -105,7 +105,7 @@ function simulationContext() {
       ? k
         ? 'Hanya hujan di ' + k + ' yang berubah.'
         : 'Cari nama wilayah atau ketuk peta.'
-      : 'Jumlah hujan yang sama berlaku di semua wilayah.';
+      : 'Hujan sama di tiap wilayah.';
   $('rainHelp').textContent = ready ? 'Total 3, 7, dan 30 hari ikut berubah.' : '';
   $('rainControls').hidden = !ready;
   $('rainEmpty').hidden = ready;
@@ -270,7 +270,7 @@ function enterRain(v, typing = false) {
     rainFrame = 0;
     sim.pending = null;
     $('rainReset').disabled = false;
-    $('rainError').textContent = 'Isi bilangan bulat 0 sampai 150 mm/hari. Hasil terakhir tetap tampil.';
+    $('rainError').textContent = 'Isi angka bulat dari 0 sampai 150.';
     $('rainError').hidden = false;
     $('rainNumber').setAttribute('aria-invalid', 'true');
     return;

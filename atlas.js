@@ -197,11 +197,19 @@ const atlas = (() => {
     }
     ctx.stroke();
     ctx.restore();
-    const km = scale > 950 ? 5 : scale > 390 ? 10 : scale > 215 ? 20 : 50;
-    const length = Math.round((km / 111.2) * scale);
-    const ruler = $('mapScale');
-    if (ruler.textContent !== km + ' km') ruler.textContent = km + ' km';
-    if (ruler.style.width !== length + 'px') ruler.style.width = length + 'px';
+    drawScale();
+  }
+  const distances = [500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1];
+  const distanceBar = $('distanceBar'),
+    distanceLabel = $('distanceLabel');
+  function drawScale() {
+    const pixelsPerKm = scale / 111.2;
+    const limit = Math.min(92, Math.max(64, w * 0.16));
+    const km = distances.find(d => d * pixelsPerKm <= limit) ?? 0.1;
+    const label = km < 1 ? km * 1000 + ' m' : km + ' km';
+    if (distanceLabel.textContent !== label) distanceLabel.textContent = label;
+    const width = Math.round(km * pixelsPerKm) + 'px';
+    if (distanceBar.style.width !== width) distanceBar.style.width = width;
   }
   const screen = ([x, y]) => [cx + (x - view.x) * scale, cy + (y - view.y) * scale];
   function colors() {
@@ -307,7 +315,7 @@ const atlas = (() => {
     if (!w || !h) return;
     const split = handset.split(),
       small = w <= 600 || split;
-    const { top, bottom } = handset.insets(w, h, layout?.focus);
+    const { top, bottom } = handset.insets(h, layout?.focus);
 
     const compact = split ? 1 : soften((664 - w) / 64);
     const inset = split ? 0 : 44 * compact;
@@ -494,7 +502,7 @@ const atlas = (() => {
   function refresh() {
     colors();
     const duration = pointer !== null ? timings.fast : timings.medium;
-    change = sim ? null : { start: performance.now(), duration };
+    change = { start: performance.now(), duration };
     hideTip();
   }
   function snapshot(current = false) {

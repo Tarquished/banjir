@@ -12,8 +12,8 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="tokens.css?v=1e955c9c">
   <link rel="stylesheet" href="base.css?v=b878804a">
-  <link rel="stylesheet" href="peta.css?v=6a19209b">
-  <link rel="stylesheet" href="simulasi.css?v=6437bc7d">
+  <link rel="stylesheet" href="peta.css?v=33e2f1bf">
+  <link rel="stylesheet" href="simulasi.css?v=4505ae19">
   <link rel="stylesheet" href="metode.css?v=a4a2038c">
 </head>
 <body>
@@ -69,7 +69,9 @@
         <canvas id="surface" tabindex="0" aria-label="Pilih wilayah pada peta atau dari daftar. Geser dengan tombol panah. Perbesar dengan plus dan perkecil dengan minus."></canvas>
       </div>
       <div id="placeNames" aria-hidden="true"></div>
-      <div id="mapScale" aria-hidden="true"></div>
+      <div id="mapScale" aria-hidden="true">
+        <span id="distanceLabel"></span><i id="distanceBar"></i>
+      </div>
       <div id="mapright">
         <button id="backView" data-icon="backView" title="Tampilan sebelumnya" aria-label="Kembali ke tampilan sebelumnya" hidden></button>
         <button id="plus" data-icon="plus" aria-label="Perbesar"></button>
@@ -139,18 +141,6 @@
     <div id="find"><div class="row"><h2>Wilayah</h2><button id="sort" data-icon="sort">Tertinggi</button></div><div id="summary"></div><div id="listGuide" aria-hidden="true" hidden><span>Wilayah</span><span>Peluang banjir</span></div></div>
     <div id="list"></div>
   </section>
-  <div id="footerMap">
-  <div id="freshness">
-    <button id="clock" aria-expanded="false" aria-controls="freshPanel" aria-label="Waktu pembaruan data"></button>
-    <div id="freshPanel" hidden>
-      <h2>Pembaruan data</h2>
-      <div id="freshRows" aria-live="polite"></div>
-      <p>Waktu terakhir situs menerima data, dalam WIB.</p>
-      <button id="syncAll" data-icon="retry">Perbarui data</button>
-    </div>
-  </div>
-  <div id="credits"><a href="https://www.geoboundaries.org/" rel="noopener" target="_blank">geoBoundaries</a><span aria-hidden="true"></span><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a><span aria-hidden="true"></span><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a></div>
-  </div>
 </main>
 <div id="readingPages">
   <main id="manual" class="page" hidden></main>
@@ -159,24 +149,24 @@
 <script src="data.js?v=7b7b922e"></script>
 <script src="model.js?v=3e0c273d"></script>
 <script src="calibration.js?v=b3d522aa"></script>
-<script src="ui.js?v=936fc7e0"></script>
-<script src="mobile.js?v=d49ab087"></script>
+<script src="ui.js?v=85ee2355"></script>
+<script src="mobile.js?v=94c6b4bb"></script>
 <script src="cartography.js?v=64eac1f6"></script>
 <script src="labels.js?v=8d21fcac"></script>
-<script src="atlas.js?v=aa357e19"></script>
+<script src="atlas.js?v=ec1cebb7"></script>
 <script src="outlook.js?v=0749a9be"></script>
 <script src="pages.js?v=a438d79f"></script>
-<script src="simulation.js?v=3c089273"></script>
+<script src="simulation.js?v=9c54ee8f"></script>
 <script src="landscape.js?v=06ca6e55"></script>
 <script src="summary.js?v=8dcd6851"></script>
 <script src="reading.js?v=df9af43a"></script>
 <script src="manual.js?v=6375cbdb"></script>
 <script src="timeline.js?v=94673a3f"></script>
-<script src="motion.js?v=24108fc6"></script>
-<script src="navigation.js?v=612fedb2"></script>
+<script src="motion.js?v=cec4e0e4"></script>
+<script src="navigation.js?v=67856645"></script>
 <script src="explorer.js?v=3569f696"></script>
-<script src="downloads.js?v=3fe7190c"></script>
+<script src="downloads.js?v=6432d7c2"></script>
 <script src="guide.js?v=0e38d585"></script>
-<script src="app.js?v=6350711e"></script>
+<script src="app.js?v=ab858434"></script>
 </body>
 </html>

@@ -48,7 +48,8 @@ nav a[aria-current=page]:after{content:"";position:absolute;bottom:0;left:0;righ
 .event,.station{background:#f26430;width:9px;height:9px;border-radius:50%}
 .station{background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
 canvas{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
-#surface{pointer-events:auto;touch-action:none;cursor:grab}
+/* Hanya kanvas peta yang mengambil alih gestur. Panel dan grafik tetap dapat digulir. */
+#surface{pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .compass,#tip,#legend,#mapright,#callout{position:absolute}
 .compass{top:var(--edge);right:var(--edge);width:46px;pointer-events:none}
 .compass text{fill:currentColor;font-weight:620}
@@ -159,7 +160,6 @@ dt{color:var(--sub)}dd{font-weight:600;text-align:right;margin:0}
   #layerMenu{right:var(--edge);top:60px}
   #modes{order:1;padding:0 var(--edge) 12px}
   #mapframe{order:2;height:clamp(332px,88vw,555px);border-top:1px solid var(--line)}
-  #surface{touch-action:pan-y}
   #mapright{display:flex;bottom:10px;right:10px}
   #mapright button{border-bottom:none;border-right:1px solid var(--line)}
   #mapright button:last-child{border:none}
@@ -178,7 +178,6 @@ dt{color:var(--sub)}dd{font-weight:600;text-align:right;margin:0}
   #connection,#modes,#regions,#detail,footer{border-left:none}
   #peta.wide{display:flex;overflow:auto}
   .wide #mapframe{flex:1;height:auto;min-height:270px}
-  .wide #surface{touch-action:none}
   .wide #detail{position:absolute;inset:auto 3% 12px;width:94%;max-height:46dvh;overflow:auto;z-index:8}
   .wide #credits{display:none}
 }

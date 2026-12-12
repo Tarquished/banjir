@@ -332,8 +332,6 @@ const atlas=(()=>{
     }
     const t=!change?1:soften((now-change.start)/change.duration);
     if(t===1)change=null;
-    const touch=narrow()&&!handset.split()&&!$('peta').classList.contains('wide')?'pan-y':'none';
-    if(surface.style.touchAction!==touch)surface.style.touchAction=touch;
     paint(t);if(camera||change||liveFocus)schedule();
   }
   function refresh(){colors();change=sim?null:{start:performance.now(),duration:pointer!==null?115:motion.matches?185:405};hideTip();schedule()}
@@ -406,6 +404,14 @@ const atlas=(()=>{
     const [a,b]=pinned.values();
     return {distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2};
   }
+  // Safari juga mengirim TouchEvent dan GestureEvent saat pengguna mencubit peta.
+  // Jangan cegah sentuhan awal agar ketukan, tombol, serta gulir di luar peta tetap berfungsi.
+  function reserveMapGesture(e){
+    if(e.cancelable)e.preventDefault();
+  }
+  for(const type of ['touchmove','gesturestart','gesturechange']){
+    surface.addEventListener(type,reserveMapGesture,{passive:false});
+  }
   surface.onpointerdown=e=>{
     if(e.button!==0||pinned.size>=2)return;
     hideTip();surface.setPointerCapture(e.pointerId);
@@ -427,7 +433,6 @@ const atlas=(()=>{
       if(!drag||drag.id!==e.pointerId)return;
       const dx=p.x-drag.x,dy=p.y-drag.y,dt=Math.max(7,e.timeStamp-drag.at);
       if(!drag.moved&&Math.hypot(dx,dy)<6)return;
-      if(!drag.moved&&e.pointerType==='touch'&&surface.style.touchAction==='pan-y'&&Math.abs(dy)>Math.abs(dx))return;
       drag={...p,id:e.pointerId,moved:true,at:e.timeStamp,
         vx:drag.vx*.48+.52*dx/dt,vy:drag.vy*.48+.52*dy/dt};
       surface.style.cursor='grabbing';pan(dx,dy);return;
@@ -446,7 +451,10 @@ const atlas=(()=>{
   };
   function release(e,cancel=false){
     if(!pinned.has(e.pointerId))return;
-    const hit=drag&&!drag.moved&&!pinch&&!cancel?at(e):null;
+    // Pada sapuan singkat, posisi akhir bisa berubah tanpa pointermove perantara.
+    const end=local(e);
+    const tap=drag&&!drag.moved&&!pinch&&!cancel&&Math.hypot(end.x-drag.x,end.y-drag.y)<6;
+    const hit=tap?at(e):null;
     pinned.delete(e.pointerId);
     if(drag?.moved&&!cancel&&!motion.matches&&e.timeStamp-drag.at<75){
       const momentum=Math.min(82,104/Math.max(.001,Math.hypot(drag.vx,drag.vy)));

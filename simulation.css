@@ -1,0 +1,185 @@
+/* Atlas pesisir: ruang yang sama untuk garis waktu dan percobaan hujan. */
+:root{
+  --sky:#e7f5f8;--drawing:#163e52;--roof:#327183;--wall:#fffcf1;
+  --door:#dca672;--glass:#a0d8eb;--foliage:#7fbcab;--waterline:#00679c;
+  --outside:#c7d8e0;--error:#a83721;--gap:12px
+}
+#connection{display:block;padding-block:3px 12px}
+#network,#counts,#simTag{display:flex;align-items:center;gap:8px}
+#network{min-height:44px}
+
+#simSummary{font-size:13px;color:var(--ink)}
+#simSummary b,#simTag b{color:var(--blue)}
+#simSummary .row{gap:6px}
+#counts{justify-content:space-between;padding:5px 0}
+#changeCount{margin:3px 0}
+#simSummary:has(+ #demo:not([hidden])){margin-bottom:9px}
+#simMarker{display:none;position:absolute;top:9px;left:12px;font-weight:620;font-size:12px;color:var(--blue);background:var(--paper);padding:5px 10px;border-radius:6px;pointer-events:none}
+.outside{width:13px;height:11px;background:var(--outside);border:1px solid var(--stroke)}
+#peta.simulating{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+#rainPanel{grid-area:4/1;display:grid;grid-template-columns:minmax(260px,0.95fr) minmax(315px,1.65fr);align-items:center;gap:22px;padding:13px var(--pad);border-top:1px solid var(--line);font-size:14px;min-width:0}
+.rainContext{display:grid;gap:7px}
+#simTag{display:none;justify-content:space-between}
+#rainDateRow,.rainLine{display:flex;align-items:center;gap:8px}
+#rainDateRow{font-size:13px;flex-wrap:wrap;column-gap:7px;row-gap:0}
+#rainDateRow select{height:44px;width:auto;padding:0 5px;font-weight:600}
+#demoDate{font-weight:620;font-size:18px;letter-spacing:-.025em}
+#coverage{margin-left:auto;color:var(--sub);font-size:12px}
+#scopeNote,#rainEmpty p{font-size:13px}
+#rainScope button{font-size:13px;min-height:44px}
+#rainControls,#rainEmpty{padding-left:22px;border-left:1px solid var(--line)}
+#rainControls{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.rainLine{grid-column:1/-1;font-weight:600}
+.rainLine span{font-weight:500;color:var(--sub);font-size:13px}
+#rainNumber{font-size:16px;font-weight:600;text-align:center;height:44px;padding-inline:4px;width:104px;margin-left:auto}
+#rainNumber.reference{width:172px;font-size:14px}
+#rainNumber::placeholder{opacity:1;color:var(--sub);font-size:13px}
+#rainNumber:focus::placeholder{opacity:0}
+#rainNumber::-webkit-inner-spin-button{appearance:none}
+.rainTrack{grid-column:1/-1;position:relative;margin-bottom:15px}
+#rainSlider{margin:0;height:44px;padding:0;display:block;border:none;cursor:pointer;touch-action:pan-y}
+#rainSlider.pending{opacity:.78;accent-color:var(--sub)}
+#rainSlider.pending::-webkit-slider-thumb{opacity:0}
+#rainSlider.pending::-moz-range-thumb{opacity:0}
+.rainTrack div{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);position:absolute;left:3px;right:0;top:34px;pointer-events:none}
+#rainQuick{display:grid;gap:6px}
+#rainQuick{grid-template-columns:repeat(5,minmax(44px,1fr))}
+#rainQuick button{border:1px solid var(--stroke);border-radius:6px;background:var(--paper);font-size:14px}
+#rainQuick button:hover{border-color:var(--blue);color:var(--blue)}
+#rainQuick button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:#fff}
+#rainReset,#simRetry,.backDemo,#exitSim{color:var(--blue);font-size:13px}
+#rainReset{gap:5px}
+#rainReset .icon{width:16px}
+#rainError{grid-column:1/-1;color:var(--error);font-size:13px;padding:4px 0}
+input[aria-invalid=true]{border-color:var(--error)}
+#detail .scores{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+.scores>div{display:grid;gap:3px;font-size:13px;color:var(--sub)}
+.scores>span{font-size:24px;color:var(--sub)}
+.scores>div:last-child{padding-left:8px}
+.scores .flag{font-size:18px;color:var(--ink);font-weight:620}
+.scores .flag:before{width:11px;height:11px}
+.scores small{font-size:13px}
+#detail .refNote{color:var(--blue);font-weight:600}
+#detail #simInputs{border-block:1px solid var(--line);margin:12px 0}
+#simInputs summary{color:var(--blue);font-size:14px}
+#simInputs table{margin:0;font-size:12px}
+#simInputs td,#simInputs th{padding:8px 2px}
+#simInputs .different td:last-child{background:var(--tint);font-weight:620}
+#detail #simInputs p{margin:10px 0}
+#detail .caution{font-size:13px}
+#peta.simulating.wide{grid-template-rows:1fr auto 34px}
+.wide #rainPanel{grid-area:2/1}
+.wide #simTag{display:flex}
+.wide.simulating #detail{bottom:245px}
+.wide.simulating #rainPanel{background:var(--paper)}
+:where(.seg,#rainQuick) [aria-pressed=true]:focus-visible,#play:focus-visible,.primary:focus-visible{outline:3px solid white;outline-offset:-5px}
+@media(min-width:861px) and (max-width:1290px){
+  #rainPanel{column-gap:14px;grid-template-columns:minmax(235px,0.9fr) minmax(270px,1.1fr);padding:10px 16px}
+  #rainControls,#rainEmpty{padding-left:14px}
+  #rainQuick,#rainReset{grid-column:1/-1}
+  #rainQuick{margin-top:2px}
+  #rainScope button{font-size:12px}
+  #rainReset{min-height:38px}
+  #coverage{margin:0}
+  .rainLine{font-size:13px;gap:5px}
+  #rainNumber.reference{width:145px}
+  .scores small{font-size:12px}
+  #rainDateRow{font-size:12px}
+}
+@media(min-width:861px) and (max-width:980px){
+  #rainPanel{grid-template-columns:minmax(204px,.82fr) minmax(248px,1fr);gap:10px;padding:10px}
+  #rainControls{padding-left:10px}
+  #rainDateRow{display:grid;grid-template-columns:auto 1fr}
+  #coverage{grid-column:1/-1}
+  #rainScope button{font-size:12px;padding-inline:7px}
+  #demoDate{grid-column:1/-1}
+  .rainLine label{max-width:54px}
+}
+@media(max-width:860px){
+  #rainPanel{order:3;padding:10px var(--edge);gap:12px;grid-template-columns:1fr 1.15fr;border-bottom:1px solid var(--line)}
+  #rainControls,#rainEmpty{padding-left:12px}
+  #rainQuick,#rainReset{grid-column:1/-1}
+  #simMarker{display:block}
+  #simSummary .row b{display:none}
+  #simSummary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}
+  #simSummary .row{grid-column:2;grid-row:1/3}
+  #changeCount{grid-column:1;grid-row:2;font-size:12px;margin:0}
+  #counts{max-width:340px}
+  #connection{padding:4px var(--pad) 10px}
+  #simSummary #counts{gap:4px}
+  #detail .row:first-child{position:static}
+  .wide.simulating #detail{position:static;order:5;width:100%;max-height:none;overflow:visible}
+  .wide #rainPanel{flex:none}
+  .wide #simTag{display:flex}
+  .wide #simMarker{display:none}
+  .wide.simulating #mapframe{min-height:340px}
+}
+@media(max-width:700px){
+  #rainPanel{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+  #rainControls,#rainEmpty{padding:0;border:0}
+  #rainQuick{margin-top:2px}
+  #rainDateRow{min-height:28px}
+  .rainContext{gap:4px}
+  #rainReset{margin:0 auto}
+  #rainQuick button{font-size:15px}
+  #demoDate{font-size:16px}
+  #scopeNote{font-size:12px}
+  #rainNumber.reference{width:156px}
+  #rainPanel{padding-bottom:0}
+}
+@media(max-width:590px){
+  #peta.simulating:not(.wide) #mapframe{height:clamp(330px,86vw,460px)}
+  .simulating .riskView #legend{bottom:6px}
+  .simulating .scoreKey{gap:2px}
+  .simulating #legend small{margin-top:1px}
+  .simulating #mapframe.riskView #mapright{bottom:12px}
+  #simSummary{gap:0 6px}
+  #simSummary .flag{font-size:12px}
+  #rainSlider{height:44px}
+  #rainNumber.reference{font-size:16px}
+}
+@media(max-width:420px){
+  .rainLine{font-size:13px;gap:5px}
+  #rainDateRow{font-size:12px}
+  #simSummary .flag:before{margin-right:3px}
+  #simSummary .row button{font-size:12px}
+  #rainScope button{font-size:13px}
+  #coverage{font-size:12px}
+}
+@media(max-width:359px){
+  #rainNumber.reference{width:144px}
+  #simSummary .flag{font-size:12px}
+  #simSummary .flag:before{display:none}
+  #simSummary #counts{gap:2px}
+  #rainDateRow{gap:3px}
+  #rainDateRow select{max-width:116px}
+}
+
+#rainHelp{font-size:13px;color:var(--sub)}
+#rainHelp:empty,#scopeNote:empty{display:none}
+@media(max-width:860px){
+  #rainHelp{font-size:12px}
+  #peta.simulating:not(.wide) #mapframe{height:clamp(354px,94vw,545px)}
+}
+@media(max-width:700px){
+  #rainPanel{padding-top:8px}
+  #simSummary #counts{padding:3px 0}
+}
+@media(min-width:861px) and (max-width:1290px){
+  #rainReset{min-height:44px}
+}
+
+#simCaution{font-size:12px;margin:6px 0 0;grid-column:1/-1}
+@media(max-width:860px){
+  .wide.simulating #connection{display:block}
+  .wide.simulating #exitTop{display:none}
+}
+@media(max-width:395px){
+  #list button{gap:7px}
+  .simulating #list .mini{width:24px}
+}
+
+.contextMobile{display:none}
+@media(max-width:860px){
+  #detail .contextMobile{display:block;color:var(--blue);font-weight:600}
+}

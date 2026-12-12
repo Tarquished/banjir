@@ -1,0 +1,155 @@
+/* Panel peta dan interaksi singkat */
+:root{--float-shadow:0 8px 20px rgb(0 0 0 / 9%),0 2px 7px rgb(0 0 0 / 4%);--pop:cubic-bezier(.2,.74,.22,1)}
+#maptools #layerMenu,#freshPanel,#maptools #suggestions,#maptools #locateStatus{
+  background:white;box-shadow:var(--float-shadow);border:1px solid var(--hairline);border-radius:16px
+}
+#layers{position:relative}
+#layers[aria-expanded=true]{background:#e7f6f7;border-color:#88b9c9;color:#00667b}
+#maptools #layers.changed{background:#e2f4f6;border-color:#8ebfc9;color:#00677a}
+#layers.changed .icon{fill:#9ed9de}
+#maptools #layerMenu{width:325px;max-height:min(410px,65dvh);padding:3px 8px 8px;top:calc(100% + 8px);right:0;transform-origin:75% 0}
+#layerMenu .layerDef{position:absolute;height:0;width:0;overflow:hidden}
+#layerMenu .layerHead{min-height:49px;display:flex;align-items:center;justify-content:space-between;padding-inline:10px 6px}
+.layerHead h2{font-size:17px;font-weight:650;letter-spacing:-.032em}
+#restoreLayers{font-size:13px;letter-spacing:-.012em;color:var(--action);gap:5px;padding-inline:4px;font-weight:580}
+#restoreLayers .icon{width:16px}
+#restoreLayers[aria-disabled=true]{color:var(--sub);cursor:default;font-weight:470}
+#layerMenu label{position:relative;min-height:66px;gap:12px;padding:8px 10px;cursor:pointer;border-radius:10px;line-height:1.25;font-size:15px;font-weight:590;letter-spacing:-.02em;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#layerMenu label+label:before{content:"";position:absolute;top:0;right:11px;left:74px;height:1px;background:#e7eff2}
+#layerMenu label span{min-width:0}
+#layerMenu label small{display:block;margin:4px 0 0;font-size:12px;color:var(--sub);font-weight:450;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#layerMenu label .layerArt{flex:none;width:52px;height:42px;border-radius:8px;overflow:hidden}
+#layerMenu input[role=switch]{appearance:none;position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer;touch-action:manipulation}
+#layerMenu label:has(:focus-visible){outline:2px solid var(--action);outline-offset:-2px}
+#layerMenu .toggleLine{box-sizing:border-box;width:39px;height:23px;flex:none;border-radius:13px;background:#e6edf0;border:1px solid #b4cbd4;margin-left:auto;position:relative}
+#layerMenu .toggleLine:before{content:"";width:15px;height:15px;position:absolute;top:3px;left:3px;border-radius:50%;background:#506a77}
+#layerMenu :checked~.toggleLine{background:#05788a;border-color:#05788a}
+#layerMenu :checked~.toggleLine:before{background:#fff;transform:translateX(16px) scale(1.14)}
+#layerMenu .toggleLine:after{content:"";position:absolute;left:24px;top:6px;width:4px;height:7px;transform:rotate(45deg) scale(.5);opacity:0;border:solid #05677c;border-width:0 2px 2px 0}
+#layerMenu :checked~.toggleLine:after{opacity:1;transform:rotate(45deg)}
+#layerMenu label:active{background:#eef7fa}
+#layerMenu label:not(:has(:checked)) .layerArt{filter:saturate(.72)}
+#maptools #suggestions{padding:5px}
+#maptools #suggestions button{border-radius:10px;border:none;min-height:50px}
+#freshPanel #syncAll{min-height:44px;justify-content:start}
+#peta #maptools #suggestions button:focus-visible{background:var(--tint)}
+#detail a.irbiLink,#manual a.irbiLink{
+  display:flex;width:100%;justify-content:flex-start;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:13px 0;min-height:68px;border-bottom:1px solid var(--hairline);color:var(--ink);font-size:14px;font-weight:540;text-decoration:none;line-height:1.35
+}
+.irbiLink span{display:grid;gap:3px;flex:1 1 123px}
+.irbiLink b{font-weight:600}
+.irbiLink small{font-weight:450;color:var(--sub)}
+.irbiLink strong{font-size:14px;font-weight:580;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.irbiLink .icon{width:16px;color:var(--blue)}
+#detail .coverageNote{margin-block:14px;font-size:14px}
+#manual.referenceOnly #inputs #elev~*,#manual.referenceOnly #inputs .pair:first-child label:nth-child(2),#manual.referenceOnly aside>p{display:none}
+#manual.referenceOnly #inputs .pair:first-child{grid-template-columns:1fr}
+#manual.referenceOnly #elev{font-size:14px;line-height:1.55}
+@media(hover:hover){
+  #layerMenu label:hover,#maptools #suggestions button:hover{background:#f2f8fa}
+  #restoreLayers:not([aria-disabled=true]):hover{color:var(--focus-ink)}
+  #list button:hover>.icon,#detail .jumpTime:hover>.icon:last-child{transform:translateX(2px)}
+  .irbiLink:hover .icon{transform:translate(1px,-1px)}
+}
+@media(max-width:860px){
+  #peta #maptools #layerMenu{width:min(325px,calc(100% - 2 * var(--edge)));right:var(--edge);max-height:min(390px,var(--menu-room));top:calc(100% + 3px)}
+  #peta #maptools #layerMenu label{min-height:65px}
+}
+.split #peta #maptools #layerMenu{width:min(325px,calc(100% - 16px));right:8px;top:calc(100% + 1px);max-height:calc(100dvh - var(--bar-top) - var(--toolbar) - 6px - var(--safe-bottom))}
+@media(max-width:345px),(max-height:410px){
+  #layerMenu label{gap:9px;padding:6px 7px;font-size:14px}
+  #layerMenu label .layerArt{width:41px;height:auto}
+  #layerMenu label+label:before{left:57px}
+  #layerMenu .layerHead{min-height:44px;padding-inline:7px 3px}
+  #layerMenu label small{font-size:11px;margin-top:2px}
+  #layerMenu .layerHead h2{font-size:16px}
+  #peta #maptools #layerMenu label{min-height:54px}
+  #detail a.irbiLink,#manual a.irbiLink{font-size:13px;gap:5px}
+  .irbiLink strong{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #maptools #layerMenu:not([hidden]),#freshPanel:not([hidden]),#maptools #suggestions:not([hidden]){animation:sheetIn .2s var(--pop)}
+  #maptools #suggestions{transform-origin:25% 0}
+  #freshPanel{transform-origin:90% 0}
+  #maptools #layerMenu:not([hidden]) .layerArt{animation:previewIn .26s var(--pop) backwards}
+  #maptools #layerMenu label:nth-of-type(2) .layerArt{animation-delay:28ms}
+  #maptools #layerMenu label:nth-of-type(3) .layerArt{animation-delay:56ms}
+  #layerMenu label,.toggleLine,#layers,#maptools #suggestions button{transition:background-color .16s,border-color .16s,color .16s}
+  #layerMenu .toggleLine:before{transition:transform .22s var(--pop),background-color .14s}
+  #layerMenu .toggleLine:after{transition:opacity .09s,transform .12s}
+  #layerMenu :checked~.toggleLine:after{transition-delay:90ms}
+
+  #layerMenu .layerArt{transition:filter .18s}
+  #restoreLayers .icon,#list button>.icon,#detail .jumpTime>.icon,.irbiLink .icon,#syncAll .icon{transition:transform .21s var(--pop)}
+  #restoreLayers:not([aria-disabled=true]):active .icon,#syncAll:active .icon{transform:rotate(-55deg)}
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-5px) scale(.982)}to{opacity:1;transform:none}}
+@keyframes previewIn{from{opacity:.45;transform:translateY(2px)}to{opacity:1;transform:none}}
+
+@media(forced-colors:active){
+  #layerMenu .toggleLine{display:none}
+  #layerMenu input[role=switch]{position:static;appearance:auto;opacity:1;width:21px;height:21px;flex:none}
+}
+
+#legend .annualSwatch{display:inline-block;width:16px;height:10px;background:#aeded2;border:1px solid #508c80;border-radius:2px;flex:none}
+#peta.wide #mapframe #focusInfo{bottom:max(var(--edge),12px)}
+@media(max-width:1040px){
+  html:not(.split) #peta.wide #mapframe #focusInfo{bottom:146px}
+}
+@media(min-width:861px){
+  html:not(.split) #maptools #layerMenu{left:clamp(0px,calc(100% - 490px),88px);right:auto;transform-origin:93% 0}
+}
+@media(max-width:365px){
+  #peta #maptools #layerMenu label{gap:8px;padding-inline:7px}
+  #peta #maptools #layerMenu label .layerArt{width:42px;height:auto}
+  #peta #maptools #layerMenu label+label:before{left:57px}
+}
+
+#closeLayers,#layerMenu #nameCount{display:none}
+:is(#eventCount,#stationCount) span+span{display:block;color:#486875}
+#peta .layerHead #restoreLayers{margin-left:auto}
+@media(max-width:665px) and (min-height:440px){
+  html:not(.split) #peta #maptools #layerMenu{
+    position:fixed;inset:auto 10px calc(var(--dock) + 8px);width:auto;max-width:none;max-height:min(260px,55dvh);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1px 9px;padding:2px 14px 13px;
+    border-radius:20px;transform-origin:50% 100%;box-shadow:0 5px 17px #00000018,0 1px 3px #0001
+  }
+  html:not(.split).mapOpen #peta #maptools #layerMenu{bottom:calc(var(--safe-bottom) + 8px)}
+  html:not(.split) #layerMenu .layerHead{grid-column:1/-1;padding:0;margin:0 -7px 0 0;gap:6px}
+  html:not(.split) #layerMenu .layerHead h2{font-size:17px}
+  html:not(.split) #layerMenu #closeLayers{display:flex;color:var(--sub);min-width:40px;min-height:44px}
+  html:not(.split) #layerMenu #restoreLayers{font-size:13px;min-height:44px}
+  html:not(.split) #peta #maptools #layerMenu label{display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;align-self:stretch;gap:8px;padding:0;min-width:0;background:none}
+  html:not(.split) #peta #maptools #layerMenu label:before{display:none}
+  html:not(.split) #peta #maptools #layerMenu label .layerArt{
+    width:100%;height:clamp(52px,16vw,80px);border-radius:10px;outline:2px solid transparent;
+    outline-offset:-2px;transition:outline-color 180ms,filter .2s
+  }
+  html:not(.split) #peta #maptools #layerMenu label:not(:has(:checked)) .layerArt{filter:saturate(.68) brightness(1.04)}
+  html:not(.split) #peta #maptools #layerMenu label :checked~.layerArt{outline-color:var(--blue)}
+  html:not(.split) #layerMenu label>span{font-size:13px;line-height:1.22;letter-spacing:-.023em}
+  html:not(.split) #layerMenu label:has(:checked)>span{color:var(--blue);font-weight:680}
+  html:not(.split) #layerMenu label small{font-size:11px;line-height:1.28;letter-spacing:0;margin-top:3px}
+  html:not(.split) #layerMenu #nameCount,html:not(.split) #layerMenu :is(#eventCount,#stationCount) span{display:block}
+  html:not(.split) #layerMenu :is(#eventCount,#stationCount) span+span:before{content:none}
+  html:not(.split) #layerMenu label .toggleLine{position:absolute;top:5px;right:5px;width:17px;height:17px;border:1.5px solid #486473;background:white}
+  html:not(.split) #layerMenu :checked~.toggleLine{border-color:white;background:var(--blue)}
+  html:not(.split) #layerMenu label .toggleLine:before{display:none}
+  html:not(.split) #layerMenu label .toggleLine:after{top:2px;left:5px;border-color:white}
+  html:not(.split) #layerMenu label:has(:focus-visible){outline-offset:3px}
+  html:not(.split) #peta #maptools #layerMenu:not([hidden]){animation-name:fromBottom}
+  html:not(.split) #peta #maptools #layerMenu label:active .layerArt{transform:scale(.98)}
+  html:not(.split) #peta #maptools #layerMenu label .layerArt text{font-size:13px}
+}
+@keyframes fromBottom{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+@media(max-width:359px){
+  html:not(.split) #peta #maptools #layerMenu{inset-inline:6px;padding-inline:10px;gap:3px 7px}
+  html:not(.split) #layerMenu .layerHead{gap:0}
+  html:not(.split) #layerMenu .layerHead h2{font-size:15px}
+  html:not(.split) #layerMenu #restoreLayers{font-size:12px}
+  html:not(.split) #layerMenu label>span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}

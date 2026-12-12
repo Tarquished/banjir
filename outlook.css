@@ -1,0 +1,96 @@
+/* Ringkasan dan legenda memakai nama status yang sama. */
+#listGuide{display:flex;justify-content:space-between;align-items:center;font:510 12px/1.4 var(--sans);color:var(--sub);margin-top:15px}
+#peta.daily #find{padding-bottom:9px}
+#peta.daily #list .rowChance,#suggestions .rowChance{flex:none;min-width:36px;text-align:right;font:645 15px/1.2 var(--sans);letter-spacing:-.018em;font-variant-numeric:tabular-nums}
+#peta.daily #list .flag{margin-inline:0;min-width:85px}
+#peta.daily #list button{gap:10px}
+#peta.daily #list button>span:first-of-type{flex:1;min-width:0}
+#peta.daily #list .mini{flex:none}
+#peta.daily #list button>.icon{width:13px;flex:none}
+#peta.daily #list button:has(.flag):not(:has(.rowChance)) .flag{margin-right:46px}
+#peta.daily #list button:has(.flag):not(:has(.rowChance)) .flag:after{content:none}
+#peta:not(.simulating) #modes button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+#peta:not(.simulating) #modes button svg{width:17px;height:17px}
+#peta.daily #detail .assessment,#detail .outlook{container-type:inline-size}
+#detail .valley .landscape{
+  --mist:#f1fafb;--sky:#a8ddec;--haze:#f7eabe;--cloud:#fff;--cloudDeep:#dce8ec;
+  --summit:#6695b1;--shadow:#326584;--field:#add078;--hill:#539b88;--paddy:#bdda80;
+  position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none
+}
+#detail .valley .landscape[data-sky="dry"]{--mist:#fff9e9;--sky:#b4dfef;--paddy:#e3ce74;--field:#adc369}
+#detail .valley .landscape[data-sky="medium"]{--mist:#edf7fb;--sky:#b6d6e6;--cloud:#89aebf;--cloudDeep:#6895ae;--summit:#6286a2;--paddy:#98c480;--field:#93c398}
+#detail .valley .landscape[data-sky="heavy"]{--mist:#edf4fc;--sky:#a7c4da;--cloud:#7395af;--cloudDeep:#577c9b;--summit:#607f9c;--shadow:#3f667c;--paddy:#85b797;--field:#8db591;--hill:#428788}
+#detail .outlook{container-type:inline-size}
+#detail .valley .landscape{
+  --mist:#f1fafb;--sky:#a8ddec;--haze:#f7eabe;--cloud:#fff;--cloudDeep:#dce8ec;
+  --summit:#6695b1;--shadow:#326584;--field:#add078;--hill:#539b88;--paddy:#bdda80;
+  position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none
+}
+#detail .valley .landscape[data-sky="dry"]{--mist:#fff9e9;--sky:#b4dfef;--paddy:#e3ce74;--field:#adc369}
+#detail .valley .landscape[data-sky="medium"]{--mist:#edf7fb;--sky:#b6d6e6;--cloud:#89aebf;--cloudDeep:#6895ae;--summit:#6286a2;--paddy:#98c480;--field:#93c398}
+#detail .valley .landscape[data-sky="heavy"]{--mist:#edf4fc;--sky:#a7c4da;--cloud:#7395af;--cloudDeep:#577c9b;--summit:#607f9c;--shadow:#3f667c;--paddy:#85b797;--field:#8db591;--hill:#428788}
+#detail .localRain{display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 1px;border-bottom:1px solid var(--line);color:var(--sub);font-size:14px}
+#detail .localRain .icon{color:var(--action);width:19px}
+#detail .localRain strong{font:610 15px/1.25 var(--sans);margin-left:auto;color:var(--ink)}
+#detail .outlook{padding:12px 0 15px;border-bottom:1px solid var(--line)}
+.outlookHead{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#detail .outlookHead h3{font:650 18px/1.3 var(--sans);letter-spacing:-.032em;margin:0}
+#detail .outlookHead button{font-size:13px;font-weight:535;color:var(--blue);gap:4px;min-height:44px}
+.outlookHead .icon{width:14px}
+.forecastDays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;isolation:isolate;font-variant-numeric:tabular-nums;margin-top:2px}
+.forecastDays:before{content:"";position:absolute;inset-block:0;left:calc(var(--slot) * 25%);width:25%;border:1px solid #8fc6cf;background:#f0fafb;border-radius:12px;z-index:-2;box-sizing:border-box}
+.forecastRibbon{display:block;position:absolute;top:32px;width:100%;height:37px;z-index:-1;pointer-events:none}
+#detail .forecastDays button{
+  min-width:0;padding:9px 0 10px;display:flex;align-items:center;flex-direction:column;
+  gap:0;background:transparent;line-height:1.24;border-radius:12px;color:var(--ink)
+}
+.forecastDays button span{font-size:clamp(11px,3.52cqw,14px);font-weight:525;letter-spacing:-.02em;color:#415e6b}
+.forecastDays button[aria-pressed=true] span{font-weight:665;color:#035e70}
+.forecastDays b{font-size:clamp(16px,5.1cqw,21px);font-weight:640;letter-spacing:-.035em;margin-top:48px}
+.forecastDays small{font-size:clamp(10.5px,3.45cqw,13px);margin-top:2px;font-weight:475;letter-spacing:-.02em;color:var(--sub)}
+#detail .forecastDays .noEstimate{font-size:11px;color:var(--sub);font-weight:510}
+#detail .outlookNote{font-size:14px;color:#294d5e;line-height:1.47;margin:12px 0 0;text-wrap:pretty}
+#result .manualTech summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:570;color:var(--blue);margin-block:10px}
+#result .manualTech summary:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin-right:6px}
+#result .manualTech[open] summary:after{transform:rotate(225deg)}
+#result .manualTech>strong{font-size:17px}
+@media (hover:hover){
+  #detail .forecastDays button[aria-pressed=false]:hover{background:#8bbec31a}
+  #detail .outlookHead button:hover{text-decoration:underline;text-underline-offset:3px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .landscape .cloudFar{animation:valleyDrift 10s ease-in-out alternate infinite}
+  .landscape .glints{animation:ripples 3.5s ease-in-out alternate infinite}
+  .landscape .frond{animation:sway 3.4s ease-in-out alternate infinite;transform-origin:0 0}
+  html:not(.noMotion) .landscape[data-sky=heavy] .rainStrokes path{animation-duration:.77s}
+  .landscape[data-sky=heavy] .frond{animation-duration:1.9s}
+  .forecastDays button{transition:background-color .18s ease,scale .22s var(--curve)}
+  .forecastDays button:active{scale:.97}
+  .valley .riskResult,.valley .chanceHero{animation:valleyArrival .29s var(--curve)}
+}
+@keyframes valleyDrift{to{transform:translateX(13px)}}
+@keyframes ripples{to{transform:translate(-3px,1px);opacity:.37}}
+@keyframes sway{0%{transform:rotate(-2deg)}100%{transform:rotate(3deg)}}
+@keyframes valleyArrival{from{opacity:.54;translate:0 3px}}
+@media(max-width:1100px){
+  #peta.daily #list button{gap:7px}
+  #peta.daily #list .flag{min-width:74px;font-size:12px}
+  #peta.daily #list button .rowChance{min-width:31px;font-size:14px}
+}
+@media(max-width:860px){
+  #detail .outlook{padding-block:6px 12px}
+  #peta.daily #find{padding-top:7px}
+  #peta.daily #list .flag{min-width:79px}
+}
+@media(max-width:355px),(min-width:861px) and (max-width:980px){
+  #peta.daily #list button{gap:5px}
+  #peta.daily #list .flag{min-width:67px;font-size:11px}
+  #peta.daily #list button .mini{width:22px;height:22px}
+}
+.split #peta.daily #list button{gap:6px}
+.split #peta.daily #list .flag{min-width:68px;font-size:11px}
+.split #peta.daily #list button .mini{width:22px;height:22px}
+@container (max-width:295px){
+  #detail .outlookHead h3{font-size:16px}
+  #detail .outlookHead button{font-size:12px}
+}

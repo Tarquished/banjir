@@ -1,0 +1,245 @@
+/* Interaksi layar sentuh. Pertahankan gulir asli dan ruang untuk bilah sistem. */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);--dock:0px;--toolbar:0px;--menu-room:50vh}
+#nav svg{display:none}
+html.mapOpen,html.mapOpen body{overflow:hidden;overscroll-behavior:none}
+html.mapOpen header{visibility:hidden}
+@media(max-width:860px){
+  :root:not(.split){--dock:calc(57px + var(--safe-bottom));--toolbar:calc(58px + var(--safe-top));--head:calc(54px + var(--safe-top));scroll-padding-block:var(--toolbar) var(--dock)}
+  :root.mapOpen,:root.editing{--dock:0px}
+  html:not(.split) body{padding-bottom:var(--dock)}
+  header{padding:var(--safe-top) var(--edge) 0;border:0}
+  #freshPanel{right:0;max-width:calc(100vw - var(--edge) * 2);max-height:calc(100dvh - var(--head) - var(--dock) - 10px);overflow:auto}
+  #freshness #clock{justify-content:end;gap:6px;padding:0;width:auto}
+  #freshness #clock .icon{width:17px}
+  #freshness #clock span{display:block;max-width:34vw;line-height:1.25;text-align:right;font-size:12px}
+  :root:not(.split) #nav{position:fixed;display:flex;align-items:stretch;inset:auto 0 0;gap:0;height:var(--dock);padding:0 var(--safe-right) var(--safe-bottom) var(--safe-left);border:0;border-top:1px solid var(--hairline);background:#fff;box-shadow:0 -3px 13px #00000008;z-index:30}
+  :root:not(.split) #nav a{flex:1;flex-direction:column;gap:3px;font-size:12px;font-weight:530;letter-spacing:-.012em;line-height:1.2;position:relative}
+  :root:not(.split) #nav svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none}
+  :root:not(.split) #nav [aria-current=page]{font-weight:680;color:#006d81}
+  :root:not(.split) #nav [aria-current=page] svg{fill:#dcf3f7;stroke-width:1.95}
+  :root:not(.split) #nav [aria-current=page]:after{top:-1px;bottom:auto;width:36px;margin:auto;border-radius:0 0 4px 4px}
+  html.editing:not(.split) #nav,html.mapOpen #nav{display:none}
+  #peta:not(.wide) #maptools,#peta.wide #maptools{position:sticky;top:0;padding:6px var(--edge);background:#fff;box-shadow:0 1px 0 var(--hairline);gap:7px}
+  #peta:not(.wide) #maptools{padding-top:calc(6px + var(--safe-top));margin-top:calc(-1 * var(--safe-top));top:0}
+  #peta.wide{padding-block:var(--safe-top) var(--safe-bottom);height:100vh;height:100dvh;overscroll-behavior:contain}
+  #peta.wide #maptools{top:0}
+  #peta.wide #mapframe{flex:1 0 auto}
+  #peta #maptools #query{font-size:16px;padding-right:44px}
+  #maptools :is(#query,#layers,#expand,#focusTime){border-radius:13px;border-color:#d1e1e7}
+  #maptools #query:not(:focus){background:#f3f8fa;border-color:#e4edf1}
+  #maptools #query::placeholder{font-size:14px;letter-spacing:-.018em}
+  #maptools #suggestions,#maptools #layerMenu{max-height:min(380px,var(--menu-room));scroll-padding-block:4px}
+  #maptools #suggestions,#maptools #locateStatus{width:calc(100vw - var(--edge) * 2)}
+  #maptools #suggestions button{min-height:48px}
+  #modes{min-height:44px}
+  #peta #modes button{height:44px}
+  #peta #modes.tracked:after{height:3px;border-radius:4px 4px 0 0}
+  #peta:not(.wide) #mapframe,#peta:is(.selected,.simulating):not(.wide) #mapframe{height:clamp(276px,93vw,520px);height:clamp(276px,min(93vw,44svh),520px);border-top:0}
+  #peta:not(.wide) #mapframe{border-radius:0 0 13px 13px}
+  #peta #legend{min-width:0;padding:8px 10px;line-height:1.25;border-radius:13px;left:10px;bottom:13px;font-size:12px}
+  #legend .scoreKey{gap:4px;margin-top:5px}
+  #legend .scoreKey>div{gap:6px}
+  #legend .scoreKey i{width:20px;height:8px}
+  #peta #mapframe #mapright{border-radius:13px;bottom:13px}
+  #peta #mapright button,#peta #close,#peta #sort{min-height:44px;min-width:44px}
+  #detail .row:first-child{position:static}
+  #detail .row h2{font-size:clamp(20px,5.3vw,24px);line-height:1.18}
+  #peta.selected:not(.wide) #detail .row:first-child{border-top:0}
+  #peta #detail .readingRow{min-height:48px}
+  #peta #detail .jumpTime,#peta #detail summary{min-height:46px}
+  #peta #transport button{width:44px;height:44px}
+  #peta #transport #play{width:42px;height:42px}
+  #peta #transport #resetTime{width:auto;min-width:44px;height:44px}
+  #peta #windowSize button{min-height:32px}
+  #freshness #clock{min-width:44px}
+  #peta #detail .assessment{padding-top:0}
+  #peta #plot{margin-top:6px}
+  #peta #timeline{padding-block:7px 10px}
+  #peta #find{padding-top:10px}
+  #peta #list button{min-height:60px}
+  #manual #inputs :is(input[type=number],select),#manual #inputs .rainbars input[type=number],#peta #rainNumber,#peta #rainDate{font-size:16px}
+  #manual .manualGrid aside{top:0}
+  #manual,#model{scroll-margin-top:0}
+#peta #rainQuick button{min-height:44px}
+  #peta #rainSlider{min-height:36px;touch-action:pan-y}
+  #peta #rainScope button{font-size:14px}
+  #peta #layerMenu{max-width:calc(100vw - 2 * var(--edge))}
+  #peta.wide #timeline{flex:none}
+  #peta.wide #mapframe:has(#focusInfo:not([hidden])){min-height:350px}
+  #peta.wide #focusInfo{bottom:120px}
+  #peta.wide #mapframe #focusInfo{max-width:calc(100% - 24px)}
+  #peta.wide #mapframe:not(:has(#focusInfo:not([hidden]))){min-height:285px}
+}
+@media(max-width:430px){
+  #freshness #clock span{font-size:11px;max-width:31vw}
+  #peta #modes button{font-size:14px}
+  #peta.simulating #modes button{font-size:12px}
+  #peta.wide #maptools #query::placeholder{font-size:12px}
+  #peta.wide #maptools .search .icon{display:none}
+  #peta.wide #maptools #query{padding-left:12px}
+}
+@media(max-width:359px){
+  :root{--edge:10px;--pad:12px}
+  #freshness #clock span{display:none}
+  #peta #modes button{font-size:13px}
+  #peta.simulating #modes button{font-size:12px;white-space:normal;line-height:1.15}
+  #peta #transport button{width:36px}
+  #peta #transport #play{width:38px;height:38px}
+  #peta #transport #resetTime{font-size:12px}
+  #peta #legend{left:6px;padding:6px 8px}
+  #peta #mapframe #mapright{right:6px}
+  #peta #maptools #query::placeholder{font-size:13px}
+  #peta #rainScope button{font-size:13px}
+}
+@media(max-width:315px){
+  #peta #maptools .search .icon{display:none}
+  #peta #maptools #query{padding-left:8px}
+  #peta.wide #maptools #query::placeholder{font-size:11px}
+  #peta #when{font-size:14px}
+  #peta #transport button{width:32px}
+  #peta #transport #resetTime{font-size:11px}
+  #peta #maptools{gap:4px}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:860px){
+  #nav a svg,#maptools button .icon,#peta #rainQuick button{transition:transform 170ms var(--curve)}
+  #nav a:active svg,#maptools button:active .icon,#peta #rainQuick button:active{transform:scale(.9)}
+  #nav a[aria-current=page] svg{animation:navEnter .34s var(--curve)}
+}
+@keyframes navEnter{from{transform:translateY(3px) scale(.94)}to{transform:none}}
+
+/* Layar mendatar pendek memakai kolom peta dan kolom bacaan terpisah. */
+html.split{
+  --head:calc(48px + var(--safe-top));--edge:10px;--pad:13px;--toolbar:56px;
+  --usable:calc(100vw - var(--safe-left) - var(--safe-right));
+  --side:clamp(274px,42vw,415px);--map-width:calc(var(--usable) - var(--side));
+  scroll-padding-block:calc(var(--head) + 45px) calc(6px + var(--safe-bottom))
+}
+.split body{padding-inline:var(--safe-left) var(--safe-right);padding-bottom:var(--safe-bottom);background:white}
+.split header{position:sticky;top:0;height:var(--head);padding:var(--safe-top) 12px 0;gap:8px;border-bottom:1px solid var(--line)}
+.split header .title{font-size:18px;gap:7px;white-space:nowrap}
+.split header .mark{width:25px;height:25px}
+.split #nav{position:static;display:flex;transform:none;width:auto;flex:0 1 auto;height:100%;gap:clamp(8px,2.5vw,24px);border:0}
+.split #nav a{font-size:14px}
+.split #freshness #clock{min-width:44px;width:auto;height:44px;padding:0;justify-content:center}
+.split #freshPanel{max-height:calc(100dvh - var(--head) - 8px);overflow:auto;right:0}
+.split #peta,.split #peta.wide{--bar-top:var(--head);display:flex;flex-direction:column;min-height:0;height:auto;padding-left:var(--map-width);padding-bottom:var(--safe-bottom)}
+.split #peta.wide{--bar-top:var(--safe-top);height:100dvh;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) calc(var(--safe-left) + var(--map-width));overflow:auto;scroll-padding-block:8px}
+.split #peta.wide:not(.simulating):not(.revealTime){--map-width:var(--usable)}
+.split #peta #maptools,.split #peta.wide #maptools{position:fixed;inset:var(--bar-top) auto auto var(--safe-left);height:var(--toolbar);padding:5px 9px;min-width:0;margin:0;width:var(--map-width);max-width:none;gap:6px;border-right:1px solid var(--line);box-shadow:none}
+.split #maptools :is(#expand,#layers,#focusTime){min-height:44px;min-width:44px;width:44px;padding:0}
+.split #maptools :is(#expand,#layers,#focusTime) span{display:none}
+.split #maptools #query{height:44px;font-size:16px}
+.split #maptools #query::placeholder{font-size:13px}
+.split #maptools #suggestions,.split #maptools #locateStatus{width:calc(var(--map-width) - 18px);max-height:min(345px,var(--menu-room));overflow:auto;top:49px}
+.split #maptools #layerMenu{max-height:min(340px,var(--menu-room));right:9px;top:54px}
+.split #peta:not(.wide) #mapframe,.split #peta.wide #mapframe,.split #peta:not(.wide):is(.selected,.simulating) #mapframe{
+  position:fixed;top:calc(var(--bar-top) + var(--toolbar));bottom:var(--safe-bottom);left:var(--safe-left);
+  width:var(--map-width);height:auto;min-height:0;flex:none;border:0;border-right:1px solid var(--hairline)
+}
+.split #peta #modes{order:0;position:sticky;top:var(--head);padding:0 8px;min-height:44px;border-bottom:1px solid var(--hairline);z-index:5}
+.split #peta #modes button{font-size:13px;height:44px;flex:1}
+.split #peta.simulating #modes{gap:5px}
+.split #peta.simulating #modes button{font-size:12px;letter-spacing:-.02em;line-height:1.2;white-space:normal}
+.split #peta #modes #demo{flex:1.34}
+.split #peta:not(.wide) #mapframe{border-radius:0}
+.split #peta #mapScale,.split #peta #callout{display:none}
+.split #peta #mapframe .compass{width:26px;top:7px;right:8px}
+.split #peta #overview{width:72px;height:45px;top:7px;right:43px}
+.split #peta #mapframe #mapright{display:flex;right:7px;bottom:7px;border-radius:13px}
+.split #peta #mapframe #mapright button{min-width:44px;width:44px;min-height:44px;border:0;border-right:1px solid var(--line)}
+.split #peta #mapframe #mapright button:last-child{border:0}
+.split #peta #legend{bottom:7px;left:7px;padding:6px 8px;min-width:0;font-size:12px}
+.split #peta #legend .scoreKey{font-size:12px;gap:3px;margin-top:5px}
+.split #peta #legend .scoreKey i{width:15px;height:7px}
+.split #peta #simMarker{left:7px;top:7px;font-size:12px}
+.split #peta.simulating:not(.wide) #simMarker{display:block}
+.split #peta #mapframe:has(#simMarker:not([hidden])) #overview{display:none}
+.split #peta.wide #focusInfo{bottom:62px;width:max-content;max-width:calc(100% - 18px);gap:8px;padding:6px 10px}
+.split #peta.wide #focusInfo small{font-size:12px}
+.split #peta.wide #focusInfo b{font-size:13px}
+.split #peta.wide #mapframe{min-height:0!important}
+.split #peta.wide>#focusInfo{position:static;transform:none;align-self:center;flex:none;margin:8px auto;order:1;width:calc(100% - 20px);justify-content:space-between;box-shadow:none;background:#f2f9fb;border-color:#e2eff3}
+.split #peta.wide>#focusInfo span{flex:1}
+.split #peta #annual .yearstrip button{min-width:0}
+.split #peta #timeline,.split #peta #rainPanel{order:3;flex:none;flex-direction:column;align-items:stretch;gap:7px;padding:8px 12px;min-height:0;border-block:1px solid var(--line)}
+.split #peta #timeline,.split #peta #rainPanel:not([hidden]){display:flex}
+.split #peta.wide:not(.revealTime) #timeline{display:none}
+.split #peta #timeline #player{width:100%;flex-direction:row;gap:4px;justify-content:space-between;height:auto;border:none;padding:0}
+.split #peta #timeline #strip{width:100%;flex:none}
+.split #peta #transport{display:flex;gap:0}
+.split #peta #when{font-size:16px;flex:none}
+.split #peta #transport button{width:38px;min-width:0;height:42px}
+.split #peta #transport #resetTime{font-size:12px;width:auto;margin:0;padding:0;min-height:42px;gap:4px}
+.split #peta #transport #resetTime svg{display:none}
+.split #peta #rainScope button{font-size:13px;min-width:0}
+.split #peta #rainDate{min-width:0;width:auto;max-width:141px;font-size:16px}
+.split #peta #rainNumber{font-size:16px}
+.split #peta #connection{order:4;flex:none}
+.split #peta #detail{order:5;overflow:visible}
+.split #peta.selected.daily:not(.wide) #detail{order:2}
+.split #peta #detail>.row:first-child{position:static;min-height:52px;padding:4px 0}
+.split #peta #detail h2,.split #find h2{font-size:20px}
+.split #peta #detail .readingRow{min-height:44px}
+.split #peta #regions{order:6;flex:none}
+.split #peta #list{overflow:visible}
+.split #peta #list button{font-size:14px;gap:7px;min-height:52px}
+.split #peta #find{padding:6px var(--pad) 10px}
+.split #peta #summary .flag{font-size:12px}
+.split #peta #credits{order:7;display:block;line-height:1.6;padding:9px 12px;text-align:center}
+.split #peta #credits span{display:block;height:0;font-size:0}
+.split #peta.wide #credits{display:none}
+.split #peta footer{order:8;display:block;padding:6px;text-align:center}
+.split #peta.wide footer{display:none}
+.split #manual .manualGrid aside{position:static}
+@media(max-width:805px){
+  .split #freshness #clock span{display:none}
+  .split #peta #maptools .search .icon{display:none}
+  .split #peta #maptools #query{padding-left:12px}
+  .split #peta #legend{font-size:11px;padding:6px}
+  .split #peta #legend .scoreKey{margin-top:3px}
+  .split #peta #legend .scoreKey>div{gap:4px}
+  .split #peta #mapframe #mapright:has(#backView:not([hidden])){display:grid;grid-template-columns:44px 44px}
+  .split #peta #mapframe #mapright:has(#backView:not([hidden])) button{border:1px solid var(--line)}
+  .split #peta #when{font-size:14px}
+  .split #peta #transport button{width:33px;height:38px}
+  .split #peta #transport #play{width:36px}
+  .split #peta #rainDateRow{flex-wrap:wrap;gap:4px}
+  .split #peta #rainDate{max-width:135px}
+  .split #peta #rainScope button{font-size:12px}
+}
+@media(max-width:710px){
+  .split #peta #legend>small{font-size:11px}
+}
+
+@media(min-width:666px) and (max-width:860px){
+  #peta #transport{grid-template-columns:44px 42px 44px;gap:2px}
+  #peta #timeline #player{min-width:149px}
+}
+@container (max-width:455px){
+  #peta #timeline.live #strip .key{row-gap:4px}
+  #peta #timeline.live #strip .key b{height:34px;white-space:normal;line-height:1.15}
+}
+.split #peta #detail .assessment{padding-top:0}
+.split #peta #windowSize button{min-height:32px}
+.split #peta #close{min-height:44px;min-width:44px}
+.split #peta #list .mini{width:25px}
+.split #peta #list .flag{font-size:12px}
+.split #peta.wide #mapframe:has(#focusInfo:not([hidden])) #legend{bottom:7px}
+
+@media(max-width:315px){
+  #peta #mapframe #legend small{font-size:11px}
+}
+@media(max-width:735px){
+  .split #peta #mapframe #legend small{font-size:11px}
+}
+@media(max-width:860px) and (max-height:740px){
+  html:not(.split) #peta.wide.revealTime #mapframe:has(#focusInfo:not([hidden])){min-height:306px}
+}
+@media(pointer:coarse){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #peta #maptools #query,#manual #inputs input[type=number],#manual select,#peta #rainDate,#peta #rainNumber{font-size:16px}
+}
+@media(min-width:861px) and (orientation:portrait) and (min-height:1050px){
+  #peta.selected:not(.wide):not(.simulating) #detail{grid-row:2/3;max-height:56dvh}
+  #peta.selected:not(.wide):not(.simulating) #regions{display:flex;grid-row:3/5;border-top:1px solid var(--line)}
+}

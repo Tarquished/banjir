@@ -1,0 +1,2 @@
+// Dibuat oleh qa/kalibrasi.py dari validasi tahun 2024.
+const calibration = Object.freeze({"a":0.8802778348355614,"b":-1.9202352460389225,"cut":0.15,"tail":0.17557251908396945,"tailN":131,"tailFlood":23,"low":0.0053174207,"high":0.8147249,"year":2024,"model":"XGBoost","trees":200,"observed":{"n":9489,"floods":288,"mean":0.03262300769843875,"brier":0.028366743698828058,"logloss":0.12180678320393061},"excluded":1,"rawBrier":0.05177301524285087});

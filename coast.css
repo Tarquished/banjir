@@ -1,0 +1,202 @@
+/* Atlas pesisir. Angka berada di kolom tetap, nama wilayah dan keterangan memakai lebar alami. */
+:root{
+  --ink:#12384b;--sub:#506a77;--action:#05788a;--blue:#006d80;--tint:#e7f6f7;
+  --line:#dfe9ec;--curve:cubic-bezier(.18,.76,.26,1);--tile-shadow:0 2px 4px rgb(0 0 0 / 4%),0 6px 18px rgb(0 0 0 / 4%);
+  --rail:clamp(398px,29.7vw,481px)
+}
+body{font-optical-sizing:auto;font-size:15px;line-height:1.52;letter-spacing:-.01em}
+header{background:#fff;padding-inline:var(--edge)}
+.title{font-size:23px;letter-spacing:-.048em;font-weight:680;gap:10px}
+.title .mark{width:35px;height:35px}
+nav a,#layers,#sort,#connection #demo{font-weight:570}
+nav{gap:34px}
+nav a{font-size:15px;letter-spacing:-.017em}
+nav a[aria-current=page]:after{height:3px;border-radius:4px 4px 0 0}
+#clock{font:500 13px var(--digits);color:var(--sub)}
+#maptools{width:min(69%,474px);gap:11px}
+#maptools #query,#layers,#mapright,#layerMenu,#suggestions,#overview,#callout,#tip,#legend{
+  border:1px solid #d0e1e7;box-shadow:var(--tile-shadow);border-radius:13px;background:#fffffff7
+}
+#maptools #query{font-size:14px;letter-spacing:-.012em;font-weight:460}
+#maptools #query:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 3px #097d9224, var(--tile-shadow)}
+#layers{color:var(--ink);font-size:14px}
+#layers:is(:hover,[aria-expanded=true]){color:var(--blue);background:var(--tint)}
+#mapright{border-radius:13px}
+#mapright button{background:transparent;color:var(--ink)}
+#mapright button:is(:hover,:focus-visible){color:var(--blue);background:var(--tint)}
+#legend{font-size:13px;padding:12px 14px;line-height:1.4}
+#legend b{font-weight:640}
+#legend .scoreKey{font-size:13px;gap:7px;margin-top:9px}
+#legend .scoreKey i,.swatches{border-radius:4px}
+#mapScale{font:500 11px var(--digits);white-space:nowrap}
+#tip,#callout{font-size:13px;line-height:1.55;letter-spacing:-.012em}
+#tip b,#callout b{font-size:14px;font-weight:645}
+#tip{padding:9px 14px}
+#callout{padding:10px 15px}
+#callout:hover{background:#fff}
+#overview{
+  position:absolute;right:calc(var(--edge) + 60px);top:var(--edge);
+  width:127px;height:79px;border:2px solid white;background:#f1f9fb;overflow:hidden;
+}
+#overview canvas{width:100%;height:100%;position:static;pointer-events:none}
+#overview:hover{border-color:var(--action)}
+#mapframe .compass{width:38px;color:var(--ink)}
+#peta.wide:not(.simulating) #detail{display:none}
+#focusInfo{position:absolute;left:50%;bottom:var(--edge);transform:translateX(-50%);border:1px solid #c7dde4;box-shadow:var(--tile-shadow);background:#fff;color:var(--ink);gap:13px;padding:11px 14px;border-radius:13px;text-align:left;z-index:3}
+#focusInfo:hover{background:#f0fafc}
+#focusInfo span{display:grid;gap:2px}
+#focusInfo b{font-size:15px}
+#focusInfo .mini{width:31px;height:31px}
+#focusInfo small{font-weight:450}
+#rainNumber,.track input[type=number],#model td:is(:nth-child(2),:nth-child(3)){font-family:var(--digits);font-variant-numeric:tabular-nums}
+@media(max-width:710px){
+  #focusInfo{bottom:146px;max-width:94%;width:max-content;gap:9px;padding:8px 12px}
+  #focusInfo b{font-size:13px}
+  #focusInfo small{font-size:11px}
+}
+@media(max-width:710px) and (max-height:720px){
+  #peta.wide:not(.simulating):has(#focusInfo:not([hidden])) #mapframe{min-height:418px}
+  #focusInfo{bottom:142px}
+}
+#peta.wide #mapframe{border:0}
+#peta.wide #mapright{background:#fff}
+#peta.wide #mapright button:first-child{background:var(--tint);color:var(--blue)}
+#modes{position:relative;gap:6px;padding:0 19px;min-height:52px;justify-content:space-between}
+#modes button{font-size:14px;font-weight:545;letter-spacing:-.022em;color:var(--sub);background:transparent}
+#modes button[aria-pressed=true]{color:var(--blue);font-weight:650}
+#modes.tracked button[aria-pressed=true]:after{content:none}
+#modes.tracked:after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:0;height:3px;
+  background:var(--blue);width:100px;transform-origin:left;transform:translateX(var(--modeX)) scaleX(var(--modeScale));border-radius:4px 4px 0 0}
+#network,#connection #network,#connection button,#connection #retry{font-size:13px}
+#connection #network .icon{width:17px}
+#detail .row h2,#find h2{font-size:24px;letter-spacing:-.042em;font-weight:660}
+#find{padding-block:14px 17px}
+#sort,#summary,#summary .flag,#list .flag{font-size:13px}
+#list button{gap:12px;font-weight:535;font-size:15px;letter-spacing:-.016em}
+#list button b{font:570 15px/1.2 var(--digits)}
+#list button small{font:440 12px/1.45 var(--sans);letter-spacing:0}
+#list button .mini{width:34px;height:34px}
+#list button .icon{color:var(--sub)}
+#list button:is(:hover,:focus-visible){background:var(--tint)}
+#detail .row:first-child{gap:12px;justify-content:flex-start}
+.regionMark{display:flex;align-items:center;flex:none}
+.regionMark svg{height:33px;width:35px;overflow:visible}
+#close{margin-left:auto;flex:none;background:#f1f6f8;border-radius:50%;min-width:38px;min-height:38px;color:#426571}
+#close:hover{background:#e5f1f3}
+#detail p,#detail dl{font-size:14px;line-height:1.55;letter-spacing:-.004em}
+#detail h3{font-size:16px;font-weight:640}
+#detail summary,#manual .scaleNotes summary{font-size:14px;letter-spacing:-.01em}
+#detail .localRain{font-size:13px}
+#detail .riskResult{margin:10px 0 6px}
+#detail .riskResult .flag{font-size:26px;letter-spacing:-.035em;font-weight:660}
+#detail .historyTotal strong{font-weight:660;letter-spacing:-.04em}
+#detail .primary{font-size:14px;border-radius:10px;background:#edf8fa;border:1px solid var(--stroke)}
+#detail .primary:hover{background:var(--tint)}
+#detail #connection{margin-top:18px}
+#credits,footer{font-size:12px;letter-spacing:0}
+#timeline{--axis-ink:#3c687b}
+#when{font:675 20px/1.3 var(--sans);letter-spacing:-.045em}
+#transport #resetTime{font-weight:590;font-size:13px}
+#transport #play{box-shadow:0 3px 8px rgb(0 0 0 / 10%)}
+#strip .key b{font-size:15px;font-weight:635;letter-spacing:-.025em}
+#strip .key,#timeline.live #strip .key{font-size:13px}
+#windowSize button{font-size:12px;white-space:nowrap}
+#axis span,#guide:after,.scaleRain{font:470 11px/20px var(--digits);letter-spacing:-.035em;color:var(--axis-ink)}
+.scaleRain{font-size:11px}
+#guide:after{font-weight:625;color:#005e72}
+#curve{color:var(--action)}
+#curve:has(#timeHint:not([hidden])):before{content:"";position:absolute;inset-block:0;left:var(--peek);border-left:1px dashed var(--blue)}
+#timeHint{border-radius:10px;font-size:12px}
+#annual .yearstrip{font-size:13px;gap:5px}
+#annual .yearstrip i{border-radius:4px 4px 0 0}
+#annual .yearstrip strong{font:570 14px var(--digits)}
+#annual .yearstrip span{font-size:12px}
+.page{letter-spacing:-.005em}
+.page :is(h1,h2),#model h1{letter-spacing:-.04em;font-weight:655}
+.page :is(button,input,select){letter-spacing:-.012em}
+@container(max-width:675px){
+  #timeline.live #strip .key,#strip .key{font-size:12px;column-gap:10px}
+  #strip .key b,#timeline.live #strip .key b{font-size:13px}
+}
+@container(max-width:455px){
+  #timeline.live #strip .key b{font-size:13px}
+  #annual .yearstrip strong{font-size:12px}
+  #axis span,#guide:after{font-size:11px}
+}
+@media(min-width:861px) and (max-width:1160px){
+  :root{--rail:352px}
+  #modes{padding:0 13px;gap:5px}
+  #modes button{font-size:13px}
+  #list button{font-size:14px;gap:9px}
+  #summary .flag,#list .flag{font-size:12px}
+  #detail .row h2,#find h2{font-size:22px}
+  #maptools{width:min(72%,434px)}
+  #maptools #query{font-size:13px}
+  .title{font-size:21px}
+  #overview{width:100px;height:63px;right:var(--edge);top:80px}
+}
+@media(max-width:860px){
+  .title{font-size:21px;gap:8px}
+  .title .mark{width:30px;height:30px}
+  #maptools{width:100%;gap:8px}
+  #maptools #query,#layers{border-radius:10px;box-shadow:none}
+  #maptools #query{font-size:16px}
+  #maptools #query::placeholder{font-size:13px}
+  #modes{padding:0 var(--edge);min-height:45px}
+  #modes button{font-size:13px}
+  #overview{width:84px;height:53px;top:10px;right:58px;border-radius:10px}
+  #mapframe .compass{width:31px}
+  #legend{padding:10px 12px;font-size:12px}
+  #legend .scoreKey{font-size:12px;margin-top:6px;gap:4px}
+  #when{font-size:17px}
+  #list .flag,#summary .flag{font-size:12px}
+  #detail .row h2{font-size:22px}
+  #timeline:not(.live) .key{gap:3px 10px}
+#mapframe:has(#simMarker:not([hidden])) #overview{display:none}
+  #credits,footer{font-size:12px}
+}
+@media(max-width:395px){
+  #modes{gap:3px;padding:0 10px}
+  #modes button{font-size:12px}
+  #transport #resetTime{font-size:12px}
+  #when{font-size:16px}
+  #detail .row h2{font-size:20px}
+  #maptools #query::placeholder{font-size:12.5px}
+  #legend{padding:9px 11px}
+  #list button{gap:8px;font-size:14px}
+}
+@media(max-width:349px){
+  .title{font-size:20px}
+  #transport #resetTime{font-size:11px}
+  #when{font-size:15px}
+  #maptools #query::placeholder{font-size:11px}
+  #list button .mini{width:24px;height:24px}
+  #list button{font-size:13px}
+  #summary .flag,#list .flag{font-size:11px}
+  #detail .localRain{font-size:12px}
+  #timeline.live #strip .key b{font-size:12px}
+  #annual .yearstrip strong,#annual .yearstrip span{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #modes.tracked.switching:after{transition:transform .38s var(--curve)}
+  .title .mark path,#layers .icon,#list .mini,#close svg,#legend,#callout,#mapright .icon,#overview canvas{transition:transform .3s var(--curve)}
+  .title:hover path:nth-child(2){transform:translateX(-2px)}
+  .title:hover path:last-child{transform:translateX(2px)}
+  #layers[aria-expanded=true] .icon{transform:translateY(-2px)}
+  #maptools #query{transition:box-shadow .22s,border-color .22s}
+  #list button:is(:hover,:focus-visible) .mini{transform:scale(1.14)}
+  #close:hover svg{transform:rotate(90deg)}
+  #mapright button:hover .icon,#overview:hover canvas{transform:scale(1.08)}
+  #tip:not([hidden]),#timeHint:not([hidden]){animation:popIn .16s var(--curve)}
+  #overview:not([hidden]),#callout:not([hidden]){animation:popIn .38s var(--curve)}
+  #annual .yearstrip i{transform-origin:bottom;transition:background-color .21s,transform .23s}
+
+  .yearstrip button{transition:background-color .18s}
+  #detail summary:after{transition:transform .24s var(--curve)}
+  #detail .scoreMeter i{transition:left .34s var(--curve)}
+  #play .icon{animation:popIn .22s var(--curve)}
+  #detail .annual i{transform-origin:bottom;animation:measureUp .5s var(--curve)}
+}
+@keyframes popIn{from{opacity:0;transform:translateY(4px) scale(.97)}}
+
+.noMotion *,.noMotion *:before,.noMotion *:after{animation:none!important;transition:none!important}

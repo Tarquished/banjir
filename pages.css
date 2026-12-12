@@ -1,0 +1,97 @@
+.scale.risk{background:var(--risk)}
+#layerMenu p{font-size:12px;padding:8px 0;border-top:1px solid var(--line)}
+.page{max-width:1140px;margin:auto;padding:42px 36px 84px}
+.page>p{margin-top:10px;font-size:16px}
+.page h1{font-size:40px;letter-spacing:-.02em}
+.page h2{font-size:22px;margin-bottom:12px}
+.page a{color:var(--blue)}
+#examples{display:flex;align-items:center;gap:24px;margin:20px 0;border-block:1px solid var(--line);padding:14px 0}
+#examples button{padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:14px;flex:1}
+#examples button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+#examples button span{font-size:12px;color:var(--sub)}
+.manualGrid,.charts,.pair,.rainbars,.stats{display:grid;gap:24px;grid-template-columns:1.7fr 1fr}
+#inputs,.manualGrid aside{padding:26px 30px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.pair{grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+#inputs label{font-size:13px;font-weight:600;display:block}
+#inputs input,#inputs select{width:100%;margin-top:6px;font-weight:500;font-size:15px}
+#inputs input[type=range]{padding:0}
+#inputs p{font-size:13px;margin-top:6px}
+#inputs h2{margin:24px 0 0}
+.rainbars,.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rainbars{gap:12px;margin:16px 0 22px;text-align:center}
+.rainbars input[type=number]{padding:0 4px;text-align:center;appearance:textfield}
+.rainbars input::-webkit-inner-spin-button{appearance:none}
+.track{height:148px;position:relative;display:flex;align-items:end;justify-content:center;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 37px);margin-bottom:8px}
+.track i{width:58%;background:var(--bar);border-radius:0}
+#inputs .track input{position:absolute;width:100%;height:100%;margin:0;inset:0;writing-mode:vertical-lr;direction:rtl;opacity:0;cursor:ns-resize;touch-action:none}
+.track:focus-within{outline:2px solid var(--blue)}
+.track i:before{content:"";display:block;margin:-8px auto 0;width:24px;height:12px;border-radius:6px;background:var(--blue)}
+.soil{margin-top:18px}
+.manualGrid aside{align-self:start;position:sticky;top:20px}
+.manualGrid aside p{font-size:14px;line-height:1.65}
+#result strong{font-size:16px;letter-spacing:0;line-height:1.25}
+#result .flag{font-size:22px}
+#result .scale{height:13px;position:relative;margin-top:12px}
+#result .scale i{position:absolute;width:5px;height:23px;top:-5px;background:var(--ink);border-radius:4px;box-shadow:0 0 0 2px var(--panel);transition:left .18s;transform:translateX(-50%)}
+#result .ends{margin-top:10px;position:relative}
+#result .ends span:nth-child(2){position:absolute;left:var(--warning-edge);transform:translateX(-50%)}
+#result .ends span:nth-child(3){position:absolute;left:var(--alert-edge);transform:translateX(-50%)}
+#result dl{margin:24px 0}
+.actual,.invalid,.note{padding:16px;background:var(--tint);border-radius:6px;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.actual b,.stats b,.stats small{display:block}
+.actual .icon{color:var(--blue);width:24px;height:24px}
+.invalid{border:1px solid var(--error)}
+#model{max-width:1060px}
+#model h1{font-size:clamp(28px,3vw,40px);max-width:940px}
+#model p,#model li{line-height:1.8;font-size:15px}
+#model section,.charts{border-top:1px solid var(--line);margin-top:32px;padding-top:28px}
+.stats strong{font-size:36px;letter-spacing:-.02em;color:var(--blue)}
+.stats b{font-size:15px}.stats small{font-size:13px;margin-top:5px}
+.charts{grid-template-columns:1fr 1fr;gap:48px}
+#model .charts section{border:none;margin:0;padding:0}
+#model .charts p{font-size:13px}
+.charts svg{width:100%;margin-bottom:12px}
+.importance{display:grid;grid-template-columns:140px 1fr 57px;align-items:center;gap:12px;font-size:13px;text-align:right;height:32px}
+.importance span{text-align:left}.importance i{display:block;height:11px;background:var(--blue);border-radius:2px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:16px 0;font-size:14px}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--panel)}th:first-child,td:first-child{text-align:left}
+li{padding:4px 0}ul{padding-left:20px}
+#model a{display:inline;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:24px;font-weight:600;color:var(--ink)}
+@media(max-width:960px){
+.page{padding:26px 20px 70px}.manualGrid{gap:16px;grid-template-columns:1.5fr 1fr}
+#examples{gap:10px}#examples button{flex-direction:column;gap:2px}
+#inputs,.manualGrid aside{padding:20px}
+.charts{gap:24px}.importance{grid-template-columns:120px 1fr 52px;gap:7px}
+}
+@media(max-width:760px){
+.page{padding:22px 16px 48px}.page h1{font-size:28px}.page h2{font-size:18px}
+.page>p,#model p,#model li{font-size:14px}
+.manualGrid,.charts{grid-template-columns:minmax(0,1fr)}.manualGrid aside{position:static}
+#examples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+#examples b{grid-column:1/-1;font-size:13px}
+#examples button{font-size:12px;padding:7px 3px;line-height:1.2;min-height:60px}
+#examples button span{font-size:12px}
+#inputs,.manualGrid aside{padding:16px}
+.pair{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#inputs label{font-size:12px}#inputs input,#inputs select{font-size:14px;padding:0 4px}
+.rainbars{gap:6px}#inputs .rainbars input{font-size:12px}
+.track{height:111px}
+#manual:has(#inputs :focus) #result .row{position:fixed;bottom:0;left:0;right:0;padding:8px 18px;background:var(--panel);box-shadow:0 -3px 8px #0001;z-index:4}
+#manual:has(#inputs :focus) #result .row strong{font-size:16px}
+#inputs :is(input,select){scroll-margin-block:70px}
+.stats{grid-template-columns:1fr 1fr;gap:16px}
+.stats strong{font-size:28px}.stats b{font-size:13px}.stats small{font-size:12px}
+table{font-size:12px}th,td{padding:9px 3px}
+}
+
+#model h3{margin:24px 0 8px}
+#model p+p{margin-top:12px}
+#model p{max-width:68ch}
+#manual aside a{font-size:14px}
+@media(max-width:860px){
+  .manualGrid{grid-template-columns:minmax(0,1fr)}
+  #inputs input,#inputs select{font-size:16px}
+  .page h1{font-size:28px}
+}

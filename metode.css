@@ -1,0 +1,189 @@
+#model {
+  max-width: 1160px; padding-top: clamp(16px,2.5vw,36px);
+  line-height: 1.65; padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+#model p { text-wrap: pretty; margin-block: 14px }
+#model h2 {
+  font-size: clamp(23px,2.18vw,30px); letter-spacing: -.036em;
+  scroll-margin-block-start: 22px;
+}
+#model h3 { margin: 24px 0 12px }
+#model table { margin-block: 24px; overflow-wrap: anywhere }
+#model figure { margin-block: 22px }
+#model figcaption, #model caption { font-size: var(--label); text-align: left; margin-block: 10px }
+#model figcaption { color: var(--sub) }
+#model caption { font-weight: 600 }
+.guideHero {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 24px;
+  padding: clamp(30px,3.9vw,56px); background: #edf5fa;
+}
+.guideHero .landscape {
+  inset: 0 0 0 auto; width: 74%;
+  mask-image: linear-gradient(90deg,transparent,black 40%);
+}
+.guideDate {
+  display: flex; align-items: center; gap: 7px; font-size: var(--label);
+  color: #28596b; font-weight: 600; line-height: 1.2
+}
+.guideHero h1 { font-size: clamp(38px,4.25vw,60px); letter-spacing: -.055em; line-height: 1.05; margin-top: 22px }
+.guideHero em { color: var(--accent); font-style: normal }
+#model .guideHero p { max-width: 39ch; width: 48%; margin: 18px 0 0; font-size: clamp(16px,1.35vw,18px); line-height: 1.5 }
+.guideColumns {
+  display: grid; align-items: start; grid-template-columns: 218px minmax(0,1fr);
+  gap: clamp(28px,5vw,80px); margin: clamp(32px,4vw,56px) clamp(0px,2vw,28px) 0;
+}
+.contents {
+  display: grid; position: sticky; top: 28px; gap: 5px;
+}
+.contents button {
+  justify-content: flex-start; gap: 12px; font-size: var(--label);
+  color: var(--sub); font-weight: 500; padding-inline: 14px; min-height: 46px;
+}
+.contents [aria-current] { background-color: var(--tint); color: var(--accent); font-weight: 600 }
+.contents button .icon { width: 18px; height: 18px }
+.chapters { min-width: 0; max-width: 736px }
+.chapters section + section { margin-top: 52px }
+.chapters section > p { color: #304e5b; max-width: 72ch }
+.chapters summary {
+  font-size: clamp(15px,1.35vw,17px); letter-spacing: -.016em;
+  min-height: 58px; padding-inline: 4px;
+}
+.chapters details[open]:not(.closing) > summary { color: var(--accent) }
+.chapters details:last-child { border-bottom: 1px solid var(--line) }
+.chapters .foldBody { padding-inline: 4px; font-size: var(--label) }
+.chapters .foldBody > p:first-child { margin-top: 0 }
+.chapters .foldBody a { overflow-wrap: anywhere }
+#model .chapters :is(.scoreExample,.eventChart) figcaption {
+  color: var(--ink); font-weight: 600; margin: 0
+}
+.scoreExample, .eventChart { background: var(--paper); padding: 22px 26px; border-radius: 18px }
+.scoreScale {
+  position: relative; display: flex; justify-content: space-between;
+  margin: 18px 0 36px; font-size: var(--small); color: var(--sub);
+}
+.scoreBand {
+  width: 100%; height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg,var(--normal) var(--watch),var(--warning) var(--watch) var(--high),var(--alert) var(--high));
+}
+.scoreScale span { position: absolute; top: 15px }
+.scoreScale .watch { left: var(--watch); transform: translateX(-50%) }
+.scoreScale .high { left: var(--high); transform: translateX(-50%) }
+.scoreScale :last-child { right: 0 }
+.scoreLegend, .eventChart dl {
+  display: flex; gap: 12px 24px; font-size: var(--label); flex-wrap: wrap
+}
+.simulationLink {
+  gap: 10px; font-size: var(--label); font-weight: 600; text-decoration: none;
+  min-height: 44px; margin-bottom: 16px
+}
+.simulationLink:hover .icon:last-child { transform: translateX(3px) }
+.simulationLink .icon:last-child { width: 16px }
+
+.exampleTabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line) }
+.exampleTabs button { padding: 0 4px; min-height: 50px; gap: 5px }
+.exampleTabs button[aria-pressed=true] { color: var(--accent) }
+#explanation { --sample: var(--normal) }
+#explanation[data-level="Waspada"] { --sample: #e8a219 }
+#explanation[data-level="Siaga"] { --sample: var(--alert) }
+.exampleReading {
+  display: grid; grid-template-columns: min(34%,202px) 1fr;
+  align-items: center; gap: 8%; padding: 28px 0 8px;
+}
+#exampleGrid { display: grid; grid-template-columns: repeat(10,1fr); gap: clamp(3px,.4vw,5px) }
+#exampleGrid i {
+  aspect-ratio: 1; border-radius: 3px; background: #dce8ed; transform: scale(.94);
+  transition: background 280ms var(--ease) var(--delay),transform 360ms var(--ease) var(--delay)
+}
+#exampleGrid .filled { background: var(--sample); transform: scale(1.06) }
+.dayFraction { display: flex; align-items: baseline; gap: 10px; font-size: var(--lead); letter-spacing: -.03em; font-weight: 500 }
+#exampleNumber { font-size: clamp(44px,5vw,68px); letter-spacing: -.06em; line-height: 1.05 }
+#model #exampleCount { max-width: 39ch; margin-block: 10px 4px }
+#model #exampleHint, #model .exampleCaption { font-size: var(--label); color: var(--sub); margin: 0 }
+#model .exampleCaption { margin-top: 14px }
+.eventBar { display: flex; border-radius: 5px; margin: 16px 0; height: 14px; overflow: hidden }
+.eventBar .Siaga { background: var(--alert) }
+.eventBar .Waspada { background: var(--warning) }
+.eventBar .Normal { background: var(--normal) }
+.eventChart dl { justify-content: space-between; gap: 12px 8px }
+.eventChart dd { font-size: var(--lead); font-weight: 600; letter-spacing: -.025em }
+.inputsList { margin-block: 12px; padding-left: 22px }
+.inputsList li { margin-block: 6px }
+.importance { display: grid; grid-template-columns: 34% 1fr 4.5em; gap: 8px; text-align: right; align-items: center; font-size: var(--label); margin-block: 6px }
+.importance > span { text-align: left }
+.importance > div { background: var(--paper) }
+.importance i { border-radius: 4px; display: block; height: 10px; background: var(--normal) }
+.prCurve svg { width: 100%; display: block; fill: var(--ink); font-size: var(--small); overflow: visible }
+.modelCompare span { color: var(--sub); white-space: nowrap; display: inline-block }
+#downloadTable { scroll-margin-top: 12px; line-height: 1.45 }
+#downloadTable :is(th,td) { padding: 10px 6px; text-align: left }
+#downloadTable :is(th,td):nth-child(n+3) { text-align: right; white-space: nowrap }
+#downloadTable tbody th { width: 28% }
+#downloadTable a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
+@media (max-width: 916px) {
+  .guideColumns { display: block; margin: 16px auto 0; max-width: 736px }
+  .contents {
+    position: static; display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 4px; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--line);
+  }
+  .contents button { font-size: 14px; padding-inline: 6px; gap: 6px }
+  .contents [aria-current] { background: none; font-weight: 500; color: var(--sub) }
+  .guideHero .landscape { width: 79%; mask-image: linear-gradient(90deg,transparent 8%,black 50%) }
+}
+@media (max-width: 720px) {
+  .guideHero { padding: 24px; border-radius: 18px }
+  .guideHero h1 { font-size: clamp(32px,5.5vw,38px); margin-top: 18px }
+  .guideDate { font-size: 13px }
+  #model .guideHero p { font-size: 15px; margin-top: 12px; width: 57% }
+  .contents { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px 8px; margin-bottom: 24px }
+  .contents button { min-height: 44px; text-align: left }
+  .contents button:last-child { grid-column: 1/-1 }
+  .chapters section + section { margin-top: 38px }
+  #model table { font-size: var(--small) }
+  .modelCompare span { display: block }
+  .importance { grid-template-columns: 42% 1fr 4.5em; font-size: var(--small) }
+  .prCurve svg { font-size: var(--lead) }
+  .scoreExample, .eventChart { padding: 18px 16px; border-radius: 14px }
+  .scoreLegend, .eventChart dl { font-size: clamp(12px,3.6vw,15px); justify-content: space-between; gap: 8px 4px }
+  .eventChart dd { font-size: 17px }
+  .chapters .flag::before { width: 1.25em }
+  .exampleTabs { gap: 4px; justify-content: space-between }
+  .exampleTabs button { padding: 0; font-size: clamp(13px,3.7vw,15px); white-space: normal }
+  .exampleReading { gap: 5%; grid-template-columns: 37% 1fr }
+  .dayFraction { font-size: 16px; gap: 6px }
+  #model #exampleCount { font-size: var(--label) }
+  #model #exampleHint { font-size: var(--small) }
+  #downloadTable, #downloadTable tbody, #downloadTable caption { display: block }
+  #downloadTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #downloadTable tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; border-top: 1px solid var(--line); padding: 16px 0 6px; font-size: var(--label) }
+  #downloadTable tbody :is(th,td) { border: 0; padding: 0; width: auto; text-align: left; align-self: center }
+  #downloadTable tbody :is(th,td:nth-child(2)) { grid-column: 1 / -1 }
+  #downloadTable tbody th { font-weight: 700; font-size: var(--body) }
+  #downloadTable tbody td:nth-child(-n+4) { color: var(--sub) }
+}
+@media (max-width: 560px) {
+  .guideHero { padding: 22px 20px 41vw }
+  .guideHero .landscape {
+    width: 107%; height: 48vw; inset: auto 0 0 auto;
+    mask-image: linear-gradient(transparent 9%,black 37%);
+  }
+  .guideHero h1 { font-size: clamp(25px,7.9vw,38px) }
+  #model .guideHero p { width: auto; max-width: 36ch }
+  .exampleTabs .Waspada { flex-wrap: wrap; width: 7em; align-content: center; row-gap: 0 }
+  .exampleTabs .alsoHigh { flex-basis: 100% }
+  .exampleReading {
+    gap: 10px 18px; grid-template-columns: min(41%,162px) 1fr; padding-block: 22px 0
+  }
+  .exampleReading > div:last-child { display: contents }
+  .exampleReading .dayFraction { display: block; font-size: 17px }
+  #model #exampleCount, #model #exampleHint { grid-column: 1 / -1; margin: 0 }
+  #exampleNumber { display: block; font-size: 52px }
+}
+@media (max-width: 365px) {
+  .guideHero { padding-inline: 14px }
+  .guideDate { font-size: 12px; gap: 4px }
+  .contents button { font-size: 13px; padding-inline: 2px }
+  .scoreLegend .flag, .eventChart .flag { gap: 3px }
+  .scoreExample, .eventChart { padding: 16px 10px }
+  #model .exampleTabs button { font-size: 12px }
+  #model .importance { grid-template-columns: 43% 1fr 4.5em; font-size: 12px }
+}

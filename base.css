@@ -1,0 +1,144 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html {
+  color-scheme: light;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--body)/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-padding-block: 8px;
+}
+body, h1, h2, h3, figure, dl, dd, p { margin: 0 }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance }
+h1 { font-size: var(--heading); letter-spacing: -.025em }
+h2 { font-size: var(--title) }
+h3 { font-size: var(--lead) }
+b, strong, h3, th { font-weight: 600 }
+h1, h2 { font-weight: 700 }
+small { font-size: var(--small); color: var(--sub) }
+a { color: var(--accent); text-underline-offset: 3px }
+a:has(.icon) { display: inline-flex; align-items: center; gap: 6px }
+input, button, select { margin: 0; font: inherit; color: inherit; min-width: 0; accent-color: var(--accent) }
+input:not([type=range],[type=checkbox]), select {
+  background: var(--surface); padding: 6px 9px; min-height: 44px;
+  border: 1px solid color-mix(in srgb,var(--sub) 50%,var(--surface)); border-radius: var(--corner); width: 100%;
+}
+input::placeholder { opacity: 1; color: var(--sub) }
+button, summary, nav a, .manualNav a {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-weight: 600; min-height: 44px; color: inherit; text-decoration: none;
+  cursor: pointer; touch-action: manipulation; line-height: 1.25;
+  border-radius: calc(var(--corner) - 3px);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease),
+    scale var(--medium) var(--ease), box-shadow var(--fast) var(--ease);
+}
+button { padding: 0 8px; border: none; background: transparent }
+button:disabled { color: var(--sub); cursor: default }
+button[aria-pressed=true], button[aria-expanded=true], a[aria-current=page] { color: var(--accent) }
+button:enabled:active, summary:active {
+  scale: .966; transition-duration: 85ms; background-color: var(--tint)
+}
+:is(button,summary,a) > .icon { transition: transform var(--medium) var(--ease) }
+:is(button,a):active > .icon { transform: scale(.92) }
+:is(.manualNav a,#modes button,#rainScope button,.exampleTabs button) { position: relative }
+:is(.manualNav a,#modes button,#rainScope button,.exampleTabs button)::after {
+  content: ""; position: absolute; height: 3px; border-radius: 3px; background: var(--accent);
+  inset: auto 0 0; transform: scaleX(0); transition: transform var(--medium) var(--ease)
+}
+.manualNav a[aria-current=page]::after, :is(#modes,#rainScope,.exampleTabs) button[aria-pressed=true]::after {
+  transform: scaleX(1)
+}
+:is([data-example],[data-span],[data-rain])[aria-pressed=true] { background: var(--tint); color: var(--accent) }
+:focus-visible, :is(.track,#plot,#layerMenu label):has(input:focus-visible) {
+  outline: 2px solid var(--focus); outline-offset: -2px
+}
+html.pointer :focus, html.pointer :is(.track,#plot,#layerMenu label):has(input:focus-visible) { outline: none }
+input:not([type=range],[type=checkbox],[type=search]):focus, select:focus, #lookup:focus-within {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint)
+}
+summary { justify-content: start; list-style: none; padding-block: 14px; gap: 10px }
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; border: solid var(--sub);
+  border-width: 0 2px 2px 0; margin: 0 6px 4px auto; transform: rotate(45deg);
+  transition: transform var(--fast) var(--ease)
+}
+details[open] > summary::after { transform: rotate(225deg) translate(-2px,-2px) }
+details { border-top: 1px solid var(--line) }
+table { width: 100%; border-collapse: collapse; font-size: var(--label) }
+td, th { text-align: right; padding: 10px 5px; border-bottom: 1px solid var(--line) }
+td:first-child, th:first-child { text-align: left; padding-left: 0 }
+thead { background: var(--paper) }
+thead th:first-child { padding-left: 5px }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.icon, nav svg { width: 20px; height: 20px; flex: none }
+header {
+  display: flex; justify-content: center; min-height: var(--header);
+  border-bottom: 1px solid var(--line); background: var(--surface)
+}
+nav, .manualNav { display: flex; gap: clamp(14px, 2vw, 32px) }
+nav { position: relative; align-items: center; gap: 0 }
+nav a { width: clamp(100px, 8.5vw, 122px); gap: 7px; color: #3a5666; font-size: 15px; font-weight: 500 }
+nav::after {
+  content: ""; position: absolute; inset: auto auto 0 0; width: calc(100% / 3); height: 2.5px;
+  background: var(--accent); border-radius: 3px; transform: translateX(var(--tab,0%)) scaleX(.56);
+  transition: transform 420ms var(--ease); pointer-events: none
+}
+nav:has(#scenario[aria-current=page]) { --tab: 100% }
+nav:has([href="#model"][aria-current=page]) { --tab: 200% }
+nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: transform var(--medium) var(--ease) }
+nav a[aria-current=page] svg { transform: translateY(-1px) }
+
+#peta:not([hidden]) + #readingPages { display: none }
+#readingPages { overflow: clip }
+@media (min-width: 861px) and (min-height: 624px) {
+  html:not(.split) body { height: 100dvh; overflow: clip }
+  html:not(.split) #readingPages { height: calc(100dvh - var(--header)); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain }
+}
+.page { margin: auto; padding: clamp(24px,4vw,64px) var(--gutter) 84px }
+.flag, .category, .scoreKey > div { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 600 }
+.flag::before { content: "" }
+.flag::before, .category i, .scoreKey i { width: 20px; height: 14px; flex: none; display: block }
+.Normal.flag::before, .Normal.category i, .Normal > i {
+  background-color: var(--normal); mask: var(--wave-normal) center/100% 100% no-repeat
+}
+.Waspada.flag::before, .Waspada.category i, .Waspada > i {
+  background-color: var(--warning); mask: var(--wave-warning) center/100% 100% no-repeat
+}
+.Siaga.flag::before, .Siaga.category i, .Siaga > i {
+  background-color: var(--alert); mask: var(--wave-alert) center/100% 100% no-repeat
+}
+@media (hover:hover) {
+  button:enabled:hover, summary:hover, nav a:hover, .manualNav a:hover, #layerMenu label:hover {
+    background-color: var(--tint); color: var(--accent)
+  }
+  a:hover { text-decoration-thickness: 2px }
+}
+@media (max-width:860px) {
+  html:not(.split) { scroll-padding-block: 52px calc(var(--dock) + 6px) }
+  html:not(.split) body { padding-bottom: var(--dock) }
+  html:not(.split) header { min-height: 0; padding-top: env(safe-area-inset-top); border: 0 }
+  html:not(.split) nav {
+    position: fixed; z-index: 20; bottom: 0; inset-inline: 0; background: var(--surface);
+    height: var(--dock); padding-bottom: env(safe-area-inset-bottom); gap: 0; border-top: 1px solid var(--line)
+  }
+  html:not(.split) nav a { flex: 1; font-size: var(--small); flex-direction: column; gap: 2px;
+    padding: 4px 0 0; min-width: 0; width: auto; height: 100% }
+  html:not(.split) nav::after { bottom: auto; top: 0 }
+  html:not(.split) nav svg { display: block }
+  html.editing:not(.split) nav { display: none }
+}
+.split header { min-height: 46px; font-size: var(--label) }
+.split nav a { width: min(32vw,114px) }
+@media (pointer:coarse) {
+  button, nav a { min-width: 44px }
+}
+@media (forced-colors:active) {
+  html.pointer :focus-visible { outline: 2px solid Highlight }
+  button[aria-pressed=true], [aria-current=page] { outline: 2px solid Highlight; outline-offset: -3px }
+  .flag::before, .scoreKey i, .category i, .yearstrip i, .dayGrid i { forced-color-adjust: none; background-color: CanvasText }
+}

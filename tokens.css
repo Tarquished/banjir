@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 400;
+  src: url("GoogleSansFlex400.woff2?v=0918e1c0") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 500;
+  src: url("GoogleSansFlex500.woff2?v=331cd2db") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 600;
+  src: url("GoogleSansFlex600.woff2?v=79a30082") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 700;
+  src: url("GoogleSansFlex700.woff2?v=6dfa55f0") format("woff2");
+  font-display: swap;
+}
+:root {
+  --paper: #f6f9fb;
+  --surface: #ffffff;
+  --line: #dbe3e2;
+  --ink: #163544;
+  --sub: #486473;
+  --accent: #05677c;
+  --normal: #16609b;
+  --warning: #f6bd2f;
+  --alert: #c2322b;
+  --sea: #e7f3f9;
+  --land: #f6f9fb;
+  --focus: var(--accent);
+
+  --sans: "Google Sans Flex", system-ui, sans-serif;
+  --small: 13px;
+  --label: 15px;
+  --body: 16px;
+  --lead: 20px;
+  --title: 24px;
+  --heading: 32px;
+  --display: 44px;
+  --corner: 12px;
+  --round: 50%;
+  --shadow: 0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent), 0 4px 10px color-mix(in srgb,var(--ink) 7%,transparent);
+  --fast: 165ms;
+  --medium: 280ms;
+  --outline: 560ms;
+  --panel: 380ms;
+  --ease: cubic-bezier(.22,.76,.26,1);
+  --tint: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --muted: color-mix(in srgb, var(--normal) 15%, var(--sea));
+  --gutter: clamp(14px, 1.55vw, 30px);
+  --header: 52px;
+  --dock: calc(55px + env(safe-area-inset-bottom));
+  --side: clamp(368px, 31vw, 488px);
+  --wave-normal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' preserveAspectRatio='none'%3E%3Cpath d='M3 9C12 13 20 3 29 7' stroke='black' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  --wave-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' preserveAspectRatio='none'%3E%3Cpath d='M2 6C11 10 21 0 30 4M2 12C11 16 21 6 30 10' stroke='black' stroke-width='3.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  --wave-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' preserveAspectRatio='none'%3E%3Cpath d='M2 4C11 8 21 -2 30 2M2 9C11 13 21 3 30 7M2 14C11 18 21 8 30 12' stroke='black' stroke-width='3.1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}

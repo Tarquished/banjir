@@ -1,2 +1,18 @@
-// Dibuat oleh qa/kalibrasi.py dari validasi tahun 2024.
-const calibration = Object.freeze({"a":0.8802778348355614,"b":-1.9202352460389225,"cut":0.15,"tail":0.17557251908396945,"tailN":131,"tailFlood":23,"low":0.0053174207,"high":0.8147249,"year":2024,"model":"XGBoost","trees":200,"observed":{"n":9489,"floods":288,"mean":0.03262300769843875,"brier":0.028366743698828058,"logloss":0.12180678320393061},"excluded":1,"rawBrier":0.05177301524285087});
+const calibration = Object.freeze({
+  "a": 0.7171581595825194,
+  "b": -3.0333996033813477,
+  "low": 0.004607085138559341,
+  "high": 0.934557318687439,
+  "year": "2024",
+  "model": "XGBoost",
+  "trees": 200,
+  "threshold": 0.7114161252975464
+});
+const localCalibration = Object.freeze({
+  "a": 0.8277279905620242,
+  "b": -4.092642581488434,
+  "low": 0.005782145541161299,
+  "high": 0.897347092628479,
+  "days": 1827,
+  "floods": 32
+});

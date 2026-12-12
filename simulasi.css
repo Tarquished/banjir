@@ -1,0 +1,221 @@
+#peta.simulating #modes { font-size: var(--label); gap: 24px }
+.simulating #find { padding-top: 0 }
+.simulating #find h2 { font-size: var(--body) }
+.simulating #summary, #simTag { display: none }
+#simSummary { border-bottom: 1px solid var(--line); padding-block: 8px 16px }
+#simSummary .row b { font-size: var(--lead) }
+#changeCount, #scopeNote, #rainHelp, #coverage { color: var(--sub); font-size: var(--label) }
+#rainPanel { display: grid; grid-template-columns: minmax(218px,.85fr) minmax(0,1.18fr); align-items: start; gap: var(--gutter); padding-block: 12px }
+.rainContext, #rainControls { min-width: 0 }
+#rainDateRow, .rainLine, #rainScope, #simTag, .scores { align-items: center; gap: 8px }
+#rainDateRow, .rainLine, #rainScope, .scores { display: flex; flex-wrap: wrap }
+#rainDateRow { min-height: 44px; font-size: var(--label); justify-content: space-between }
+#coverage { font-size: var(--small) }
+#coverage:empty { display: none }
+#rainDate { width: auto; max-width: 100%; padding-inline: 9px; font-weight: 570; font-size: 16px }
+#rainScope { gap: 0; margin: 10px 0; padding: 3px; border-radius: 13px; background: var(--paper); flex-wrap: nowrap }
+#rainScope button { font-size: var(--label); padding: 0 4px; flex: 1 }
+#rainScope button::after { display: none }
+#rainScope [aria-pressed=true] { background: white; box-shadow: var(--shadow) }
+#scopeNote, #rainHelp { font-size: 14px; line-height: 1.4 }
+.rainLine label { font-weight: 650; margin-right: auto }
+#rainNumber { width: 112px; padding-inline: 6px; text-align: right; appearance: textfield }
+#rainNumber::-webkit-inner-spin-button, .numberFrame input::-webkit-inner-spin-button { appearance: none }
+.rainLine span { font-size: var(--small); color: var(--sub) }
+#rainSlider, #soil {
+  --fill: var(--accent); appearance: none; display: block; width: 100%; height: 44px;
+  touch-action: pan-y; cursor: pointer; border-radius: 10px;
+  background: linear-gradient(to right,var(--fill) var(--rain),#dce9ee var(--rain)) center / 100% 7px no-repeat;
+}
+#rainSlider.pending { --fill: #7d9fac }
+:is(#rainSlider,#soil)::-webkit-slider-thumb {
+  appearance: none; height: 23px; width: 23px; background: var(--fill);
+  border: 3px solid #fff; box-shadow: 0 1px 6px #102f4240; border-radius: 50%; transition: scale .18s;
+}
+:is(#rainSlider,#soil):active::-webkit-slider-thumb { scale: 1.17 }
+:is(#rainSlider,#soil)::-moz-range-thumb { background: var(--fill); width: 18px; height: 18px; border: 3px solid white; border-radius: 50%; box-shadow: var(--shadow) }
+#rainQuick { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px }
+#rainQuick button { min-width: 0; font-size: var(--label); padding: 0; background: var(--paper) }
+#rainQuick button:is([aria-pressed=true],:active) { background: var(--accent); color: var(--surface) }
+@media (hover:hover) {
+  #rainQuick button[aria-pressed=false]:hover { background: var(--tint); color: var(--accent) }
+}
+#rainReset { margin: 2px 0 0 auto }
+#rainReset:disabled { color: var(--sub) }
+#rainError, .invalid, [aria-invalid=true] { color: var(--alert) }
+#rainEmpty { padding-block: 14px }
+#offlineManual { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600 }
+#simDistribution { height: 8px; display: flex; border-radius: 8px; overflow: hidden; margin-top: 8px }
+#simDistribution .Normal { background: var(--normal) }
+#simDistribution .Waspada { background: var(--warning) }
+#simDistribution .Siaga { background: var(--alert) }
+#comparison h3 { font-size: 17px; margin: 14px 0 4px }
+.scores { justify-content: space-evenly; padding-block: 8px; flex-wrap: nowrap }
+.scores > div { display: grid; min-width: 0; flex: 1; gap: 6px; justify-items: center; text-align: center; font-size: var(--label) }
+.scores > div:last-child { background: #edf7f8; padding-block: 14px; border-radius: 16px }
+.scores .amount { display: inline-flex; gap: 6px; align-items: center; color: var(--sub) }
+.scores .amount .icon { width: 17px }
+.scores .probability { font-size: clamp(26px,2.1vw,36px); font-weight: 660; line-height: 1.15; letter-spacing: -.04em }
+.scores .probability.unavailable { font-size: 15px; letter-spacing: 0 }
+.scores .flag { font-size: 17px }
+#simInputs td, #simInputs th { font-size: var(--small); padding-inline: 3px; overflow-wrap: anywhere }
+#simInputs table { table-layout: fixed }
+#simInputs th:first-child { width: 40% }
+.different { background: var(--tint) }
+.wide #simTag { display: flex; justify-content: space-between }
+
+#manual { max-width: 1160px; padding-top: 0; padding-bottom: 110px }
+.manualNav { border-bottom: 1px solid var(--line); justify-content: center; gap: 32px }
+.manualNav a { min-height: 48px; padding: 0 6px; font-size: 15px }
+#manual .manualNav a[aria-current=page]::after { transform: scaleX(1) }
+.manualHeading { margin: clamp(22px,3vw,40px) 0 26px }
+.manualHeading h1 { letter-spacing: -.038em; font-weight: 660; font-size: clamp(28px,2.6vw,38px) }
+.manualHeading p { margin-top: 6px; color: var(--sub); font-size: 17px }
+.manualGrid { display: grid; grid-template-columns: 1.42fr minmax(330px,1fr); align-items: start; gap: clamp(24px,5vw,80px) }
+#inputs { min-width: 0; scroll-margin-top: 20px }
+#inputs h2 { font-size: 21px; letter-spacing: -.025em; font-weight: 650 }
+.pair, .rainbars, .soilControls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: end }
+.areaFields { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) }
+#inputs label { display: flex; flex-direction: column; gap: 7px; font-weight: 580; font-size: var(--label) }
+#inputs select, #inputs input { font-size: 16px; font-weight: 450; min-height: 46px; border-color: #bdcfd5 }
+#inputs select { padding-inline: 12px }
+#inputs :is(input,select):focus { border-color: var(--accent) }
+#inputs [aria-invalid=true] { border-color: var(--alert) }
+.sourceLine { display: flex; justify-content: space-between; gap: 6px; align-items: center; margin: 4px 0 12px; font-size: 14px; color: var(--sub); min-height: 44px }
+#useWeather { color: var(--accent); padding-inline: 4px; line-height: 1.2 }
+#useWeather .icon { width: 16px }
+.dailyEditor, .soil { padding-top: 20px; border-top: 1px solid var(--line) }
+.dailyEditor .row span, .dailyEditor p, .soil .ends { font-size: 14px; color: var(--sub); margin-top: 4px }
+.rainbars {
+  --gap: 14px;
+  position: relative; isolation: isolate; padding-top: 14px;
+  grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--gap); margin: 10px 0 20px; text-align: center
+}
+.rainbars::before {
+  content: ""; position: absolute; top: 14px; inset-inline: 0; height: 122px;
+  background: repeating-linear-gradient(to top,#dce8ed 0px,#dce8ed 1px,transparent 1px,transparent 25%);
+  border-top: 1px solid #dce8ed; z-index: -1;
+}
+.rainColumn { min-width: 0 }
+.track {
+  position: relative; margin: 0 auto 10px; height: 122px; width: clamp(48px,62%,80px); border-radius: 11px;
+  background: #edf5fa; --bar: #67aec6;
+}
+.rainColumn:last-child .track { --bar: #007789; background: #e4f4f5 }
+.track i { position: absolute; bottom: 0; width: 100%; left: 0; height: var(--amount); overflow: hidden; border-radius: 10px; background: var(--bar) }
+.track i::after {
+  content: ""; position: absolute; top: 3px; left: -20%; width: 155%; height: 15px;
+  background: #ffffff35; border-radius: 50%; transform: rotate(-5deg);
+}
+.track span {
+  position: absolute; bottom: clamp(0px,calc(var(--amount) - 7px),calc(100% - 14px));
+  left: 0; right: 0; height: 14px; border-radius: 8px; background: var(--bar);
+  display: grid; place-items: center;
+}
+.track span::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: white }
+.track:not(:active) i, .track:not(:active) span { transition: height .24s var(--ease),bottom .24s var(--ease) }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; writing-mode: vertical-lr; direction: rtl; opacity: 0; cursor: ns-resize; touch-action: none; appearance: none }
+.track input::-webkit-slider-thumb { appearance: none; width: 100%; height: 2px }
+.track input::-moz-range-thumb { width: 100%; height: 2px }
+.numberFrame { position: relative; width: 100% }
+.numberFrame input { text-align: center; appearance: textfield; padding-inline: 4px }
+.numberPreview { position: absolute; inset: 2px; display: grid; place-items: center; font-weight: 530; font-size: 16px; background: white; border-radius: 10px; pointer-events: none; overflow: hidden }
+.numberFrame:focus-within .numberPreview { display: none }
+.rainColumn:last-child label { color: var(--accent) }
+.dailyEditor .totals + p { margin: 8px 0 18px }
+.soilControls { grid-template-columns: 1fr 112px; align-items: end; gap: 24px; margin-top: 8px }
+#soilPct { color: var(--accent); font-size: 20px; font-weight: 620 }
+#soil { --fill: #137887; background: linear-gradient(to right,#d4ac75,#88bd95,#2185aa) center / 100% 8px no-repeat }
+#manualError { margin: 12px 0 }
+#manual aside { position: sticky; top: 22px; min-width: 0 }
+#manual .assessment { margin-top: 0 }
+#resultPlace { display: block; font-weight: 570; max-width: 66%; line-height: 1.15; font-size: clamp(14px,4cqw,20px) }
+#manualChance.noNumber { font-size: clamp(18px,6.5cqw,29px); letter-spacing: -.025em; max-width: 9ch }
+#manualMeaning { padding: 12px 4px 20px; line-height: 1.58 }
+#manual aside summary { min-height: 58px; padding-inline: 4px }
+#manual aside summary .icon { color: var(--accent) }
+#manualBreakdown { margin-bottom: 8px }
+#manualBreakdown dd { font-weight: 600 }
+#examples button { width: 100%; justify-content: space-between; gap: 6px; font-size: var(--label) }
+#examples button span { margin-left: auto; font-weight: 450; color: var(--sub) }
+#jumpResult { display: none }
+@media (max-width:1280px) {
+  #rainPanel { gap: 12px }
+  #rainScope button { font-size: 14px }
+  .rainLine label { flex: 1; font-size: var(--label) }
+  .rainLine { gap: 4px; flex-wrap: nowrap }
+  #rainNumber { width: clamp(99px,12vw,112px); flex: none }
+}
+@media (max-width: 970px) {
+  #rainPanel { grid-template-columns: minmax(192px,.83fr) minmax(0,1.17fr) }
+  .rainLine label { font-size: 14px }
+  #rainScope button { font-size: 13px }
+}
+@media (max-width:860px) {
+  .manualGrid { display: block }
+  #inputs, #manual aside { max-width: 590px; margin-inline: auto }
+  #manual aside { margin-top: 28px; position: static }
+  .manualHeading { max-width: 590px; margin: 22px auto }
+  .manualHeading p { font-size: 16px }
+  .manualNav { gap: 20px }
+  #peta.simulating #modes { justify-content: center }
+  #jumpResult {
+    position: sticky; top: 0; display: flex; z-index: 3; width: 100%; min-height: 50px; gap: 12px;
+    padding-inline: 15px; margin-bottom: 16px; background: #e4f4f5; border-radius: 12px;
+    box-shadow: 0 -12px 0 2px white; font-size: var(--label);
+  }
+  #jumpResult b { font-size: 19px; margin-left: auto; color: var(--accent) }
+  #jumpResult .icon { transform: rotate(90deg) }
+  #inputs :is(input,select) { scroll-margin-block: 68px 82px }
+}
+@media (max-width:600px) {
+  #rainPanel { grid-template-columns: 100%; gap: 10px; padding-block: 10px }
+  .scores > div { gap: 3px }
+  .scores > div:last-child { padding-block: 10px }
+  .scores .flag { font-size: 16px }
+  #coverage { flex-basis: auto }
+  .manualNav, #peta.simulating #modes { gap: 16px; font-size: var(--label) }
+  .manualNav a { text-align: center; min-height: 48px }
+  .rainbars { --gap: 8px }
+  .pair { gap: 10px }
+  .areaFields { grid-template-columns: 1.35fr 1fr }
+  #inputs select { padding-inline: 5px }
+  #rainScope button { font-size: var(--label) }
+  #scopeNote, #rainHelp { font-size: 14px }
+  html:not(.split) #rainPanel { grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px }
+  html:not(.split) :is(#rainControls,.rainContext) { display: contents }
+  html:not(.split) :is(#rainControls,.rainContext) > * { grid-column: 1/-1 }
+  html:not(.split) #rainControls > * { order: 1 }
+  html:not(.split) #rainPanel #rainDateRow { grid-column: 1; order: 2; margin-top: 6px }
+  html:not(.split) #rainPanel #rainReset { grid-column: 2; order: 2; margin-top: 6px; font-size: 14px }
+  html:not(.split) :is(#rainScope,#scopeNote,#rainHelp) { order: 3 }
+  #rainDateRow { justify-content: start }
+  #dateLabel, #coverage { display: none }
+  #inputs label { font-size: 14px }
+  .soilControls { grid-template-columns: 1fr 94px; gap: 16px }
+  #rainQuick button { font-size: 14px }
+  #simSummary { padding-top: 0 }
+  #peta.simulating #connection { order: 4 }
+  #peta.simulating #footerMap { order: 6 }
+  .rainColumn .numberPreview { font-size: 15px }
+  .dailyEditor .row span { margin-top: 0 }
+  #comparison h3 { margin-top: 8px }
+}
+@media (max-width:365px) {
+  .areaFields { grid-template-columns: 1fr }
+  #inputs label { font-size: 13px }
+  .rainbars { --gap: 5px }
+  .manualNav, #peta.simulating #modes { gap: 8px; font-size: 14px }
+  .manualNav a { padding-inline: 2px }
+  #jumpResult { gap: 5px; padding-inline: 10px; font-size: 14px }
+  #jumpResult b { font-size: 16px }
+  .rainLine label { font-size: 13px }
+  #rainNumber { width: 90px }
+  #rainReset { font-size: 13px; gap: 4px }
+  #rainReset .icon { width: 16px }
+  .rainColumn label { min-height: 90px; justify-content: space-between }
+  #examples button { font-size: 14px }
+}
+.split #rainPanel { display: block }
+.split #peta.simulating #modes { font-size: 14px; gap: 8px }
+.split #rainControls { margin-top: 12px }

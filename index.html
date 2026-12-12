@@ -5,116 +5,87 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Peta Risiko Banjir Jawa Barat</title>
   <meta name="description" content="Lihat perkiraan risiko banjir hari ini dan dua hari ke depan. Pilih kota atau kabupaten di Jawa Barat untuk melihat trennya.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="pages.css">
-  <link rel="stylesheet" href="simulation.css">
-  <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="reading.css">
-  <link rel="stylesheet" href="timeline.css">
-  <link rel="stylesheet" href="coast.css">
-  <link rel="stylesheet" href="explore.css">
-  <link rel="stylesheet" href="terrain.css">
-  <link rel="stylesheet" href="mobile.css">
-  <link rel="stylesheet" href="polish.css">
-  <link rel="stylesheet" href="symbols.css">
-  <link rel="stylesheet" href="outlook.css">
-  <link rel="stylesheet" href="fieldguide.css">
+  <link rel="preload" as="image" href="dry.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="light.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="medium.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="heavy.webp" fetchpriority="low">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css?v=1e955c9c">
+  <link rel="stylesheet" href="base.css?v=b878804a">
+  <link rel="stylesheet" href="peta.css?v=6a19209b">
+  <link rel="stylesheet" href="simulasi.css?v=6437bc7d">
+  <link rel="stylesheet" href="metode.css?v=a4a2038c">
 </head>
 <body>
 <header>
-  <a class="title" href="#peta"><svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 21C6 14 16 5 20 2c4 3 13.5 11.8 14 18" stroke="#087890" stroke-width="3.1"/>
-    <path d="M3 23.7c4 3 8.5 3.8 16.8-1.4 7.4-4.6 12.7-4 17.2-1.6" stroke="#2cb6ba" stroke-width="3.2"/>
-    <path d="M5.5 30c4.4 1.9 9.9 1.4 16.6-2.6 5.8-3.4 10-3.1 13.5-1.5M10 35.8c5.3.7 9.9-.9 14.7-3.9 2.6-1.6 5.2-2.1 7.2-2.1" stroke="#08748a" stroke-width="3.2"/>
-    </svg>Banjir Jawa Barat</a>
   <nav aria-label="Menu utama" id="nav">
     <a href="#peta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15m6-12v15"/></svg>Peta</a>
     <a href="#simulasi" id="scenario"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Simulasi</a>
     <a href="#model"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14Z"/></svg>Metode</a>
   </nav>
-  <div class="tools"><div id="freshness">
-    <button id="clock" aria-expanded="false" aria-controls="freshPanel" aria-label="Waktu pembaruan data"></button>
-    <div id="freshPanel" hidden>
-      <h2>Pembaruan data</h2>
-      <div id="freshRows" aria-live="polite"></div>
-      <p>Waktu terakhir situs menerima data, dalam WIB.</p>
-      <button id="syncAll" data-icon="retry">Perbarui data</button>
-    </div>
-  </div></div>
 </header>
 <main id="peta" aria-label="Peta banjir">
   <div id="maptools">
     <div id="lookup">
       <label class="search" data-icon="search"><input id="query" type="search" enterkeyhint="search" autocorrect="off" spellcheck="false" aria-label="Cari kabupaten atau kota" autocomplete="off" placeholder="Cari kabupaten atau kota" aria-controls="suggestions"></label>
-      <button id="locate" type="button" data-icon="position" aria-label="Lokasi saya" title="Lokasi saya"></button>
-      <div id="locateStatus" role="status" aria-live="polite" hidden></div>
+      <button id="closeSearch" data-icon="close" aria-label="Tutup pencarian" type="button"></button>
       <div id="suggestions" aria-label="Hasil pencarian" role="group" hidden></div>
     </div>
+    <button id="focusTime" hidden aria-pressed="false" aria-controls="timeline">Waktu</button>
     <button id="layers" data-icon="layers" aria-label="Lapisan peta" aria-expanded="false" aria-controls="layerMenu"><span>Lapisan</span></button>
     <button id="expand" data-icon="expand" aria-label="Mode fokus" aria-pressed="false"><span>Fokus</span></button>
-    <button id="focusTime" hidden aria-pressed="false" aria-controls="timeline">Waktu</button>
     <section id="layerMenu" aria-labelledby="layerTitle" hidden>
       <div class="layerHead"><h2 id="layerTitle">Lapisan peta</h2><button type="button" id="restoreLayers" data-icon="history" aria-label="Atur ulang lapisan">Atur ulang</button><button id="closeLayers" type="button" aria-label="Tutup lapisan" data-icon="close"></button></div>
       <svg class="layerDef" aria-hidden="true"><defs>
         <g id="miniAtlas">
-          <rect width="52" height="42" fill="#d7edf5"/>
-          <path d="M0 9 8 6 15 8 23 4 29 5 32 10 43 8 52 13V42H0Z" fill="#b3d9db"/>
-          <path d="M0 31 12 29 16 19 24 16 31 24 43 23 52 18V42H0Z" fill="#8bc1cb"/>
-          <path d="m0 31 12-2 4-10 8-3 7 8 12-1 9-5M13 7l3 12m13-14-5 11m7 8-6 6 3 12m15-19 2-14" fill="none" stroke="white" stroke-width="1.3"/>
+          <rect width="52" height="42" fill="var(--sea)"/>
+          <path d="M0 9 8 6 15 8 23 4 29 5 32 10 43 8 52 13V42H0Z" fill="var(--muted)"/>
+          <path d="M0 31 12 29 16 19 24 16 31 24 43 23 52 18V42H0Z" fill="var(--normal)"/>
+          <path d="m0 31 12-2 4-10 8-3 7 8 12-1 9-5M13 7l3 12m13-14-5 11m7 8-6 6 3 12m15-19 2-14" fill="none" stroke="var(--surface)" stroke-width="1.3"/>
         </g>
       </defs></svg>
       <label>
         <input type="checkbox" role="switch" id="showNames" checked>
-        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><text x="26" y="26" text-anchor="middle" fill="#15465a" stroke="white" stroke-width="3" paint-order="stroke" font-size="17" font-weight="650">Aa</text></svg>
+        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><text x="26" y="26" text-anchor="middle" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke" font-size="17" font-weight="600">Aa</text></svg>
         <span>Nama wilayah<small id="nameCount">27 wilayah</small></span><i class="toggleLine" aria-hidden="true"></i>
       </label>
       <label>
         <input type="checkbox" role="switch" id="showEvents">
-        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><g fill="#e45c31" stroke="white" stroke-width="1.6"><path d="M12 18l5 5-5 5-5-5ZM28 9l5 5-5 5-5-5ZM39 24l5 5-5 5-5-5Z"/></g></svg>
+        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><g fill="var(--alert)" stroke="var(--surface)" stroke-width="1.6"><path d="M12 18l5 5-5 5-5-5ZM28 9l5 5-5 5-5-5ZM39 24l5 5-5 5-5-5Z"/></g></svg>
         <span>Titik banjir<small id="eventCount"></small></span><i class="toggleLine" aria-hidden="true"></i>
       </label>
       <label>
         <input type="checkbox" role="switch" id="showStations">
-        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><g fill="#103449" stroke="white" stroke-width="1.45" stroke-linejoin="round"><path d="m13 13 5 10H8ZM29 24l5 10H24ZM39 8l5 10H34Z"/></g></svg>
+        <svg viewBox="0 0 52 42" preserveAspectRatio="xMidYMid slice" class="layerArt" aria-hidden="true"><use href="#miniAtlas"/><g fill="var(--ink)" stroke="var(--surface)" stroke-width="1.45" stroke-linejoin="round"><path d="m13 13 5 10H8ZM29 24l5 10H24ZM39 8l5 10H34Z"/></g></svg>
         <span>Stasiun hujan<small id="stationCount"></small></span><i class="toggleLine" aria-hidden="true"></i>
       </label>
     </section>
   </div>
-  <div id="modes" class="seg" role="group" aria-label="Mode peta"><button data-icon="map" id="current" aria-pressed="true">Risiko</button><button data-icon="history" id="history">Riwayat</button><button id="rainTab" hidden>Ubah hujan</button><button id="manualTab" hidden>Data sendiri</button><button id="demo" hidden>Contoh Karawang</button></div>
-  <section id="mapframe" aria-label="Peta interaktif Jawa Barat">
-    <canvas id="water" aria-hidden="true"></canvas>
-    <canvas id="surface" tabindex="0" aria-label="Pilih wilayah pada peta atau dari daftar. Geser dengan tombol panah. Perbesar dengan plus dan perkecil dengan minus."></canvas>
-    <div class="compass" aria-hidden="true">
-      <svg viewBox="0 0 50 65"><text x="25" y="10" text-anchor="middle">U</text><g transform="translate(25 37)" stroke="currentColor">
-      <circle fill="none" r="14"/><path d="M0-20 4-4 20 0 4 4 0 20-4 4-20 0-4-4Z" fill="var(--paper)"/><path d="M0-20 0 0-4-4M20 0H0L4-4M0 20V0L4 4M-20 0H0L-4 4" fill="currentColor"/><circle r="2" fill="var(--paper)"/></g></svg>
-    </div>
-    <div id="mapScale" aria-hidden="true"></div>
-    <div id="mapright">
-  
-      <button id="backView" data-icon="backView" title="Tampilan sebelumnya" aria-label="Kembali ke tampilan sebelumnya" hidden></button>
-      <button id="plus" data-icon="plus" aria-label="Perbesar"></button>
-      <button id="minus" data-icon="minus" aria-label="Perkecil"></button>
-      <button id="home" data-icon="target" aria-label="Kembali ke seluruh provinsi"></button>
-    </div>
-    <button id="callout" hidden></button>
-    <div id="simMarker" hidden>Simulasi hujan</div>
-    <div id="legend"></div>
-    <div id="tip" hidden></div>
-    <button id="focusInfo" hidden></button>
-    <button id="overview" hidden aria-label="Kembali ke peta Jawa Barat" title="Kembali ke peta Jawa Barat"><canvas aria-hidden="true" width="264" height="164"></canvas></button>
-  </section>
+  <div id="modes" class="seg" role="group" aria-label="Mode peta"><button data-icon="map" id="current" aria-pressed="true">Risiko</button><button data-icon="history" id="history">Riwayat</button><button id="rainTab" data-icon="rain" hidden>Ubah hujan</button><button id="manualTab" data-icon="calc" hidden>Data sendiri</button></div>
+  <div id="mapSlot">
+    <section id="mapframe" aria-label="Peta interaktif Jawa Barat">
+      <div id="mapDrawing">
+        <canvas id="water" aria-hidden="true"></canvas>
+        <canvas id="surface" tabindex="0" aria-label="Pilih wilayah pada peta atau dari daftar. Geser dengan tombol panah. Perbesar dengan plus dan perkecil dengan minus."></canvas>
+      </div>
+      <div id="placeNames" aria-hidden="true"></div>
+      <div id="mapScale" aria-hidden="true"></div>
+      <div id="mapright">
+        <button id="backView" data-icon="backView" title="Tampilan sebelumnya" aria-label="Kembali ke tampilan sebelumnya" hidden></button>
+        <button id="plus" data-icon="plus" aria-label="Perbesar"></button>
+        <button id="minus" data-icon="minus" aria-label="Perkecil"></button>
+        <button id="home" data-icon="target" aria-label="Kembali ke seluruh provinsi"></button>
+      </div>
+      <button id="callout" hidden></button>
+      <div id="simMarker" hidden>Simulasi hujan</div>
+      <div id="legend" role="group" aria-label="Legenda peta"></div>
+      <div id="tip" hidden></div>
+      <button id="focusInfo" hidden></button>
+      <button id="overview" hidden aria-label="Kembali ke peta Jawa Barat" title="Kembali ke peta Jawa Barat"><canvas aria-hidden="true" width="264" height="164"></canvas></button>
+    </section>
+  </div>
   <section id="timeline" aria-label="Garis waktu">
     <div id="weatherGate" hidden>
-      <svg class="rainSketch" viewBox="0 0 120 66" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 49Q17 48 29 36T53 34L82 53H3" fill="#e2f2f6"/>
-        <path d="M27 53Q46 51 67 35T94 37Q104 48 117 49L117 53Z" fill="#c1e5ea"/>
-        <path d="M3 49Q17 48 29 36T53 34L59 38M29 53Q46 51 67 35T94 37Q104 48 117 49" stroke="#4c97a7" stroke-width="1.6"/>
-        <path d="M33 56q12 3 27 0t27 0M48 62q10 1 23-1" stroke="#07869a" stroke-width="2"/>
-        <g class="weatherCloud" stroke="#08687d" stroke-width="2">
-          <path d="M48 25a7 7 0 0 1 1-14 12 12 0 0 1 23.4 1A7 7 0 0 1 74 26H48Z" fill="#fff"/>
-          <path class="drizzle" d="M54 30l-2 5m10-5-3 8m11-8-2 4"/>
-        </g>
-      </svg>
     </div>
     <div id="player">
       <div id="when" aria-live="off"></div>
@@ -130,66 +101,82 @@
   <section id="rainPanel" aria-label="Pengaturan simulasi hujan" hidden>
     <div class="rainContext">
       <div id="simTag"><b>Simulasi hujan</b><button id="exitSim">Keluar</button></div>
-      <div id="rainDateRow"><label id="dateLabel" for="rainDate">Acuan WIB</label><select id="rainDate" aria-label="Tanggal acuan WIB"></select>
-        <span id="demoDate"></span><span id="coverage"></span></div>
+      <div id="rainDateRow"><label id="dateLabel" for="rainDate">Tanggal</label><select id="rainDate" aria-label="Tanggal acuan WIB"></select>
+        <span id="coverage"></span></div>
       <div class="seg" id="rainScope" role="group" aria-label="Cakupan hujan">
-        <button id="allRain">Seluruh wilayah</button><button id="oneRain">Wilayah terpilih</button>
+        <button id="allRain">Semua wilayah</button><button id="oneRain">Satu wilayah</button>
       </div>
       <p id="scopeNote"></p>
       <p id="rainHelp"></p>
     </div>
     <div id="rainControls">
       <div class="rainLine">
-        <label for="rainNumber">Curah hujan</label>
+        <label for="rainNumber">Hujan simulasi</label>
         <input id="rainNumber" type="number" inputmode="decimal" min="0" max="150" step="1" aria-label="Curah hujan dalam mm per hari" aria-describedby="rainError rainHelp">
         <span>mm/hari</span>
       </div>
       <div class="rainTrack">
         <input id="rainSlider" aria-label="Geser hujan hari H dalam mm per hari" type="range" min="0" max="150" step="1">
-        <div aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span></div>
+
       </div>
       <div id="rainQuick" role="group" aria-label="Pilih hujan dalam mm per hari">
-        <button data-rain="0">0</button><button data-rain="10">10</button><button data-rain="20">20</button><button data-rain="50">50</button><button data-rain="100">100</button>
+        <button data-rain="0">0</button><button data-rain="10">10</button><button data-rain="20">20</button><button data-rain="50">50</button><button data-rain="100">100</button><button data-rain="150">150</button>
       </div>
       <p id="rainError" role="alert" hidden></p>
-      <button id="rainReset" data-icon="retry">Pulihkan acuan</button>
+      <button id="rainReset" data-icon="retry">Atur ulang</button>
     </div>
-    <div id="rainEmpty" hidden><b>Data simulasi belum lengkap</b><p id="emptyNote"></p><button id="simRetry">Coba lagi</button></div>
+    <div id="rainEmpty" hidden><b>Data simulasi belum lengkap</b><p id="emptyNote"></p><a href="#manual" id="offlineManual">Masukkan data sendiri</a><button id="simRetry">Coba lagi</button></div>
   </section>
   <div id="connection">
     <div id="network" role="status"></div>
     <div id="simSummary" hidden>
       <div class="row"><b>Simulasi hujan</b><button id="exitTop">Keluar</button></div>
-      <div id="counts"></div><p id="changeCount" role="status"></p><p id="simCaution"></p>
+      <div id="simDistribution" aria-hidden="true"></div><div id="counts" role="group" aria-label="Jumlah wilayah per kategori"></div><p id="changeCount" role="status"></p>
     </div>
   </div>
   <section id="detail" hidden aria-label="Detail wilayah"></section>
   <section id="regions">
-    <div id="find"><div class="row"><h2>Wilayah</h2><button id="sort" data-icon="sort">Tertinggi</button></div><div id="summary"></div><div id="listGuide" hidden><span>Wilayah</span><span>Perkiraan peluang banjir</span></div></div>
+    <div id="find"><div class="row"><h2>Wilayah</h2><button id="sort" data-icon="sort">Tertinggi</button></div><div id="summary"></div><div id="listGuide" aria-hidden="true" hidden><span>Wilayah</span><span>Peluang banjir</span></div></div>
     <div id="list"></div>
   </section>
-  <div id="credits">Batas wilayah &copy; geoBoundaries, CC BY 4.0 <span aria-hidden="true"></span> Cuaca &copy; Open-Meteo, CC BY 4.0</div>
+  <div id="footerMap">
+  <div id="freshness">
+    <button id="clock" aria-expanded="false" aria-controls="freshPanel" aria-label="Waktu pembaruan data"></button>
+    <div id="freshPanel" hidden>
+      <h2>Pembaruan data</h2>
+      <div id="freshRows" aria-live="polite"></div>
+      <p>Waktu terakhir situs menerima data, dalam WIB.</p>
+      <button id="syncAll" data-icon="retry">Perbarui data</button>
+    </div>
+  </div>
+  <div id="credits"><a href="https://www.geoboundaries.org/" rel="noopener" target="_blank">geoBoundaries</a><span aria-hidden="true"></span><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a><span aria-hidden="true"></span><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a></div>
+  </div>
 </main>
-<main id="manual" class="page" hidden></main>
-<main id="model" class="page" hidden></main>
-<script src="data.js"></script>
-<script src="model.js"></script>
-<script src="calibration.js"></script>
-<script src="ui.js"></script>
-<script src="mobile.js"></script>
-<script src="cartography.js"></script>
-<script src="atlas.js"></script>
-<script src="pages.js"></script>
-<script src="simulation.js"></script>
-<script src="landscape.js"></script>
-<script src="summary.js"></script>
-<script src="outlook.js"></script>
-<script src="reading.js"></script>
-<script src="timeline.js"></script>
-<script src="motion.js"></script>
-<script src="navigation.js"></script>
-<script src="explorer.js"></script>
-<script src="guide.js"></script>
-<script src="app.js"></script>
+<div id="readingPages">
+  <main id="manual" class="page" hidden></main>
+  <main id="model" class="page" hidden></main>
+</div>
+<script src="data.js?v=7b7b922e"></script>
+<script src="model.js?v=3e0c273d"></script>
+<script src="calibration.js?v=b3d522aa"></script>
+<script src="ui.js?v=936fc7e0"></script>
+<script src="mobile.js?v=d49ab087"></script>
+<script src="cartography.js?v=64eac1f6"></script>
+<script src="labels.js?v=8d21fcac"></script>
+<script src="atlas.js?v=aa357e19"></script>
+<script src="outlook.js?v=0749a9be"></script>
+<script src="pages.js?v=a438d79f"></script>
+<script src="simulation.js?v=3c089273"></script>
+<script src="landscape.js?v=06ca6e55"></script>
+<script src="summary.js?v=8dcd6851"></script>
+<script src="reading.js?v=df9af43a"></script>
+<script src="manual.js?v=6375cbdb"></script>
+<script src="timeline.js?v=94673a3f"></script>
+<script src="motion.js?v=24108fc6"></script>
+<script src="navigation.js?v=612fedb2"></script>
+<script src="explorer.js?v=3569f696"></script>
+<script src="downloads.js?v=3fe7190c"></script>
+<script src="guide.js?v=0e38d585"></script>
+<script src="app.js?v=6350711e"></script>
 </body>
 </html>

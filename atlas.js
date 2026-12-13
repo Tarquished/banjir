@@ -130,7 +130,7 @@ const atlas = (() => {
     ctx.restore();
   }
   const lake = shape(G.geo.lake.features.flatMap(rings));
-  function drawLake() {
+  function drawLake(ctx) {
     ctx.save();
     ctx.strokeStyle = ink.surface;
     ctx.lineWidth = 1.9 / scale;
@@ -163,7 +163,8 @@ const atlas = (() => {
     ctx.restore();
   }
   const adjacent = shape(G.geo.context.features.flatMap(rings));
-  const dots = [G.events, G.stations].map(arr => arr.map(p => [...project(p), p[2]]));
+  const drawEvents = markerLayer(G.events, project);
+  const drawStations = markerLayer(G.stations, project, true);
   const view = { x: 0, y: 0, z: 1 };
   let w, h, dpr, scale, cx, cy, frame, camera, change, hover, drag, featured;
   function miniature(k) {
@@ -213,6 +214,7 @@ const atlas = (() => {
   }
   const screen = ([x, y]) => [cx + (x - view.x) * scale, cy + (y - view.y) * scale];
   function colors() {
+    terrain.invalidate();
     const max = state.history ? highest() : 1;
     for (const s of shapes) {
       s.from = s.color;
@@ -221,7 +223,7 @@ const atlas = (() => {
     }
     featured = names.filter(k => valid(value(k))).sort((a, b) => value(b) - value(a))[0];
   }
-  function hatch(s) {
+  function hatch(ctx, s) {
     ctx.save();
     ctx.clip(s.path, 'evenodd');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -311,25 +313,7 @@ const atlas = (() => {
     ctx.stroke();
   }
   $('callout').onclick = () => selectRegion(featured);
-  function paint(t) {
-    if (!w || !h) return;
-    const split = handset.split(),
-      small = w <= 600 || split;
-    const { top, bottom } = handset.insets(h, layout?.focus);
-
-    const compact = split ? 1 : soften((664 - w) / 64);
-    const inset = split ? 0 : 44 * compact;
-    cx = (w - inset) * 0.49;
-    cy = (h + top - bottom) * 0.5;
-    scale =
-      Math.max(1, Math.min((w - inset) / (2.94 - 0.16 * compact), (h - top - bottom) / 1.98)) * view.z;
-    updateEmphasis(performance.now());
-    ctx.clearRect(0, 0, w, h);
-    grid();
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(scale, scale);
-    ctx.translate(-view.x, -view.y);
+  function drawLand(ctx, t, small) {
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     art.water(ctx, view.z);
@@ -349,7 +333,7 @@ const atlas = (() => {
       s.color = t === 1 ? s.to : mix(s.from, s.to, t);
       ctx.fillStyle = 'rgb(' + s.color + ')';
       ctx.fill(s.path, 'evenodd');
-      if (!waitingRisk() && !state.history && !valid(value(s.k))) hatch(s);
+      if (!waitingRisk() && !state.history && !valid(value(s.k))) hatch(ctx, s);
       if (lit > 0.001 && s.k !== state.selected && s.k !== hover) {
         ctx.fillStyle = 'rgba(' + rgb(ink.surface) + ',' + 0.33 * lit + ')';
         ctx.fill(s.path, 'evenodd');
@@ -359,7 +343,56 @@ const atlas = (() => {
     ctx.strokeStyle = ink.surface + 'ed';
     ctx.lineWidth = (small ? 1.05 : 1.45) / scale;
     for (const s of shapes) ctx.stroke(s.path);
-    drawLake();
+    drawLake(ctx);
+  }
+  const terrain = mapRaster(
+    { left: -1.67, right: 1.58, top: -1.15, bottom: 1.15 },
+    (pen, area) => {
+      pen.translate(-area.left, -area.top);
+      pen.scale(area.scale, area.scale);
+      drawLand(pen, 1, w <= 600 || handset.split());
+    },
+    2200000
+  );
+  function paint(t) {
+    if (!w || !h) return;
+    const split = handset.split(),
+      small = w <= 600 || split;
+    const { top, bottom } = handset.insets(h, layout?.focus);
+
+    const compact = split ? 1 : soften((664 - w) / 64);
+    const inset = split ? 0 : 44 * compact;
+    cx = (w - inset) * 0.49;
+    cy = (h + top - bottom) * 0.5;
+    scale =
+      Math.max(1, Math.min((w - inset) / (2.94 - 0.16 * compact), (h - top - bottom) / 1.98)) * view.z;
+    updateEmphasis(performance.now());
+    ctx.clearRect(0, 0, w, h);
+    grid();
+    const viewport = {
+      x: cx - view.x * scale,
+      y: cy - view.y * scale,
+      w,
+      h,
+      scale,
+      dpr,
+      moving: !!(camera || layout || pinch)
+    };
+    const large = w * h * dpr * dpr > 1800000;
+    const useCache =
+      !large &&
+      !layout &&
+      t === 1 &&
+      (lit === 0 || (lit === 1 && !hover)) &&
+      (state.history || waitingRisk() || shapes.every(s => valid(value(s.k))));
+    if (useCache) terrain.paint(ctx, viewport, [state.selected, lit, small].join('/'));
+    else if (large && !layout) terrain.reset();
+    ctx.save();
+    ctx.translate(viewport.x, viewport.y);
+    ctx.scale(scale, scale);
+    if (!useCache) drawLand(ctx, t, small);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
     for (const k of new Set([state.selected, hover])) {
       if (!k) continue;
       if (k === hover && k !== state.selected && !sim) {
@@ -403,39 +436,9 @@ const atlas = (() => {
       ctx.restore();
     }
     const now = performance.now();
-    for (const [j, id] of ['showEvents', 'showStations'].entries()) {
-      const opacity = fade(id, now);
-      if (!opacity) continue;
-      const factor = Math.max(0.5, Math.min(1, scale / 360));
-      const radius = 2.85 * factor,
-        tri = 4.1 * factor;
-      ctx.save();
-      ctx.globalAlpha = opacity * (0.65 + 0.35 * factor);
-      ctx.fillStyle = j ? ink.ink : ink.alert;
-      ctx.lineWidth = 0.7 + 0.9 * factor;
-      ctx.strokeStyle = ink.surface;
-      ctx.beginPath();
-      for (const p of dots[j]) {
-        if (!j && state.history && state.year >= 0 && p[2] !== years[state.year]) continue;
-        const [x, y] = screen(p);
-        if (x < 0 || x > w || y < 0 || y > h) continue;
-        if (j) {
-          ctx.moveTo(x, y - tri);
-          ctx.lineTo(x + tri, y + tri * 0.8);
-          ctx.lineTo(x - tri, y + tri * 0.8);
-          ctx.closePath();
-        } else {
-          ctx.moveTo(x, y - radius);
-          ctx.lineTo(x + radius, y);
-          ctx.lineTo(x, y + radius);
-          ctx.lineTo(x - radius, y);
-          ctx.closePath();
-        }
-      }
-      ctx.stroke();
-      ctx.fill();
-      ctx.restore();
-    }
+    const year = state.history && state.year >= 0 ? years[state.year] : null;
+    drawEvents(ctx, viewport, fade('showEvents', now), year);
+    drawStations(ctx, viewport, fade('showStations', now));
     labelCount = labels.draw({ w, h, cy, screen, scale, zoom: view.z, opacity: fade('showNames', now) });
     pin();
   }

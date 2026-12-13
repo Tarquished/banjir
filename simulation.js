@@ -113,11 +113,11 @@ function simulationContext() {
     state.loading && !n ? 'Memuat cuaca' : one && !k ? 'Pilih satu wilayah' : 'Data cuaca belum lengkap';
   $('emptyNote').textContent = n
     ? one && k
-      ? 'Coba tanggal lain atau isi data sendiri.'
+      ? 'Coba tanggal lain atau pilih Input manual.'
       : ''
     : state.loading
       ? ''
-      : 'Simulasi dengan data sendiri tetap bisa digunakan.';
+      : 'Simulasi tetap bisa dicoba lewat Input manual.';
   $('offlineManual').hidden = !!(ready || (n && one && !k));
   $('simRetry').hidden = !!n || state.loading;
   $('exitTop').textContent = $('exitSim').textContent = 'Ke peta';
@@ -177,10 +177,10 @@ function renderSimSummary() {
 }
 function simulationBody(k) {
   if (!sim.base[k])
-    return `<p>Data untuk ${localName(k)} belum lengkap. Pilih tanggal lain atau <a href="#manual">masukkan data sendiri</a>.</p>`;
+    return `<p>Data untuk ${localName(k)} belum lengkap. Pilih tanggal lain atau gunakan <a href="#manual">Input manual</a>.</p>`;
   return `<div id="comparison" aria-live="polite" aria-atomic="true"></div>
-    <details id="simInputs"><summary>Rincian perhitungan</summary><div class="foldBody">
-      <table><thead><tr><th>Masukan</th><th>Awal</th><th>Simulasi</th></tr></thead>
+    <details id="simInputs"><summary>Detail perhitungan</summary><div class="foldBody">
+      <table><thead><tr><th>Input</th><th>Awal</th><th>Simulasi</th></tr></thead>
       <tbody>${labels.map((name, i) => `<tr><td>${i === 0 ? 'Hujan hari pilihan' : i < 4 ? i + ' hari sebelumnya' : name}${i < 7 ? ' (mm)' : i === 7 ? ' (m³/m³)' : i === 8 ? ' (m)' : ''}</td><td></td><td></td></tr>`).join('')}</tbody></table>
       <p>Peluang berlaku untuk satu hari di ${localName(k)}. ${k === cimahi ? 'Persentase mengikuti kalibrasi lokal Cimahi.' : 'Persentase mengikuti frekuensi banjir dalam data validasi.'} Kategori mengikuti skor asli.</p>
       <p>Total hujan 3, 7, dan 30 hari menyertakan hujan pada ${fmtDate(sim.date)}.</p>

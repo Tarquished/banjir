@@ -30,15 +30,15 @@ function soilSection() {
 }
 function manualForm() {
   return `<div class="manualNav" aria-label="Pilihan simulasi">
-    <a href="#simulasi">${icon('rain')}Ubah hujan</a><a href="#manual" aria-current="page">${icon('calc')}Data sendiri</a>
+    <a href="#simulasi">${icon('rain')}Ubah hujan</a><a href="#manual" aria-current="page">${icon('calc')}Input manual</a>
   </div>
   <div class="manualHeading">
-    <h1>Simulasi data sendiri</h1>
+    <h1>Input manual</h1>
     <p>Atur hujan dan kelembapan tanah untuk melihat perubahan peluang banjir.</p>
   </div>
   <div class="manualGrid">
     <div id="inputs">
-      <button id="jumpResult" type="button" aria-label="Lihat hasil simulasi"><span>Peluang banjir</span><b></b>${icon('right')}</button>
+      <button id="jumpResult" type="button" aria-label="Peluang banjir"><span>Peluang banjir</span><b></b>${icon('right')}</button>
       <div class="pair areaFields">
         <label>Wilayah<select id="kab">${names.map(k => `<option>${k}</option>`).join('')}</select></label>
         <label>Bulan<select id="bulan">${months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></label>
@@ -69,7 +69,7 @@ function manualForm() {
           </div>
         </div>
         <p id="manualMeaning"></p>
-        <details class="manualTech"><summary>${detailIcon('math')}Rincian perhitungan</summary>
+        <details class="manualTech"><summary>${detailIcon('math')}Detail perhitungan</summary>
           <div class="foldBody">
             <div class="scoreMeter"><i></i></div>
             <div class="thresholds"><span>Normal</span><span>Waspada</span><span>Siaga</span></div>
@@ -132,7 +132,7 @@ function prepareManual() {
         kelembapan_tanah: I.sm_median,
         bulan: +todayWIB().slice(5, 7)
       },
-      'Isian awal tanpa hujan'
+      'Mulai dari nol'
     );
   }
 }
@@ -185,7 +185,7 @@ function renderManual(k, x, error) {
   const number = $('manualChance'),
     status = $('manualStatus'),
     detail = $('result').querySelector('details');
-  const next = error ? 'Cek isian' : chance || 'Belum tersedia';
+  const next = error ? 'Cek input' : chance || 'Belum ada';
   if (number.textContent !== next) {
     number.classList.toggle('noNumber', !chance);
     number.innerHTML = chance ? chance.slice(0, -1).replace('<', '&lt;') + '<span>%</span>' : next;
@@ -198,7 +198,7 @@ function renderManual(k, x, error) {
   $('manualMeaning').innerHTML = error || plainChance(p, k);
   $('manualMeaning').classList.toggle('invalid', !!error);
   $('jumpResult').querySelector('b').textContent = next;
-  $('jumpResult').setAttribute('aria-label', 'Lihat hasil simulasi, ' + next);
+  $('jumpResult').setAttribute('aria-label', 'Peluang banjir, ' + next + '. Lihat hasil simulasi');
   detail.hidden = !!error;
   updateWeatherArt(valid(x[0]) && x[0] >= 0 ? x[0] : 0);
   if (error) return;
@@ -251,7 +251,7 @@ $('inputs').oninput = e => {
   const target = e.target;
   if (target.id === 'kab' && !manualEdited && useWeather(target.value)) return;
   manualEdited = true;
-  sourceLabel = 'Data sendiri';
+  sourceLabel = 'Input manual';
   if (target.dataset.for || target.id === 'soil') {
     const field = $(target.dataset.for || 'kelembapan_tanah');
     field.value = target.value;

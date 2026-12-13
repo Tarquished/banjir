@@ -19,12 +19,12 @@ function dailySummary(k, r) {
   const mm = r?.x[0],
     rain = valid(mm) ? num(mm, 1) + ' mm' : 'Belum ada data';
   if (!valid(r?.p))
-    return `<p class="noWeather">Data cuaca ${date} belum lengkap. Peluang banjir belum tersedia.</p>${riskOutlook(k)}`;
+    return `<p class="noWeather">Data cuaca ${date} belum lengkap. Estimasi peluang banjir belum ada.</p>${riskOutlook(k)}`;
   const name = statusOf(r.p),
     chance = chanceLabel(r.p, k);
   const rainTitle = past ? 'Curah hujan' : 'Prakiraan hujan';
   const number = chance ? chance.slice(0, -1).replace('<', '&lt;') : '';
-  const result = number ? `<b>${number}<span>%</span></b>` : '<strong>Belum tersedia</strong>';
+  const result = number ? `<b>${number}<span>%</span></b>` : '<strong>Belum ada</strong>';
   return `<section class="assessment" aria-label="Peluang banjir ${date}">
     <div class="valley ${name}">
       ${valid(mm) ? ridgeArt(mm) : ''}
@@ -72,7 +72,7 @@ function inputDetails(k, r) {
       </dl>
       <div class="dataConclusion">
         <span>${when}</span>
-        <p>${chance ? `Berdasarkan data ini, perkiraan peluang banjir di ${place} sebesar <b>${chance}</b>.` : `Data di ${place} masuk kategori <b>${statusOf(p)}</b>. Persentase belum tersedia.`}</p>
+        <p>${chance ? `Berdasarkan data ini, perkiraan peluang banjir di ${place} sebesar <b>${chance}</b>.` : `Data di ${place} masuk kategori <b>${statusOf(p)}</b>. Persentase belum ada.`}</p>
       </div>
     </div>
   </details>`;
@@ -84,7 +84,7 @@ function riskExplanation(k, r) {
     label = chanceLabel(p, k);
   const inputValue = (v, i) =>
     !valid(v)
-      ? 'Tidak tersedia'
+      ? 'Belum ada'
       : i === 9
         ? months[v - 1]
         : num(v, i === 7 ? 4 : 2) + (i === 7 ? ' m&sup3;/m&sup3;' : i === 8 ? ' m' : ' mm');
@@ -109,17 +109,17 @@ function riskExplanation(k, r) {
   return (
     inputDetails(k, r) +
     `<details class="explainRisk calculus">
-    <summary>${detailIcon('math')}Rincian perhitungan</summary>
+    <summary>${detailIcon('math')}Detail perhitungan</summary>
     <div class="foldBody">
       <h3>Dari data ke skor</h3>
-      <p>${M.kind} mengolah 10 masukan dengan ${M.trees.length} pohon keputusan. Setiap pohon mengenali pola dari catatan hujan dan banjir tahun 2020 sampai 2023.</p>
+      <p>${M.kind} mengolah 10 input dengan ${M.trees.length} pohon keputusan. Setiap pohon mengenali pola dari catatan hujan dan banjir tahun 2020 sampai 2023.</p>
       <p>Skor gabungannya <strong>${scoreText(p)}</strong> dari 1, ${range}.</p>
       <div class="scoreMeter" aria-hidden="true" style="--position:${p * 100}%"><i></i></div>
       <div class="thresholds"><span>Normal</span><span>Waspada</span><span>Siaga</span></div>
       <p>Model menentukan status sebelum membulatkan skor untuk tampilan.</p>
       <h3>Dari skor ke peluang</h3>
       <p>${k === cimahi ? 'Kalibrasi lokal memakai 32 hari banjir dari 1.827 hari di Cimahi pada 2020 sampai 2024. Data hujan dan tanah berasal dari Open-Meteo di titik stasiun Cimahi.' : 'Kalibrasi menyesuaikan skor dengan seberapa sering banjir tercatat pada kondisi serupa di tahun 2024.'} ${!label ? 'Skor ini berada di luar rentang kalibrasi.' : `Hasil untuk ${fmtDate(r.date, true)} adalah <b>${label}</b>.`}</p>
-      <details class="inputsUsed"><summary>Nilai masukan model</summary><dl>${x.map((v, i) => `<dt>${inputNames[i]}</dt><dd>${inputValue(v, i)}</dd>`).join('')}</dl></details>
+      <details class="inputsUsed"><summary>Input model</summary><dl>${x.map((v, i) => `<dt>${inputNames[i]}</dt><dd>${inputValue(v, i)}</dd>`).join('')}</dl></details>
       ${complete(r) ? `<button type="button" id="tryRain">Simulasikan hujan di ${k} ${icon('right')}</button>` : ''}
     </div></details>`
   );

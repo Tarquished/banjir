@@ -10,17 +10,17 @@ Ekstrak paket, masuk ke folder yang memuat `index.html`, lalu jalankan perintah 
 python -m http.server
 ```
 
-Buka [halaman lokal](http://localhost:8000/). Untuk GitHub Pages, unggah isi folder, termasuk `unduhan/`, ke akar cabang publikasi. Pastikan `index.html` berada di akar tersebut. Pada Settings, pilih Pages, Deploy from a branch, cabang publikasi dan folder `/(root)`, lalu simpan. Website statis ini tidak memerlukan proses build. Cuaca memerlukan koneksi ke Open-Meteo.
+Buka [halaman lokal](http://localhost:8000/). Untuk GitHub Pages, unggah isi folder, termasuk `scripts/` dan `unduhan/`, ke akar cabang publikasi. Pastikan `index.html` berada di akar tersebut. Pada Settings, pilih Pages, Deploy from a branch, cabang publikasi dan folder `/(root)`, lalu simpan. Website statis ini tidak memerlukan proses build. Cuaca memerlukan koneksi ke Open-Meteo.
 
 ## Cara menggunakan
 
-1. **Peta**. Cari wilayah atau ketuk peta. Baca status, perkiraan peluang banjir dan hujan pada tanggal pilihan. Gunakan grafik untuk berpindah tanggal. Buka Detail cuaca dan wilayah untuk melihat masukan, lalu Rincian perhitungan untuk melihat skor. Warna biru kehijauan di Waduk Cirata menandai perairan. Ketuk waduk atau perbesar peta untuk membaca namanya. Gunakan Lapisan untuk nama wilayah, titik kejadian atau stasiun. Pilih Riwayat untuk melihat jumlah kejadian per tahun.
-2. **Simulasi**. Pilih wilayah, geser curah hujan, lalu bandingkan acuan dengan skenario. Pilih Data sendiri untuk mengatur empat hari hujan, total mingguan dan bulanan, serta kelembapan tanah. Simulasi mengubah masukan lokal selama sesi dan tidak mengubah data penelitian.
-3. **Metode**. Baca hubungan antara curah hujan, skor, dan peluang banjir. Ubah kelompok hari pada grafik 100 kotak. Baca hasil uji dan batasan, lalu buka Data dan unduhan untuk mengambil berkas penelitian.
+1. **Peta**. Cari wilayah atau ketuk peta. Baca status, perkiraan peluang banjir dan hujan pada tanggal pilihan. Gunakan Timeline untuk berpindah tanggal. Buka Detail cuaca dan wilayah untuk melihat input, lalu Detail perhitungan untuk melihat skor. Warna biru kehijauan di Waduk Cirata menandai perairan. Ketuk waduk atau gunakan Zoom in untuk membaca namanya. Gunakan Layer untuk nama wilayah, titik kejadian atau stasiun. Pilih Riwayat untuk melihat jumlah kejadian per tahun.
+2. **Simulasi**. Pilih wilayah, geser curah hujan, lalu bandingkan acuan dengan skenario. Pilih Input manual untuk mengatur empat hari hujan, total mingguan dan bulanan, serta kelembapan tanah. Simulasi mengubah input lokal selama sesi dan tidak mengubah data penelitian.
+3. **Metode**. Baca hubungan antara curah hujan, skor, dan peluang banjir. Ubah kelompok hari pada grafik 100 kotak. Baca hasil uji dan batasan, lalu buka Data & download untuk mengambil berkas penelitian.
 
 ## Gerak di antarmuka
 
-Peta selalu bergerak menuju wilayah yang dipilih, termasuk ketika efek animasi Windows dimatikan. Transisi tombol, panel, grafik dan lapisan juga tetap aktif. Perubahan ini hanya berlaku di website. Geser peta untuk menghentikan gerak kamera atau pilih wilayah lain untuk mengubah tujuan.
+Peta selalu bergerak menuju wilayah yang dipilih, termasuk ketika efek animasi Windows dimatikan. Transisi tombol, panel, grafik dan layer juga tetap aktif. Perubahan ini hanya berlaku di website. Geser peta untuk menghentikan gerak kamera atau pilih wilayah lain untuk mengubah tujuan.
 
 ### Ilustrasi dan label peta
 
@@ -28,7 +28,7 @@ Bentuk wilayah dan nama kota mengikuti posisi kamera yang sama. Google Sans Flex
 
 ## Melatih ulang
 
-1. Unduh dan ekstrak [dataset Mendeley versi 3](https://doi.org/10.17632/d7j3s64vvr.3). Buka terminal di folder `unduhan`.
+1. Download dan ekstrak [dataset Mendeley versi 3](https://doi.org/10.17632/d7j3s64vvr.3). Buka terminal di folder `unduhan`.
 2. Pasang pustaka Python.
 
 ```sh

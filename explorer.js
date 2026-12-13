@@ -74,7 +74,7 @@ function updateBackView() {
   const b = $('backView'),
     entry = viewTrail().at(-1);
   b.hidden = !entry;
-  const label = entry?.k ? 'Kembali ke ' + entry.k : 'Kembali ke tampilan sebelumnya';
+  const label = entry?.k ? 'Kembali ke ' + entry.k : 'Kembali';
   b.title = label;
   b.ariaLabel = label;
 }

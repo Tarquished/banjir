@@ -21,7 +21,7 @@ function stop() {
   clearInterval(interval);
   interval = null;
   $('play').innerHTML = icon('play');
-  $('play').ariaLabel = 'Putar garis waktu';
+  $('play').ariaLabel = 'Play';
 }
 function seek(index, playback = false) {
   if (waitingRisk()) return;
@@ -38,7 +38,7 @@ $('play').onclick = () => {
     return;
   }
   $('play').innerHTML = icon('pause');
-  $('play').ariaLabel = 'Jeda';
+  $('play').ariaLabel = 'Pause';
   const step = () => seek((timeIndex() + 1) % (lastIndex() + 1), true);
   interval = setInterval(step, state.history ? 1800 : 1200);
   step();

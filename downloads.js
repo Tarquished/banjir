@@ -24,17 +24,17 @@ const downloads = [
 ];
 function downloadChapter() {
   const rows = downloads.map(
-    ([name, size, description]) => `
+    ([name, size, description], index) => `
     <tr>
       <th scope="row">${name.replaceAll('_', '_<wbr>')}</th>
       <td>${description}</td>
       <td>${name.split('.').pop().toUpperCase()}</td>
-      <td>${size}</td>
-      <td><a href="unduhan/${name}" download="${name}" aria-label="Unduh ${name}, ${size}">Unduh</a></td>
+      <td id="fileSize${index}">${size}</td>
+      <td><a href="unduhan/${name}" download="${name}" aria-label="Download ${name}" aria-describedby="fileSize${index}">Download</a></td>
     </tr>`
   );
   return `<section class="sources">
-    ${chapter('unduhan', 'Data dan unduhan')}
+    ${chapter('unduhan', 'Data &amp; download')}
     <p>Catatan dari ${I.meta.stasiun_total} stasiun hujan dan ${num(I.meta.kejadian_banjir_total)} kejadian banjir mencakup tahun 2020 sampai 2025. Sebanyak ${num(G.events.length)} kejadian memiliki koordinat di peta.</p>
     <details><summary>Sumber data dan batas wilayah</summary><div class="foldBody">
       <p>Saputra, H., Dasanto, B. D., Tarigan, S. D., Santikayasa, I. P., &amp; Darmawan, Y. (2026).
@@ -46,7 +46,7 @@ function downloadChapter() {
     </div></details>
     <table id="downloadTable">
       <caption>Data olahan, kode dan hasil penelitian</caption>
-      <thead><tr>${['Nama file', 'Isi', 'Format', 'Ukuran', 'Tautan'].map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+      <thead><tr>${['Nama file', 'Isi', 'Format', 'Ukuran', 'Link'].map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
       <tbody>${rows.join('')}</tbody>
     </table>
   </section>`;

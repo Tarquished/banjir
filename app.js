@@ -41,9 +41,9 @@ function renderSummary() {
     $('network').innerHTML = pending
       ? state.loading
         ? '<strong>Memuat data cuaca</strong>'
-        : '<strong>Cuaca belum tersedia</strong>' + retry
+        : '<strong>Data cuaca belum ada</strong>' + retry
       : state.loading
-        ? icon('rain') + 'Memperbarui cuaca'
+        ? icon('rain') + 'Update cuaca'
         : state.weatherError
           ? icon('info') + 'Pembaruan gagal. Data terakhir masih ditampilkan.' + retry
           : icon('rain') + 'Data cuaca sebagian' + retry;
@@ -151,9 +151,12 @@ document.addEventListener('click', e => {
 $('lookup').onfocusout = e => {
   if (e.relatedTarget && !$('lookup').contains(e.relatedTarget)) suggestions.hidden = true;
 };
+function updateSortLabel() {
+  $('sort').innerHTML = icon('sort') + (state.sorted ? 'Tertinggi' : 'A-Z');
+}
 $('sort').onclick = () => {
   state.sorted = !state.sorted;
-  $('sort').innerHTML = icon('sort') + (state.sorted ? 'Tertinggi' : 'Abjad');
+  updateSortLabel();
   renderList();
   $('list').scrollTop = 0;
 };
@@ -298,7 +301,7 @@ function render(reset = false) {
   renderDetail(reset);
   if (!sim) timeline();
   legend();
-  $('sort').innerHTML = icon('sort') + (state.sorted ? 'Tertinggi' : 'Abjad');
+  updateSortLabel();
 }
 function showMode(history) {
   stop();
@@ -428,14 +431,13 @@ function setWide(on) {
   transitions.focusInfo();
   handset.fullscreen(on);
   transitions.mode();
-  $('expand').innerHTML = icon(on ? 'shrink' : 'expand') + '<span>' + (on ? 'Keluar' : 'Fokus') + '</span>';
-  $('expand').ariaLabel = on ? 'Keluar dari mode fokus' : 'Mode fokus';
+  $('expand').innerHTML = icon(on ? 'shrink' : 'expand') + '<span>' + (on ? 'Keluar' : 'Fullscreen') + '</span>';
+  $('expand').ariaLabel = on ? 'Keluar dari Fullscreen' : 'Fullscreen';
   pressed('expand', on);
   pressed('focusTime', false);
   $('peta').classList.remove('revealTime');
   handset.placeSummary();
   $('focusTime').hidden = !on || !!sim;
-  $('focusTime').innerHTML = icon('calendar') + '<span>Waktu</span>';
   layers(false);
 }
 $('focusTime').onclick = () =>

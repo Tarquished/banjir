@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="tokens.css?v=1e955c9c">
   <link rel="stylesheet" href="base.css?v=b878804a">
   <link rel="stylesheet" href="peta.css?v=33e2f1bf">
-  <link rel="stylesheet" href="simulasi.css?v=4505ae19">
+  <link rel="stylesheet" href="simulasi.css?v=337abe43">
   <link rel="stylesheet" href="metode.css?v=a4a2038c">
 </head>
 <body>
@@ -31,11 +31,11 @@
       <button id="closeSearch" data-icon="close" aria-label="Tutup pencarian" type="button"></button>
       <div id="suggestions" aria-label="Hasil pencarian" role="group" hidden></div>
     </div>
-    <button id="focusTime" hidden aria-pressed="false" aria-controls="timeline">Waktu</button>
-    <button id="layers" data-icon="layers" aria-label="Lapisan peta" aria-expanded="false" aria-controls="layerMenu"><span>Lapisan</span></button>
-    <button id="expand" data-icon="expand" aria-label="Mode fokus" aria-pressed="false"><span>Fokus</span></button>
+    <button id="focusTime" data-icon="calendar" hidden aria-label="Timeline" aria-pressed="false" aria-controls="timeline"><span>Timeline</span></button>
+    <button id="layers" data-icon="layers" aria-label="Layer peta" aria-expanded="false" aria-controls="layerMenu"><span>Layer</span></button>
+    <button id="expand" data-icon="expand" aria-label="Fullscreen" aria-pressed="false"><span>Fullscreen</span></button>
     <section id="layerMenu" aria-labelledby="layerTitle" hidden>
-      <div class="layerHead"><h2 id="layerTitle">Lapisan peta</h2><button type="button" id="restoreLayers" data-icon="history" aria-label="Atur ulang lapisan">Atur ulang</button><button id="closeLayers" type="button" aria-label="Tutup lapisan" data-icon="close"></button></div>
+      <div class="layerHead"><h2 id="layerTitle">Layer peta</h2><button type="button" id="restoreLayers" data-icon="history" aria-label="Reset layer">Reset</button><button id="closeLayers" type="button" aria-label="Tutup layer" data-icon="close"></button></div>
       <svg class="layerDef" aria-hidden="true"><defs>
         <g id="miniAtlas">
           <rect width="52" height="42" fill="var(--sea)"/>
@@ -61,39 +61,39 @@
       </label>
     </section>
   </div>
-  <div id="modes" class="seg" role="group" aria-label="Mode peta"><button data-icon="map" id="current" aria-pressed="true">Risiko</button><button data-icon="history" id="history">Riwayat</button><button id="rainTab" data-icon="rain" hidden>Ubah hujan</button><button id="manualTab" data-icon="calc" hidden>Data sendiri</button></div>
+  <div id="modes" class="seg" role="group" aria-label="Mode peta"><button data-icon="map" id="current" aria-pressed="true">Risiko</button><button data-icon="history" id="history">Riwayat</button><button id="rainTab" data-icon="rain" hidden>Ubah hujan</button><button id="manualTab" data-icon="calc" hidden>Input manual</button></div>
   <div id="mapSlot">
     <section id="mapframe" aria-label="Peta interaktif Jawa Barat">
       <div id="mapDrawing">
         <canvas id="water" aria-hidden="true"></canvas>
-        <canvas id="surface" tabindex="0" aria-label="Pilih wilayah pada peta atau dari daftar. Geser dengan tombol panah. Perbesar dengan plus dan perkecil dengan minus."></canvas>
+        <canvas id="surface" tabindex="0" aria-label="Pilih wilayah pada peta atau dari daftar. Geser dengan tombol panah. Zoom in dengan tombol plus. Zoom out dengan tombol minus."></canvas>
       </div>
       <div id="placeNames" aria-hidden="true"></div>
       <div id="mapScale" aria-hidden="true">
         <span id="distanceLabel"></span><i id="distanceBar"></i>
       </div>
       <div id="mapright">
-        <button id="backView" data-icon="backView" title="Tampilan sebelumnya" aria-label="Kembali ke tampilan sebelumnya" hidden></button>
-        <button id="plus" data-icon="plus" aria-label="Perbesar"></button>
-        <button id="minus" data-icon="minus" aria-label="Perkecil"></button>
-        <button id="home" data-icon="target" aria-label="Kembali ke seluruh provinsi"></button>
+        <button id="backView" data-icon="backView" title="Kembali" aria-label="Kembali" hidden></button>
+        <button id="plus" data-icon="plus" lang="en" aria-label="Zoom in"></button>
+        <button id="minus" data-icon="minus" lang="en" aria-label="Zoom out"></button>
+        <button id="home" data-icon="target" aria-label="Lihat semua Jawa Barat"></button>
       </div>
       <button id="callout" hidden></button>
       <div id="simMarker" hidden>Simulasi hujan</div>
       <div id="legend" role="group" aria-label="Legenda peta"></div>
       <div id="tip" hidden></div>
       <button id="focusInfo" hidden></button>
-      <button id="overview" hidden aria-label="Kembali ke peta Jawa Barat" title="Kembali ke peta Jawa Barat"><canvas aria-hidden="true" width="264" height="164"></canvas></button>
+      <button id="overview" hidden aria-label="Lihat semua Jawa Barat" title="Lihat semua Jawa Barat"><canvas aria-hidden="true" width="264" height="164"></canvas></button>
     </section>
   </div>
-  <section id="timeline" aria-label="Garis waktu">
+  <section id="timeline" aria-label="Timeline">
     <div id="weatherGate" hidden>
     </div>
     <div id="player">
       <div id="when" aria-live="off"></div>
       <div id="transport">
         <button id="previousDate" aria-label="Tanggal sebelumnya" data-icon="right"></button>
-        <button id="play" aria-label="Putar garis waktu"></button>
+        <button id="play" lang="en" aria-label="Play"></button>
         <button id="nextDate" aria-label="Tanggal berikutnya" data-icon="right"></button>
         <button id="resetTime"></button>
       </div>
@@ -103,7 +103,7 @@
   <section id="rainPanel" aria-label="Pengaturan simulasi hujan" hidden>
     <div class="rainContext">
       <div id="simTag"><b>Simulasi hujan</b><button id="exitSim">Keluar</button></div>
-      <div id="rainDateRow"><label id="dateLabel" for="rainDate">Tanggal</label><select id="rainDate" aria-label="Tanggal acuan WIB"></select>
+      <div id="rainDateRow"><label id="dateLabel" for="rainDate">Tanggal (WIB)</label><select id="rainDate" aria-label="Tanggal (WIB)"></select>
         <span id="coverage"></span></div>
       <div class="seg" id="rainScope" role="group" aria-label="Cakupan hujan">
         <button id="allRain">Semua wilayah</button><button id="oneRain">Satu wilayah</button>
@@ -125,9 +125,9 @@
         <button data-rain="0">0</button><button data-rain="10">10</button><button data-rain="20">20</button><button data-rain="50">50</button><button data-rain="100">100</button><button data-rain="150">150</button>
       </div>
       <p id="rainError" role="alert" hidden></p>
-      <button id="rainReset" data-icon="retry">Atur ulang</button>
+      <button id="rainReset" data-icon="retry">Reset</button>
     </div>
-    <div id="rainEmpty" hidden><b>Data simulasi belum lengkap</b><p id="emptyNote"></p><a href="#manual" id="offlineManual">Masukkan data sendiri</a><button id="simRetry">Coba lagi</button></div>
+    <div id="rainEmpty" hidden><b>Data simulasi belum lengkap</b><p id="emptyNote"></p><a href="#manual" id="offlineManual">Input manual</a><button id="simRetry">Coba lagi</button></div>
   </section>
   <div id="connection">
     <div id="network" role="status"></div>
@@ -156,17 +156,17 @@
 <script src="atlas.js?v=ec1cebb7"></script>
 <script src="outlook.js?v=0749a9be"></script>
 <script src="pages.js?v=a438d79f"></script>
-<script src="simulation.js?v=9c54ee8f"></script>
+<script src="simulation.js?v=fa49ce10"></script>
 <script src="landscape.js?v=06ca6e55"></script>
 <script src="summary.js?v=8dcd6851"></script>
-<script src="reading.js?v=df9af43a"></script>
-<script src="manual.js?v=6375cbdb"></script>
-<script src="timeline.js?v=94673a3f"></script>
-<script src="motion.js?v=cec4e0e4"></script>
+<script src="reading.js?v=9ff81c20"></script>
+<script src="manual.js?v=081f3e71"></script>
+<script src="timeline.js?v=b4f4d43a"></script>
+<script src="motion.js?v=59bfa403"></script>
 <script src="navigation.js?v=67856645"></script>
-<script src="explorer.js?v=3569f696"></script>
-<script src="downloads.js?v=6432d7c2"></script>
-<script src="guide.js?v=0e38d585"></script>
-<script src="app.js?v=ab858434"></script>
+<script src="explorer.js?v=ba22a001"></script>
+<script src="downloads.js?v=a2aabf09"></script>
+<script src="guide.js?v=ac138eb1"></script>
+<script src="app.js?v=9c5a9058"></script>
 </body>
 </html>

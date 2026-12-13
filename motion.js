@@ -216,7 +216,7 @@ const transitions = (() => {
     const message = waitingRisk()
       ? state.loading
         ? 'Memuat cuaca'
-        : 'Cuaca belum tersedia'
+        : 'Data cuaca belum ada'
       : state.history
         ? num(p) + ' kejadian'
         : !valid(p)

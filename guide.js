@@ -38,7 +38,7 @@ const chapters = [
   ['howOften', 'calendar', 'Frekuensi banjir'],
   ['validation', 'chart', 'Hasil uji'],
   ['limits', 'map', 'Cakupan peta'],
-  ['unduhan', 'download', 'Data dan unduhan']
+  ['unduhan', 'download', 'Data &amp; download']
 ];
 const detected = [
   ['Siaga', S.tp],
@@ -68,7 +68,7 @@ function scoreChapter() {
     </figure>
     <p>Warna mengikuti skor. Untuk menghitung persentase, kami melihat seberapa sering banjir tercatat pada kondisi serupa. Karena itu, sebuah wilayah bisa berstatus Siaga meski peluang banjirnya di bawah 50%.</p>
     <a class="simulationLink" href="#simulasi">${icon('rain')}Coba ubah curah hujan ${icon('right')}</a>
-    <details><summary>Sepuluh masukan dan batas risiko</summary><div class="foldBody">
+    <details><summary>Sepuluh input dan batas risiko</summary><div class="foldBody">
       <ul class="inputsList">
         <li>Hujan pada tanggal pilihan dan masing-masing dari tiga hari sebelumnya.</li>
         <li>Total hujan selama 3, 7, dan 30 hari hingga tanggal pilihan.</li>
@@ -77,7 +77,7 @@ function scoreChapter() {
       <p>Model XGBoost memberi skor antara 0 dan 1. Skor di bawah ${num(M.warning, 2)} masuk kategori Normal. Waspada dimulai dari ${num(M.warning, 2)} dan Siaga dari sekitar ${num(M.threshold, 4)}. Status ditentukan sebelum angka dibulatkan.</p>
       <p>Untuk menghitung persentase di ${covered.length} wilayah, kami memakai ${num(split.validasi.baris)} pengamatan tahun ${split.validasi.periode}. Kalibrasi menggunakan regresi logistik pada logit skor. Persentase hanya muncul jika skor berada dalam rentang kalibrasi. Cimahi memakai catatan lokal.</p>
     </div></details>
-    <details><summary>Data pelatihan dan bobot masukan</summary><div class="foldBody">
+    <details><summary>Data pelatihan dan bobot input</summary><div class="foldBody">
       <p>Dari ${I.meta.stasiun_total} stasiun, ${I.meta.stasiun_dipakai} memenuhi syarat kelengkapan. Ada ${num(I.flood)} hari banjir dari ${num(I.rows)} pengamatan di ${covered.length} wilayah. Bobot kelas banjir dalam pelatihan sebesar ${num(I.meta.bobot_kelas, 2)}.</p>
       <table>
         <thead><tr><th scope="col">Tahap</th><th scope="col">Tahun</th><th scope="col">Baris</th><th scope="col">Hari banjir</th></tr></thead>
@@ -89,9 +89,9 @@ function scoreChapter() {
           .join('')}</tbody>
       </table>
       <figure>
-        <figcaption>Bobot relatif masukan dalam model</figcaption>
+        <figcaption>Bobot relatif input dalam model</figcaption>
         ${importance.map(([k, v]) => `<div class="importance"><span>${labels[M.features.indexOf(k)]}</span><div aria-hidden="true"><i style="width:${(100 * v) / importance[0][1]}%"></i></div>${num(v * 100, 2)}%</div>`).join('')}
-        <figcaption>Bobot ini berlaku untuk keseluruhan model. Peran tiap masukan bisa berbeda menurut tanggal dan wilayah.</figcaption>
+        <figcaption>Bobot ini berlaku untuk keseluruhan model. Peran tiap input bisa berbeda menurut tanggal dan wilayah.</figcaption>
       </figure>
     </div></details>
   </section>`;
@@ -188,14 +188,14 @@ function coverageChapter() {
       <p>Dalam uji terpisah tahun 2025, banjir tercatat pada 8 dari 365 hari. Peluang rata-rata dari model 1,75%, sedangkan frekuensi tercatat 2,19%. Dengan delapan hari banjir, ketepatan untuk kejadian langka masih sulit diukur.</p>
       <p>Brier score sebesar 0,02129, sedikit lebih rendah dari 0,02146 jika memakai rata-rata 2020 sampai 2024 setiap hari. Nilai yang lebih kecil berarti kesalahan lebih rendah. Uji ini memakai arsip cuaca pada hari kejadian. Akurasi untuk besok dan lusa belum diukur terpisah.</p>
       <p>Hujan dari arsip Open-Meteo dan kelembapan tanah dari ERA5-Land dihitung menurut WIB. Titik acuan berada di 6,869&deg; LS dan 107,556&deg; BT, pada elevasi 779 m. Indeks BNPB 8,93 berlaku untuk tahun 2025 dan hanya ditampilkan di Riwayat.</p>
-      <p><a href="scripts/cimahi.csv" download>Unduh data harian Cimahi (CSV)</a></p>
+      <p><a href="scripts/cimahi.csv" download>Download data harian Cimahi (CSV)</a></p>
       <p><a href="https://data.mendeley.com/datasets/d7j3s64vvr/3" target="_blank" rel="noopener">Katalog banjir Jawa Barat</a></p>
       <p><a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Arsip cuaca Open-Meteo</a></p>
       <a href="${irbi.url}" target="_blank" rel="noopener">Lihat IRBI 2025, baris 423</a>
     </div></details>
     <details><summary>Apa yang berubah saat simulasi?</summary><div class="foldBody">
-      <p>Penggeser menerima 0 sampai 150 mm per hari. Saat hujan satu hari diubah, total 3, 7, dan 30 hari ikut berubah. Masukan lain tetap. Tambahan hujan bisa menaikkan, menurunkan, atau mempertahankan risiko karena model membaca semua masukan bersama.</p>
-      <a href="#manual">Simulasikan data sendiri</a>
+      <p>Penggeser menerima 0 sampai 150 mm per hari. Saat hujan satu hari diubah, total 3, 7, dan 30 hari ikut berubah. Input lain tetap. Tambahan hujan bisa menaikkan, menurunkan, atau mempertahankan risiko karena model membaca semua input bersama.</p>
+      <a href="#manual">Coba input manual</a>
     </div></details>
   </section>`;
 }

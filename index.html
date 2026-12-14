@@ -12,7 +12,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="tokens.css?v=1e955c9c">
   <link rel="stylesheet" href="base.css?v=b878804a">
-  <link rel="stylesheet" href="peta.css?v=33e2f1bf">
+  <link rel="stylesheet" href="peta.css?v=489617f2">
   <link rel="stylesheet" href="simulasi.css?v=337abe43">
   <link rel="stylesheet" href="metode.css?v=a4a2038c">
 </head>
@@ -89,14 +89,16 @@
   <section id="timeline" aria-label="Timeline">
     <div id="weatherGate" hidden>
     </div>
-    <div id="player">
-      <div id="when" aria-live="off"></div>
-      <div id="transport">
-        <button id="previousDate" aria-label="Tanggal sebelumnya" data-icon="right"></button>
-        <button id="play" lang="en" aria-label="Play"></button>
+    <div id="dateControls">
+      <div id="dateStep">
+        <button id="previousDate" aria-label="Tanggal sebelumnya" data-icon="left"></button>
+        <div id="when" aria-live="polite" aria-atomic="true">
+          <span id="weekday"></span>
+          <strong id="periodLabel"></strong>
+        </div>
         <button id="nextDate" aria-label="Tanggal berikutnya" data-icon="right"></button>
-        <button id="resetTime"></button>
       </div>
+      <button id="resetTime" data-icon="calendar"><span id="resetLabel">Hari ini</span></button>
     </div>
     <div id="strip"></div>
   </section>
@@ -149,25 +151,25 @@
 <script src="data.js?v=7b7b922e"></script>
 <script src="model.js?v=3e0c273d"></script>
 <script src="calibration.js?v=b3d522aa"></script>
-<script src="ui.js?v=85ee2355"></script>
+<script src="ui.js?v=f98824d6"></script>
 <script src="mobile.js?v=94c6b4bb"></script>
 <script src="cartography.js?v=64eac1f6"></script>
 <script src="labels.js?v=8d21fcac"></script>
 <script src="markers.js?v=b72fd918"></script>
 <script src="atlas.js?v=97134ee2"></script>
-<script src="outlook.js?v=0749a9be"></script>
+<script src="outlook.js?v=4d982524"></script>
 <script src="pages.js?v=a438d79f"></script>
-<script src="simulation.js?v=fa49ce10"></script>
+<script src="simulation.js?v=fa8652e1"></script>
 <script src="landscape.js?v=06ca6e55"></script>
-<script src="summary.js?v=8dcd6851"></script>
+<script src="summary.js?v=6bc8d8e2"></script>
 <script src="reading.js?v=9ff81c20"></script>
 <script src="manual.js?v=081f3e71"></script>
-<script src="timeline.js?v=b4f4d43a"></script>
-<script src="motion.js?v=59bfa403"></script>
-<script src="navigation.js?v=67856645"></script>
+<script src="timeline.js?v=1392aeeb"></script>
+<script src="motion.js?v=e218cfdf"></script>
+<script src="navigation.js?v=4bebe312"></script>
 <script src="explorer.js?v=ba22a001"></script>
 <script src="downloads.js?v=a2aabf09"></script>
 <script src="guide.js?v=ac138eb1"></script>
-<script src="app.js?v=9c5a9058"></script>
+<script src="app.js?v=1b722aa1"></script>
 </body>
 </html>

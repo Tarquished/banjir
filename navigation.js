@@ -21,7 +21,6 @@ function showPage(switchMode = false) {
   const previous = document.body.dataset.route;
   document.body.dataset.route = requested;
   layers(false);
-  stop();
   if ($('peta').classList.contains('wide')) setWide(false);
   document.querySelectorAll('main').forEach(m => (m.hidden = m.id !== page));
   document

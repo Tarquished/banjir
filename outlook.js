@@ -121,10 +121,7 @@ function bindOutlook(detail) {
     const before = state.day,
       old = outlookStart,
       day = Number(target.dataset.day);
-    if (before === day) {
-      stop();
-      return;
-    }
+    if (before === day) return;
     pickingDay = true;
     try {
       seek(day);

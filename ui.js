@@ -26,15 +26,13 @@ const paths = {
   right: 'M9 6l6 6-6 6',
   left: 'M15 6l-6 6 6 6',
   close: 'M5 5l14 14M19 5 5 19',
-  play: 'M7 4v16l13-8Z',
-  pause: 'M7 5h3v14H7ZM15 5h3v14h-3Z',
   retry: 'M21 4v6h-6m6 0a9 9 0 1 0-1 7',
   info: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 11v5m0-9v.2',
   rain: 'M5 15A4 4 0 1 1 6 7a6 6 0 0 1 11.6 1A4 4 0 0 1 19 16m-9-3-2 5m7-5-3 8',
   calendar: 'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16'
 };
 const icon = key =>
-  `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="${['play', 'pause'].includes(key) ? 'currentColor' : 'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
+  `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 document
   .querySelectorAll('[data-icon]')
   .forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));

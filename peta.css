@@ -22,7 +22,7 @@
 #peta.selected #regions { display: none }
 #find, #simSummary { padding: 10px var(--gutter) 0 }
 #summary, #counts { display: flex; justify-content: space-between; gap: 4px; padding-block: 8px; font-size: var(--label) }
-#sort, #restoreLayers, #retry, #seeWeek, .jumpTime, #tryRain, #resetTime, #exitTop, #exitSim, #rainReset, #simRetry { padding-inline: 0; color: var(--accent); font-size: var(--label) }
+#sort, #restoreLayers, #retry, #seeWeek, .jumpTime, #tryRain, #exitTop, #exitSim, #rainReset, #simRetry { padding-inline: 0; color: var(--accent); font-size: var(--label) }
 #listGuide, .ends { display: flex; align-items: center; justify-content: space-between; font-size: var(--small); color: var(--sub) }
 #listGuide { padding-block: 8px; border-top: 1px solid var(--line) }
 #list, #detail, #suggestions, #layerMenu { overflow: auto; overscroll-behavior: contain; scroll-padding: 1px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
@@ -191,18 +191,35 @@
 }
 @keyframes loading { to { transform: rotate(1turn) } }
 #timeline, #rainPanel { grid-area: 4/1; border-top: 1px solid var(--line); padding: 8px var(--gutter) 12px }
-#timeline { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: var(--gutter) }
+#timeline {
+  container: timeline / inline-size; display: grid; grid-template-columns: auto minmax(0,1fr);
+  padding-block: 0; align-items: center; align-content: center; column-gap: var(--gutter)
+}
+#strip { min-width: 0; padding-block: 8px 12px }
 #weatherGate { grid-column: 1/-1 }
-#player { align-self: center; text-align: center; border-right: 1px solid var(--line); padding-right: var(--gutter) }
-#when { font-weight: 700; letter-spacing: -.015em }
-#play .icon { width: 21px; height: 21px }
-#transport, #plotHead, #windowSize, .key, .key b, .measure { display: flex; align-items: center }
-#transport { justify-content: center; flex-wrap: wrap; max-width: 132px; margin-top: 5px }
-#transport button { width: 44px }
-#transport #resetTime { width: 100% }
-#previousDate svg { transform: rotate(180deg) }
-#play:hover { box-shadow: 0 0 0 5px var(--tint) }
-#play, #play:hover { background: var(--accent); color: var(--surface); border-radius: var(--round) }
+#dateControls {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding-right: var(--gutter); border-right: 1px solid var(--line)
+}
+#dateStep { display: grid; grid-template-columns: 44px 110px 44px; align-items: center }
+#when { display: grid; gap: 2px; text-align: center; white-space: nowrap; line-height: 1.25 }
+#weekday { font-size: var(--small); font-weight: 500; color: var(--sub) }
+#weekday:empty { display: none }
+#periodLabel { letter-spacing: -.02em }
+#dateStep button { background: transparent; padding: 0; border-radius: var(--round); color: var(--accent) }
+#dateStep button .icon {
+  width: 32px; height: 32px; padding: 6px; border-radius: var(--round); background: var(--tint);
+  transition: background-color var(--fast) var(--ease), transform var(--medium) var(--ease)
+}
+#dateStep button:active .icon { background: var(--muted) }
+@media (hover:hover) {
+  #dateStep button:hover .icon { background: var(--muted) }
+  #previousDate:hover .icon { transform: translateX(-2px) }
+  #nextDate:hover .icon { transform: translateX(2px) }
+}
+#resetTime { color: var(--accent); font-size: var(--label); padding-inline: 10px; white-space: nowrap }
+#resetTime .icon { width: 17px; height: 17px }
+#plotHead, #windowSize, .key, .key b, .measure { display: flex; align-items: center }
 #plotHead { justify-content: space-between; align-items: flex-start; gap: 6px }
 .key { min-height: 44px; column-gap: 16px; row-gap: 4px; font-size: var(--small); flex-wrap: wrap }
 .key b, .measure { gap: 5px }
@@ -392,7 +409,7 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   #legend .swatches { order: 1; margin-block: 0 }
   #legend .ends > span:last-child { order: 2 }
   #peta { grid-template-columns: minmax(0,1fr) 368px }
-  #timeline { gap: 12px }
+  #timeline { column-gap: 12px }
   .rainWord, .key b .icon { display: none }
 }
 @media (min-width:861px) and (max-width:980px) {
@@ -439,13 +456,7 @@ details[open] > .foldReveal > :is(.foldBody,dl) { animation: disclose var(--medi
   #overview { display: none }
   #focusInfo { width: max-content; max-width: 100%; padding: 6px; font-size: var(--small) }
   .wide.selected #simMarker { display: none }
-  #timeline { display: block; padding-block: 0 5px }
   #plot { height: clamp(71px, 40svh - 185px, 91px) }
-  #player { display: flex; justify-content: space-between; align-items: center; gap: 6px; border: 0; border-bottom: 1px solid var(--line); padding: 1px 0 }
-  #transport { max-width: none; flex-wrap: nowrap; margin: 0 }
-  #transport #resetTime { width: auto; white-space: nowrap; font-size: var(--small) }
-  #resetTime .icon { display: none }
-  #when { font-size: var(--label) }
   #plotHead { padding-block: 4px; align-items: flex-start; position: relative }
   #windowSize { position: absolute; top: 0; right: 0; gap: 4px; font-size: var(--small) }
   #plotHead b { width: calc(100% - 112px); min-height: 37px; margin-right: 112px }
@@ -546,16 +557,25 @@ html:not(.split) .wide #focusInfo { top: auto; bottom: 18px; border-radius: 16px
 .split #modes { padding-inline: 4px; line-height: 1.1; gap: 8px }
 .split #detail, .split #list { overflow: visible }
 .split #detail > .row { top: 0 }
-.split #timeline { display: flex; flex-wrap: wrap; gap: 0 5px }
-.split #player, .split #transport { display: flex; max-width: none; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: 0; border: 0 }
-.split #resetTime { white-space: nowrap; font-size: var(--small) }
-.split #resetTime svg { display: none }
-.split #when { font-size: var(--small) }
 .split #peta.wide { height: 100dvh; overflow: auto }
 .split #peta.wide #mapSlot { height: calc(100dvh - 48px) }
 .split #peta.wide:not(.revealTime,.simulating) { grid-template-columns: 100% }
 .split #peta.wide > #focusInfo { position: static; transform: none; max-width: none; width: 100%; order: 1 }
 .split .wide #rainPanel { max-height: none; overflow: visible }
+@container timeline (max-width: 584px) {
+  #dateControls, #strip { grid-column: 1 / -1 }
+  #strip { padding-block: 0 4px }
+  #dateControls {
+    flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 0;
+    padding: 4px 0; border: 0; border-bottom: 1px solid var(--line)
+  }
+  #dateStep { grid-template-columns: 44px 104px 44px; margin-inline-start: -6px }
+  #when { font-size: var(--label) }
+  #resetTime { font-size: var(--small); padding-inline: 6px; margin-inline-end: -6px }
+}
+@container timeline (max-width: 308px) {
+  #resetTime .icon { display: none }
+}
 @media (forced-colors:active) {
   .toggleLine { border: 1px solid }
   .toggleLine::before { background: CanvasText }

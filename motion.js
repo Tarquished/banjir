@@ -196,10 +196,18 @@ const transitions = (() => {
     }
   }
   function chart() {
-    if (pointer === null && !interval) reveal($('profile'), timings.medium);
+    if (pointer === null) reveal($('profile'), timings.medium);
   }
-  function time() {
-    if (pointer === null) reveal($('when'));
+  function time(direction) {
+    if (pointer !== null) return;
+    play(
+      $('when'),
+      [
+        { opacity: 0.5, translate: direction * 6 + 'px 0' },
+        { opacity: 1, translate: '0 0' }
+      ],
+      timings.medium
+    );
   }
   function mode() {
     const modes = $('modes'),

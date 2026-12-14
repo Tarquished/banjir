@@ -22,7 +22,6 @@ function snapshot() {
 }
 function startSimulation() {
   if (sim) return;
-  stop();
   layers(false);
   handset.dismiss();
   sim = {

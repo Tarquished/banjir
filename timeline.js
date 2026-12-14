@@ -1,5 +1,4 @@
-let interval = null,
-  spanDays = handset.mobile() ? 7 : 33,
+let spanDays = handset.mobile() ? 7 : 33,
   firstDay = 33 - spanDays;
 let stripData = [],
   plotKey = '',
@@ -16,35 +15,17 @@ const shortDay = iso => fmtDate(iso, true).replace(/ \d{4}$/, '');
 const asRain = r => (valid(r) ? num(r, 1) + ' mm' : 'Tanpa data');
 const timeIndex = () => (state.history ? state.year : state.day);
 const lastIndex = () => (state.history ? years.length - 1 : state.dates.length - 1);
-function stop() {
-  if (!interval && $('play').firstElementChild) return;
-  clearInterval(interval);
-  interval = null;
-  $('play').innerHTML = icon('play');
-  $('play').ariaLabel = 'Play';
-}
-function seek(index, playback = false) {
-  if (waitingRisk()) return;
-  if (!playback) stop();
-  if (index === timeIndex()) return;
+const weekdayFormat = new Intl.DateTimeFormat('id-ID', { weekday: 'long', timeZone: config.zone });
+
+function seek(index, direction = Math.sign(index - timeIndex())) {
+  if (waitingRisk() || index === timeIndex()) return;
   if (state.history) state.year = index;
   else state.day = index;
   render();
-  transitions.time();
+  transitions.time(direction);
 }
-$('play').onclick = () => {
-  if (interval) {
-    stop();
-    return;
-  }
-  $('play').innerHTML = icon('pause');
-  $('play').ariaLabel = 'Pause';
-  const step = () => seek((timeIndex() + 1) % (lastIndex() + 1), true);
-  interval = setInterval(step, state.history ? 1800 : 1200);
-  step();
-};
-$('previousDate').onclick = () => seek(timeIndex() < 1 ? lastIndex() : timeIndex() - 1);
-$('nextDate').onclick = () => seek((timeIndex() + 1) % (lastIndex() + 1));
+$('previousDate').onclick = () => seek(timeIndex() < 1 ? lastIndex() : timeIndex() - 1, -1);
+$('nextDate').onclick = () => seek((timeIndex() + 1) % (lastIndex() + 1), 1);
 $('resetTime').onclick = () => seek(state.history ? -1 : config.today);
 $('strip').onclick = e => {
   const b = e.target.closest('[data-index],[data-span]');
@@ -53,7 +34,6 @@ $('strip').onclick = e => {
     seek(+b.dataset.index);
     b.focus({ preventScroll: true });
   } else {
-    stop();
     if (spanDays !== +b.dataset.span) {
       spanDays = +b.dataset.span;
       firstDay = Math.min(lastIndex() + 1 - spanDays, Math.max(0, state.day - 4));
@@ -193,7 +173,6 @@ function bindScrubber() {
   range.onpointerleave = range.onblur = () => showTimeHint(null);
   range.onkeydown = e => {
     if (e.key === 'Escape') showTimeHint(null);
-    if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) stop();
   };
 }
 function setupPlot() {
@@ -263,11 +242,16 @@ function timeline() {
   }
   const hist = state.history,
     local = state.selected;
-  $('timeline').classList.toggle('live', !hist);
-  $('when').textContent = hist && state.year === -1 ? years.length + ' tahun' : period();
+  const label = hist && state.year === -1 ? years.length + ' tahun' : period();
+  if ($('periodLabel').textContent !== label) {
+    $('weekday').textContent = hist
+      ? ''
+      : weekdayFormat.format(new Date(state.dates[state.day] + 'T12:00:00+07:00'));
+    $('periodLabel').textContent = label;
+  }
   $('previousDate').ariaLabel = hist ? 'Tahun sebelumnya' : 'Tanggal sebelumnya';
   $('nextDate').ariaLabel = hist ? 'Tahun berikutnya' : 'Tanggal berikutnya';
-  $('resetTime').innerHTML = icon('calendar') + (hist ? 'Semua tahun' : 'Hari ini');
+  $('resetLabel').textContent = hist ? 'Semua tahun' : 'Hari ini';
   if (hist) {
     annual(local);
     return;
@@ -303,15 +287,14 @@ function timeline() {
   line.style.left = pct + '%';
   line.style.setProperty('--level', (valid(r) ? (48 - (44 * r) / peak) * 2 : 96) + '%');
   line.firstElementChild.hidden = !valid(r);
-  const label = state.day === config.today ? 'Hari ini' : shortDay(state.dates[state.day]);
-  line.dataset.label = label;
+  line.dataset.label = state.day === config.today ? 'Hari ini' : shortDay(state.dates[state.day]);
   $('axis')
     .querySelectorAll('span')
     .forEach(el => (el.hidden = (Math.abs(+el.dataset.tick - state.day) * width) / (spanDays - 1) < 60));
   $('scrub').value = state.day;
   $('scrub').setAttribute(
     'aria-valuetext',
-    [period(), state.day > config.today ? 'Prakiraan' : '', place, rainfall, risk]
+    [label, state.day > config.today ? 'Prakiraan' : '', place, rainfall, risk]
       .filter(Boolean)
       .join(', ')
   );

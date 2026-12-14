@@ -17,7 +17,6 @@ function archiveSummary(k) {
   </section>`;
 }
 function inspectPeriod() {
-  stop();
   if (state.history) {
     const year = state.year === -1 ? years.length - 1 : state.year;
     $('annual')

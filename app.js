@@ -10,7 +10,7 @@ function renderSummary() {
   const pending = waitingRisk();
   $('peta').classList.toggle('awaiting', pending);
   $('weatherGate').hidden = !pending;
-  $('player').hidden = $('strip').hidden = pending;
+  $('dateControls').hidden = $('strip').hidden = pending;
   $('mapframe').setAttribute('aria-busy', String(pending && state.loading));
   if (pending) $('weatherGate').append($('network'));
   else if ($('network').parentNode !== $('connection')) $('simSummary').before($('network'));
@@ -170,7 +170,6 @@ function selectRegion(k, restore = null) {
   if (k !== previous) outlookStart = null;
   if (!restore && previous !== k) rememberView(k);
   updateBackView();
-  stop();
   query.value = '';
   suggestions.hidden = true;
   suggestions.replaceChildren();
@@ -252,12 +251,7 @@ function renderDetail(reset = false) {
   if (!reset)
     for (const el of d.querySelectorAll('details')) el.open = opened.includes(el.id || el.className);
   if (reset) transitions.detail(d);
-  else if (
-    previousDate &&
-    previousDate !== d.querySelector('.valley time')?.dateTime &&
-    pointer === null &&
-    !interval
-  ) {
+  else if (previousDate && previousDate !== d.querySelector('.valley time')?.dateTime && pointer === null) {
     for (const el of d.querySelectorAll('.chanceHero, .conditions strong'))
       transitions.reveal(el, timings.medium, 3);
   }
@@ -304,7 +298,6 @@ function render(reset = false) {
   updateSortLabel();
 }
 function showMode(history) {
-  stop();
   outlookStart = null;
   state.history = history;
   state.day = config.today;
@@ -349,7 +342,6 @@ async function loadWeather() {
       state.forecast = {};
       state.dates = daysFrom(todayWIB());
       if (sim) loadReference();
-      if (waitingRisk()) stop();
     }
   } finally {
     clearTimeout(timer);

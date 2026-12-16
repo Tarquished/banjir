@@ -1,19 +1,19 @@
 const { tuning, akurasi_uji: accuracy, stasiun_dibuang: removed } = I.meta;
 const params = tuning.param_terbaik.XGBoost;
 const metrics = { presisi: 'Presisi', recall: 'Sensitivitas', f1: 'F1', pr_auc: 'PR-AUC' };
-const f1 = m => (2 * m.tp) / (2 * m.tp + m.fp + m.fn);
+const f1 = (m) => (2 * m.tp) / (2 * m.tp + m.fp + m.fn);
 const mcn = I.mcnemar;
 const importance = Object.entries(I.imp).sort((a, b) => b[1] - a[1]);
 const thresholdTest = [
   ['Presisi', S.presisi, W.presisi],
   ['Sensitivitas', S.recall, W.recall],
-  ['F1', f1(S), f1(W)]
+  ['F1', f1(S), f1(W)],
 ];
 
 const guideSamples = [
   ['Semua hari', split.uji.persen, 'di seluruh wilayah uji'],
   ['Waspada', 100 * W.presisi, 'berstatus Waspada atau Siaga'],
-  ['Siaga', 100 * S.presisi, 'berstatus Siaga']
+  ['Siaga', 100 * S.presisi, 'berstatus Siaga'],
 ];
 function dayExample(index) {
   const [label, rate, group] = guideSamples[index];
@@ -38,12 +38,12 @@ const chapters = [
   ['howOften', 'calendar', 'Frekuensi banjir'],
   ['validation', 'chart', 'Hasil uji'],
   ['limits', 'map', 'Cakupan peta'],
-  ['unduhan', 'download', 'Data &amp; download']
+  ['unduhan', 'download', 'Data &amp; download'],
 ];
 const detected = [
   ['Siaga', S.tp],
   ['Waspada', W.tp - S.tp],
-  ['Normal', total - W.tp]
+  ['Normal', total - W.tp],
 ];
 
 function guideIntro() {
@@ -64,7 +64,7 @@ function scoreChapter() {
         <div class="scoreBand"></div>
         <span>0</span><span class="watch">${num(M.warning, 2)}</span><span class="high">${num(M.threshold, 2)}</span><span>1</span>
       </div>
-      <div class="scoreLegend">${['Normal', 'Waspada', 'Siaga'].map(name => `<span class="flag ${name}">${name}</span>`).join('')}</div>
+      <div class="scoreLegend">${['Normal', 'Waspada', 'Siaga'].map((name) => `<span class="flag ${name}">${name}</span>`).join('')}</div>
     </figure>
     <p>Warna mengikuti skor. Untuk menghitung persentase, kami melihat seberapa sering banjir tercatat pada kondisi serupa. Karena itu, sebuah wilayah bisa berstatus Siaga meski peluang banjirnya di bawah 50%.</p>
     <a class="simulationLink" href="#simulasi">${icon('rain')}Coba ubah curah hujan ${icon('right')}</a>
@@ -146,14 +146,14 @@ function evaluationChapter() {
       <table class="modelCompare">
         <caption>Rata-rata dan simpangan baku dari lima pelatihan per model</caption>
         <thead><tr><th scope="col">Ukuran</th>${Object.keys(cmp)
-          .map(k => `<th scope="col">${k}</th>`)
+          .map((k) => `<th scope="col">${k}</th>`)
           .join('')}</tr></thead>
         <tbody>${Object.entries(metrics)
           .map(
             ([key, title]) =>
               `<tr><th scope="row">${title}</th>${Object.values(cmp)
                 .map(
-                  model =>
+                  (model) =>
                     `<td>${num(model[key][0], 4)} <span>&plusmn; ${num(model[key][1], 4)}</span></td>`
                 )
                 .join('')}</tr>`
@@ -169,7 +169,7 @@ function evaluationChapter() {
           <tr><th scope="row">Nilai p</th><td>${mcn.p_value < 0.001 ? '&lt; 0,001' : num(mcn.p_value, 3)}</td></tr>
         </tbody>
       </table>
-      <p>Hasil kedua model ${mcn.p_value < 0.05 ? 'berbeda signifikan' : 'tidak berbeda signifikan'} pada taraf 5%. ${I.meta.mcnemar_5_pelatihan_p.every(p => p < 0.001) ? 'Kelima pelatihan memberi p &lt; 0,001.' : ''}</p>
+      <p>Hasil kedua model ${mcn.p_value < 0.05 ? 'berbeda signifikan' : 'tidak berbeda signifikan'} pada taraf 5%. ${I.meta.mcnemar_5_pelatihan_p.every((p) => p < 0.001) ? 'Kelima pelatihan memberi p &lt; 0,001.' : ''}</p>
     </div></details>
   </section>`;
 }
@@ -224,7 +224,7 @@ function markChapter() {
   if ($('model').hidden) return;
   const active =
     chapterLinks.findLast(
-      button => $(button.dataset.section).getBoundingClientRect().top <= innerHeight * 0.32
+      (button) => $(button.dataset.section).getBoundingClientRect().top <= innerHeight * 0.32
     ) || chapterLinks[0];
   if (active.hasAttribute('aria-current')) return;
   for (const button of chapterLinks) {

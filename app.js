@@ -21,7 +21,7 @@ function renderSummary() {
   $('network').hidden =
     !!sim ||
     state.history ||
-    (!state.loading && !state.weatherError && mapNames.every(k => valid(score(k))));
+    (!state.loading && !state.weatherError && mapNames.every((k) => valid(score(k))));
   $('simSummary').hidden = !sim;
   $('simMarker').hidden = !sim;
   $('connection').hidden = !sim && (pending || $('network').hidden);
@@ -34,7 +34,10 @@ function renderSummary() {
     : state.history
       ? `<span>${period()}</span>`
       : ['Siaga', 'Waspada', 'Normal']
-          .map(s => `<span class="flag ${s}">${counts.filter(p => statusOf(p) === s).length} ${s}</span>`)
+          .map(
+            (s) =>
+              `<span class="flag ${s}">${counts.filter((p) => statusOf(p) === s).length} ${s}</span>`
+          )
           .join('');
   if (!$('network').hidden) {
     const retry = '<button id="retry">' + icon('retry') + 'Coba lagi</button>';
@@ -60,8 +63,11 @@ function renderSummary() {
   );
   $('list').setAttribute('role', 'group');
   const eventYear = state.history && state.year >= 0 ? years[state.year] : null;
-  const eventCount = eventYear ? G.events.filter(p => p[2] === eventYear).length : G.events.length;
-  $('eventCount').textContent = num(eventCount) + ' titik' + (eventYear ? ' pada ' + eventYear : '');
+  const eventCount = eventYear
+    ? G.events.filter((p) => p[2] === eventYear).length
+    : G.events.length;
+  $('eventCount').textContent =
+    num(eventCount) + ' titik' + (eventYear ? ' pada ' + eventYear : '');
   layerState();
 }
 function item(k) {
@@ -127,7 +133,7 @@ $('closeSearch').onclick = () => {
   handset.dismiss();
   $('surface').focus({ preventScroll: true });
 };
-$('lookup').onkeydown = e => {
+$('lookup').onkeydown = (e) => {
   if (e.target !== query && !e.target.closest('#suggestions')) return;
   if (e.target === query && suggestions.hidden && ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key))
     suggest();
@@ -145,10 +151,10 @@ $('lookup').onkeydown = e => {
     else buttons[index]?.focus();
   }
 };
-document.addEventListener('click', e => {
+document.addEventListener('click', (e) => {
   if (!e.target.closest('#lookup')) suggestions.hidden = true;
 });
-$('lookup').onfocusout = e => {
+$('lookup').onfocusout = (e) => {
   if (e.relatedTarget && !$('lookup').contains(e.relatedTarget)) suggestions.hidden = true;
 };
 function updateSortLabel() {
@@ -160,7 +166,7 @@ $('sort').onclick = () => {
   renderList();
   $('list').scrollTop = 0;
 };
-$('list').onclick = suggestions.onclick = e => {
+$('list').onclick = suggestions.onclick = (e) => {
   const b = e.target.closest('[data-k]');
   if (!b) return;
   selectRegion(b.dataset.k);
@@ -225,7 +231,9 @@ function renderDetail(reset = false) {
   const previousScroll = d.scrollTop;
   const priorSky = daily && !reset && pointer === null ? d.querySelector('.landscape') : null;
   const previousDate = d.querySelector('.valley time')?.dateTime;
-  const opened = [...d.querySelectorAll('details[open]:not(.closing)')].map(el => el.id || el.className);
+  const opened = [...d.querySelectorAll('details[open]:not(.closing)')].map(
+    (el) => el.id || el.className
+  );
   d.innerHTML = `<div class="row"><span class="regionMark" aria-hidden="true">${atlas.miniature(k)}</span><h2>${k}</h2><button aria-label="Tutup detail" id="close">${icon('close')}</button></div>
     ${body}${more}`;
   if (!sim) d.append(tools);
@@ -240,7 +248,7 @@ function renderDetail(reset = false) {
     nextSky.after(priorSky);
     const effect = priorSky.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: timings.medium,
-      easing: timings.ease
+      easing: timings.ease,
     });
     effect.oncancel = effect.onfinish = () => priorSky.remove();
   }
@@ -249,9 +257,14 @@ function renderDetail(reset = false) {
     bindFolds(d);
   }
   if (!reset)
-    for (const el of d.querySelectorAll('details')) el.open = opened.includes(el.id || el.className);
+    for (const el of d.querySelectorAll('details'))
+      el.open = opened.includes(el.id || el.className);
   if (reset) transitions.detail(d);
-  else if (previousDate && previousDate !== d.querySelector('.valley time')?.dateTime && pointer === null) {
+  else if (
+    previousDate &&
+    previousDate !== d.querySelector('.valley time')?.dateTime &&
+    pointer === null
+  ) {
     for (const el of d.querySelectorAll('.chanceHero, .conditions strong'))
       transitions.reveal(el, timings.medium, 3);
   }
@@ -276,15 +289,15 @@ function legend() {
     : `<b>${sim ? 'Risiko simulasi' : 'Risiko banjir'}</b><div class="scoreKey">${[
         'Normal',
         'Waspada',
-        'Siaga'
+        'Siaga',
       ]
-        .map(s => {
+        .map((s) => {
           return `<div class="${s}"><i aria-hidden="true"></i>${s}</div>`;
         })
         .join('')}</div>`;
   $('mapframe').classList.toggle('riskView', !state.history);
   if (!state.history) {
-    if (mapNames.some(k => !valid(value(k))))
+    if (mapNames.some((k) => !valid(value(k))))
       $('legend').innerHTML += '<small><i class="hatch"></i> Tanpa data</small>';
   }
 }
@@ -358,7 +371,7 @@ $('showStations').setAttribute(
   'Stasiun hujan, ' + num(G.stations.length) + ' lokasi, ' + num(rainStations) + ' dipakai model'
 );
 function layerState() {
-  const dirty = layerInputs.some(el => el.checked !== el.defaultChecked);
+  const dirty = layerInputs.some((el) => el.checked !== el.defaultChecked);
   $('restoreLayers').setAttribute('aria-disabled', String(!dirty));
   $('layers').classList.toggle('changed', dirty);
 }
@@ -391,7 +404,7 @@ $('closeLayers').onclick = () => {
   $('layers').focus({ preventScroll: true });
 };
 $('layers').onclick = () => layers($('layerMenu').hidden);
-$('layers').onkeydown = e => {
+$('layers').onkeydown = (e) => {
   if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && !$('layerMenu').hidden)) {
     e.preventDefault();
     layers(true);
@@ -423,7 +436,8 @@ function setWide(on) {
   transitions.focusInfo();
   handset.fullscreen(on);
   transitions.mode();
-  $('expand').innerHTML = icon(on ? 'shrink' : 'expand') + '<span>' + (on ? 'Keluar' : 'Fullscreen') + '</span>';
+  $('expand').innerHTML =
+    icon(on ? 'shrink' : 'expand') + '<span>' + (on ? 'Keluar' : 'Fullscreen') + '</span>';
   $('expand').ariaLabel = on ? 'Keluar dari Fullscreen' : 'Fullscreen';
   pressed('expand', on);
   pressed('focusTime', false);
@@ -443,7 +457,7 @@ $('focusTime').onclick = () =>
     }
   }, 'timeline');
 $('expand').onclick = () => wide(!$('peta').classList.contains('wide'));
-document.addEventListener('keydown', e => {
+document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if ($('peta').classList.contains('wide') && suggestions.hidden && $('layerMenu').hidden) {
       wide(false);

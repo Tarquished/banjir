@@ -18,7 +18,8 @@ function plainChance(p, k) {
 }
 function explainChance(k, p) {
   const label = chanceLabel(p, k);
-  const near = label && [config.waspada, config.siaga].some(limit => chanceLabel(limit, k) === label);
+  const near =
+    label && [config.waspada, config.siaga].some((limit) => chanceLabel(limit, k) === label);
   return `<details class="explainRisk odds"><summary>${detailIcon('question')}${!label ? 'Mengapa persentasenya kosong?' : k === cimahi ? 'Bagaimana perhitungan di Cimahi?' : 'Apa arti persentase ini?'}</summary>
     <div class="foldBody">
     <p>${plainChance(p, k)}</p>
@@ -33,30 +34,32 @@ function dayTitle(i) {
   return ['Kemarin', 'Hari ini', 'Besok', 'Lusa'][i - config.today + 1] || shortDay(state.dates[i]);
 }
 function trendLine(days) {
-  const upcoming = days.filter(d => d.i >= config.today);
+  const upcoming = days.filter((d) => d.i >= config.today);
   const recent = upcoming.length >= 2,
     range = recent ? upcoming : days;
-  if (range.some(d => !valid(d.p))) return 'Sebagian tanggal belum memiliki data lengkap.';
+  if (range.some((d) => !valid(d.p))) return 'Sebagian tanggal belum memiliki data lengkap.';
   const first = range[0],
-    rank = d => ['Normal', 'Waspada', 'Siaga'].indexOf(statusOf(d.p));
+    rank = (d) => ['Normal', 'Waspada', 'Siaga'].indexOf(statusOf(d.p));
   const high = range.reduce((a, b) => (rank(a) >= rank(b) ? a : b));
-  if (range.every(d => rank(d) === rank(first))) {
+  if (range.every((d) => rank(d) === rank(first))) {
     return recent
       ? `Risiko diperkirakan tetap ${statusOf(first.p)} hingga ${dayTitle(range.at(-1).i).toLowerCase()}.`
       : `Risiko tetap ${statusOf(first.p)} selama empat hari ini.`;
   }
-  const other = rank(high) > rank(first) ? high : range.find(d => rank(d) < rank(first));
+  const other = rank(high) > rank(first) ? high : range.find((d) => rank(d) < rank(first));
   const desc = rank(other) > rank(first) ? 'naik' : 'turun';
   return `${dayTitle(other.i)}, risiko ${recent ? 'diperkirakan ' : ''}${desc} ke ${statusOf(other.p)}.`;
 }
 
 function ribbon(days, k) {
-  const y = d => {
+  const y = (d) => {
     const value = calibrated(d?.p, k);
     return value === null ? null : 36 - (30 * value) / calibrated(calibration.high);
   };
-  const tone = d =>
-    valid(d?.p) ? { Normal: ink.normal, Waspada: ink.warning, Siaga: ink.alert }[statusOf(d.p)] : ink.line;
+  const tone = (d) =>
+    valid(d?.p)
+      ? { Normal: ink.normal, Waspada: ink.warning, Siaga: ink.alert }[statusOf(d.p)]
+      : ink.line;
 
   const segments = days
     .map((d, i) => {
@@ -115,7 +118,7 @@ function riskOutlook(k) {
 function bindOutlook(detail) {
   const group = detail.querySelector('.forecastDays');
   if (!group) return;
-  group.onclick = e => {
+  group.onclick = (e) => {
     const target = e.target.closest('button[data-day]');
     if (!target) return;
     const before = state.day,
@@ -139,12 +142,12 @@ function bindOutlook(detail) {
       next.animate([{ transform: `translateX(${offset}%)` }, { transform: 'translateX(0)' }], {
         duration: timings.medium,
         easing: timings.ease,
-        pseudoElement: '::before'
+        pseudoElement: '::before',
       });
     }
     btn.focus({ preventScroll: true });
   };
-  group.onkeydown = e => {
+  group.onkeydown = (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
     const next =

@@ -17,7 +17,7 @@ const handset = (() => {
     if (distance < 1) return;
     const duration = Math.min(540, timings.medium + distance * 0.22);
     const start = performance.now();
-    const step = now => {
+    const step = (now) => {
       const t = Math.max(0, Math.min(1, (now - start) / duration));
       const y = distance * (1 - t) ** 3 * (1 + 3 * t);
       window.scrollTo({ top: y, behavior: 'instant' });
@@ -95,9 +95,12 @@ const handset = (() => {
     const panel = $('peta'),
       link = $('focusInfo');
     const beside =
-      split() && expanded() && ['simulating', 'revealTime'].some(c => panel.classList.contains(c));
+      split() &&
+      expanded() &&
+      ['simulating', 'revealTime'].some((c) => panel.classList.contains(c));
     if (beside && link.parentNode !== panel) panel.insertBefore(link, $('timeline'));
-    if (!beside && link.parentNode !== $('mapframe')) $('mapframe').insertBefore(link, $('overview'));
+    if (!beside && link.parentNode !== $('mapframe'))
+      $('mapframe').insertBefore(link, $('overview'));
   }
   function arrange() {
     root.classList.toggle('split', layout.matches);
@@ -111,7 +114,7 @@ const handset = (() => {
   vv?.addEventListener('scroll', fit, { passive: true });
   document.addEventListener('focusin', fit);
   document.addEventListener('focusout', fit);
-  $('nav').addEventListener('click', e => {
+  $('nav').addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (a && mobile() && a.hash === (location.hash || '#peta')) {
       e.preventDefault();

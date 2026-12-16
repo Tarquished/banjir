@@ -1,8 +1,13 @@
-document.addEventListener('pointerdown', () => document.documentElement.classList.add('pointer'), true);
+document.addEventListener(
+  'pointerdown',
+  () => document.documentElement.classList.add('pointer'),
+  true
+);
 document.addEventListener(
   'keydown',
-  e => {
-    if (e.key === 'Tab' || e.key.startsWith('Arrow')) document.documentElement.classList.remove('pointer');
+  (e) => {
+    if (e.key === 'Tab' || e.key.startsWith('Arrow'))
+      document.documentElement.classList.remove('pointer');
   },
   true
 );
@@ -17,13 +22,13 @@ const transitions = (() => {
     const frames = offset
       ? [
           { opacity: 0.45, translate: '0 ' + offset + 'px' },
-          { opacity: 1, translate: '0 0' }
+          { opacity: 1, translate: '0 0' },
         ]
       : [{ opacity: 0.45 }, { opacity: 1 }];
     play(el, frames, ms);
   }
 
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     if (!event.isTrusted) return;
     const target = event.target.closest('button:enabled,summary,nav a,.manualNav a');
     if (!target || target.getAttribute('aria-disabled') === 'true') return;
@@ -41,7 +46,7 @@ const transitions = (() => {
         card,
         [
           { opacity: 0.6, translate: '0 6px' },
-          { opacity: 1, translate: '0 0' }
+          { opacity: 1, translate: '0 0' },
         ],
         timings.panel
       );
@@ -50,7 +55,7 @@ const transitions = (() => {
   const exits = new Map();
   function capturePanels(ids) {
     return ids
-      .map(id => {
+      .map((id) => {
         const el = $(id),
           rect = el.getBoundingClientRect();
         const style = getComputedStyle(el);
@@ -69,19 +74,19 @@ const transitions = (() => {
       top: rect.top + 'px',
       left: rect.left + 'px',
       width: rect.width + 'px',
-      height: rect.height + 'px'
+      height: rect.height + 'px',
     });
     const side = ['regions', 'detail', 'connection', 'modes'].includes(el.id);
     const translate = direction ? -direction * 14 + 'px 0' : side ? '0 -14px' : '0 16px';
     const fade = el.animate(
       [
         { opacity, translate: '0 0' },
-        { opacity: 0, translate }
+        { opacity: 0, translate },
       ],
       {
         duration: duration * (direction ? 0.32 : 0.74),
         easing: 'cubic-bezier(.32,0,.42,1)',
-        fill: 'forwards'
+        fill: 'forwards',
       }
     );
     const restore = () => {
@@ -107,7 +112,7 @@ const transitions = (() => {
       [
         { opacity: 0, translate: direction * 18 + 'px 0' },
         { opacity: 0, offset: 0.58 },
-        { opacity: 1, translate: '0 0' }
+        { opacity: 1, translate: '0 0' },
       ],
       duration
     );
@@ -116,7 +121,7 @@ const transitions = (() => {
         tab,
         [
           { opacity: 0, translate: direction * 10 + 'px 0' },
-          { opacity: 1, translate: '0 0' }
+          { opacity: 1, translate: '0 0' },
         ],
         duration
       );
@@ -129,7 +134,7 @@ const transitions = (() => {
         el,
         [
           { opacity: 0, translate: '0 ' + -direction * 12 + 'px' },
-          { opacity: 1, translate: '0 0' }
+          { opacity: 1, translate: '0 0' },
         ],
         duration
       );
@@ -171,7 +176,7 @@ const transitions = (() => {
             el,
             [
               { opacity: 0, translate: start },
-              { opacity: 1, translate: '0 0' }
+              { opacity: 1, translate: '0 0' },
             ],
             duration
           );
@@ -204,7 +209,7 @@ const transitions = (() => {
       $('when'),
       [
         { opacity: 0.5, translate: direction * 6 + 'px 0' },
-        { opacity: 1, translate: '0 0' }
+        { opacity: 1, translate: '0 0' },
       ],
       timings.medium
     );
@@ -252,9 +257,10 @@ const transitions = (() => {
     if (handset.mobile()) $('detail').scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   for (const area of [$('list'), $('suggestions')]) {
-    const link = e => {
+    const link = (e) => {
       const btn = e.target.closest('[data-k]');
-      if (btn && !narrow() && (!e.pointerType || e.pointerType === 'mouse')) atlas.preview(btn.dataset.k);
+      if (btn && !narrow() && (!e.pointerType || e.pointerType === 'mouse'))
+        atlas.preview(btn.dataset.k);
     };
     area.addEventListener('pointerover', link);
     area.addEventListener('focusin', link);

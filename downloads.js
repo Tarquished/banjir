@@ -9,8 +9,8 @@ const downloads = [
     '2,9 MB',
     `Kelembapan tanah harian per wilayah dari Open-Meteo, 2020 sampai 2025.`
   ],
-  ['pipeline_banjir_jabar.py', '15,5 KB', `Kode pengolahan data mentah hingga pemilihan model.`],
-  ['latih_model_banjir.ipynb', '13,3 KB', `Notebook pelatihan bertahap untuk Google Colab.`],
+  ['pipeline_banjir_jabar.py', '16,3 KB', `Kode pengolahan data mentah hingga pemilihan model.`],
+  ['latih_model_banjir.ipynb', '10,6 KB', `Notebook pelatihan bertahap untuk Google Colab.`],
   [
     'model_xgboost.json',
     '613,8 KB',

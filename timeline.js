@@ -3,7 +3,7 @@ let spanDays = handset.mobile() ? 7 : 33,
 let stripData = [],
   plotKey = '',
   pointer = null;
-const riskColor = p =>
+const riskColor = (p) =>
   !valid(p)
     ? 'transparent'
     : p >= config.siaga
@@ -11,8 +11,8 @@ const riskColor = p =>
       : p >= config.waspada
         ? ink.warning
         : ink.normal;
-const shortDay = iso => fmtDate(iso, true).replace(/ \d{4}$/, '');
-const asRain = r => (valid(r) ? num(r, 1) + ' mm' : 'Tanpa data');
+const shortDay = (iso) => fmtDate(iso, true).replace(/ \d{4}$/, '');
+const asRain = (r) => (valid(r) ? num(r, 1) + ' mm' : 'Tanpa data');
 const timeIndex = () => (state.history ? state.year : state.day);
 const lastIndex = () => (state.history ? years.length - 1 : state.dates.length - 1);
 const weekdayFormat = new Intl.DateTimeFormat('id-ID', { weekday: 'long', timeZone: config.zone });
@@ -27,7 +27,7 @@ function seek(index, direction = Math.sign(index - timeIndex())) {
 $('previousDate').onclick = () => seek(timeIndex() < 1 ? lastIndex() : timeIndex() - 1, -1);
 $('nextDate').onclick = () => seek((timeIndex() + 1) % (lastIndex() + 1), 1);
 $('resetTime').onclick = () => seek(state.history ? -1 : config.today);
-$('strip').onclick = e => {
+$('strip').onclick = (e) => {
   const b = e.target.closest('[data-index],[data-span]');
   if (!b) return;
   if (b.hasAttribute('data-index')) {
@@ -45,7 +45,7 @@ $('strip').onclick = e => {
 };
 function annual(scope) {
   const regions = scope ? [scope] : names;
-  const totals = years.map((_, i) => sum(regions.map(k => G.kabs[k].per_year[i])));
+  const totals = years.map((_, i) => sum(regions.map((k) => G.kabs[k].per_year[i])));
   if (!$('annual')) {
     $('strip').innerHTML =
       '<div id="annual"><div class="key"></div><div class="yearstrip" role="group" aria-label="Kejadian banjir per tahun">' +
@@ -73,13 +73,13 @@ function annual(scope) {
 function collectSeries(scope) {
   const regions = scope ? [scope] : mapNames;
   return state.dates.map((date, i) => {
-    const rows = regions.map(k => state.forecast[k]?.[i]).filter(Boolean);
-    const rain = rows.map(r => r.x[0]).filter(valid),
-      scores = rows.map(r => r.p).filter(valid);
+    const rows = regions.map((k) => state.forecast[k]?.[i]).filter(Boolean);
+    const rain = rows.map((r) => r.x[0]).filter(valid),
+      scores = rows.map((r) => r.p).filter(valid);
     return {
       p: scores.length ? Math.max(...scores) : null,
       r: rain.length ? sum(rain) / rain.length : null,
-      date
+      date,
     };
   });
 }
@@ -123,11 +123,11 @@ function bindScrubber() {
   range.oninput = () => seek(+range.value);
   let queued = 0,
     portion = null;
-  const fraction = e => {
+  const fraction = (e) => {
     const box = $('curve').getBoundingClientRect();
     return Math.max(0, Math.min(1, (e.clientX - box.left) / Math.max(1, box.width)));
   };
-  const nearest = f => firstDay + Math.round(f * (spanDays - 1));
+  const nearest = (f) => firstDay + Math.round(f * (spanDays - 1));
   const scrubTo = () => {
     queued = 0;
     if (pointer === null || portion === null) return;
@@ -135,7 +135,7 @@ function bindScrubber() {
     if (next !== state.day) seek(next);
     scrubGuide(portion);
   };
-  range.onpointerdown = e => {
+  range.onpointerdown = (e) => {
     if (e.button !== 0 || !e.isPrimary) return;
     e.preventDefault();
     pointer = e.pointerId;
@@ -146,13 +146,13 @@ function bindScrubber() {
     portion = fraction(e);
     scrubTo();
   };
-  range.onpointermove = e => {
+  range.onpointermove = (e) => {
     if (e.pointerId === pointer) {
       portion = fraction(e);
       if (!queued) queued = requestAnimationFrame(scrubTo);
     } else if (e.pointerType === 'mouse') showTimeHint(nearest(fraction(e)));
   };
-  const finish = e => {
+  const finish = (e) => {
     if (pointer === null || e.pointerId !== pointer) return;
     if (queued) cancelAnimationFrame(queued);
     if (e.type === 'pointerup') portion = fraction(e);
@@ -171,7 +171,7 @@ function bindScrubber() {
   };
   range.onpointerup = range.onlostpointercapture = range.onpointercancel = finish;
   range.onpointerleave = range.onblur = () => showTimeHint(null);
-  range.onkeydown = e => {
+  range.onkeydown = (e) => {
     if (e.key === 'Escape') showTimeHint(null);
   };
 }
@@ -197,7 +197,7 @@ function setupPlot() {
 function drawProfile(data, peak) {
   const w = 1000,
     step = w / (spanDays - 1);
-  const Y = r => 48 - (44 * r) / peak;
+  const Y = (r) => 48 - (44 * r) / peak;
   const ahead = Math.max(0, Math.min(100, (100 * (config.today - firstDay)) / (spanDays - 1)));
   let curves = '',
     risks = '',
@@ -267,11 +267,11 @@ function timeline() {
     <span class="category ${valid(p) ? statusOf(p) : ''}"><i aria-hidden="true" ${!valid(p) ? 'hidden' : ''}></i>${risk}</span>`;
   $('windowSize')
     .querySelectorAll('button')
-    .forEach(b => b.setAttribute('aria-pressed', +b.dataset.span === spanDays));
+    .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.span === spanDays));
   firstDay = Math.max(0, Math.min(firstDay, state.day, lastIndex() + 1 - spanDays));
   if (state.day >= firstDay + spanDays) firstDay = state.day - spanDays + 1;
   const data = stripData.slice(firstDay, firstDay + spanDays);
-  const top = Math.max(1, ...data.map(s => s.r).filter(valid));
+  const top = Math.max(1, ...data.map((s) => s.r).filter(valid));
   const unit = top > 50 ? 10 : top > 10 ? 5 : 1;
   const peak = Math.ceil(top / unit) * unit;
   plotPeak = peak;
@@ -290,7 +290,9 @@ function timeline() {
   line.dataset.label = state.day === config.today ? 'Hari ini' : shortDay(state.dates[state.day]);
   $('axis')
     .querySelectorAll('span')
-    .forEach(el => (el.hidden = (Math.abs(+el.dataset.tick - state.day) * width) / (spanDays - 1) < 60));
+    .forEach(
+      (el) => (el.hidden = (Math.abs(+el.dataset.tick - state.day) * width) / (spanDays - 1) < 60)
+    );
   $('scrub').value = state.day;
   $('scrub').setAttribute(
     'aria-valuetext',

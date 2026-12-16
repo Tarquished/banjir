@@ -8,7 +8,7 @@ function mapLabels(byName, point, lake) {
     'layerMenu',
     'simMarker',
     'overview',
-    'focusInfo'
+    'focusInfo',
   ].map($);
   const priority = [
     'Bandung',
@@ -28,9 +28,9 @@ function mapLabels(byName, point, lake) {
     'Pangandaran',
     'Purwakarta',
     'Majalengka',
-    'Bandung Barat'
+    'Bandung Barat',
   ];
-  const order = [...priority.map(k => 'Kab. ' + k), ...names.filter(k => k.startsWith('Kota'))];
+  const order = [...priority.map((k) => 'Kab. ' + k), ...names.filter((k) => k.startsWith('Kota'))];
   function tag(text, kind) {
     const el = document.createElement('span');
     el.className = kind;
@@ -44,7 +44,7 @@ function mapLabels(byName, point, lake) {
     rank,
     anchor: point(k),
     text: tag(k.replace('Kab. ', ''), 'place'),
-    pin: tag(k, 'placePin')
+    pin: tag(k, 'placePin'),
   }));
   let dirty = true;
   const measure = () => {
@@ -70,7 +70,7 @@ function mapLabels(byName, point, lake) {
         r.left - box.left - 4,
         r.top - box.top - 4,
         r.right - box.left + 4,
-        r.bottom - box.top + 4
+        r.bottom - box.top + 4,
       ]);
     }
     return rects;
@@ -93,7 +93,9 @@ function mapLabels(byName, point, lake) {
       x + half > w - 3 ||
       y < height ||
       y > h - height ||
-      rects.some(([l, t, r, b]) => x + half >= l && x - half <= r && y + height >= t && y - height <= b);
+      rects.some(
+        ([l, t, r, b]) => x + half >= l && x - half <= r && y + height >= t && y - height <= b
+      );
     let count = 0;
     for (const { k, anchor, pin, pinHalf } of entries) {
       if (k !== state.selected) {

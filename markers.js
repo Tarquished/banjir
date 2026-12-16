@@ -16,7 +16,11 @@ function mapRaster(bounds, draw, budget = 1500000) {
     const height = Math.min(h + gap * 2, maxY - minY);
     const left = Math.max(minX, Math.min(-x - gap, maxX - width));
     const top = Math.max(minY, Math.min(-y - gap, maxY - height));
-    const ratio = Math.min(dpr, Math.sqrt(budget / (width * height)), 3072 / Math.max(width, height));
+    const ratio = Math.min(
+      dpr,
+      Math.sqrt(budget / (width * height)),
+      3072 / Math.max(width, height)
+    );
     const pixels = Math.ceil(width * ratio);
     const lines = Math.ceil(height * ratio);
     canvas ??= document.createElement('canvas');
@@ -45,7 +49,7 @@ function mapRaster(bounds, draw, budget = 1500000) {
       minX: left <= minX + 0.01 ? -Infinity : originX,
       minY: top <= minY + 0.01 ? -Infinity : originY,
       maxX: left + width >= maxX - 0.01 ? Infinity : originX + width,
-      maxY: top + height >= maxY - 0.01 ? Infinity : originY + height
+      maxY: top + height >= maxY - 0.01 ? Infinity : originY + height,
     };
     return true;
   }
@@ -70,7 +74,13 @@ function mapRaster(bounds, draw, budget = 1500000) {
     ctx.globalAlpha = opacity;
     if (reusable || rebuild(viewport, key)) {
       const k = scale / cache.scale;
-      ctx.drawImage(canvas, x + cache.left * k, y + cache.top * k, cache.width * k, cache.height * k);
+      ctx.drawImage(
+        canvas,
+        x + cache.left * k,
+        y + cache.top * k,
+        cache.width * k,
+        cache.height * k
+      );
     } else {
       draw(ctx, { left: -x, top: -y, scale, width: w, height: h }, key);
     }
@@ -81,14 +91,14 @@ function mapRaster(bounds, draw, budget = 1500000) {
     reset,
     invalidate: () => {
       cache = null;
-    }
+    },
   };
 }
 
 function markerLayer(points, project, station = false) {
   const bounds = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
   const byYear = new Map();
-  const factor = scale => Math.max(0.5, Math.min(1, scale / 360));
+  const factor = (scale) => Math.max(0.5, Math.min(1, scale / 360));
   const layer = mapRaster(bounds, plot);
   let positions;
 

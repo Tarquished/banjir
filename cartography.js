@@ -1,5 +1,6 @@
 function mapArtwork(shapes, byName) {
-  const makeCanvas = (width, height) => Object.assign(document.createElement('canvas'), { width, height });
+  const makeCanvas = (width, height) =>
+    Object.assign(document.createElement('canvas'), { width, height });
   const coast = makeCanvas(1890, 1380),
     sea = coast.getContext('2d');
   const shore = new Path2D();
@@ -17,7 +18,7 @@ function mapArtwork(shapes, byName) {
     [0.031, tint(ink.sea, ink.normal, 0.22)],
     [0.028, ink.sea],
     [0.01, tint(ink.sea, ink.normal, 0.25)],
-    [0.007, ink.surface]
+    [0.007, ink.surface],
   ]) {
     sea.strokeStyle = color;
     sea.lineWidth = 2 * radius;

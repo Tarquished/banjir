@@ -11,7 +11,12 @@ const palette = `.landscape {
 `;
 function artwork(level) {
   const sunny = level === 'dry' || level === 'light';
-  const forest = (x, y, size, tone) => `<g transform="translate(${x} ${y}) scale(${size})" fill="${tone}">
+  const forest = (
+    x,
+    y,
+    size,
+    tone
+  ) => `<g transform="translate(${x} ${y}) scale(${size})" fill="${tone}">
     <g><path d="M-1 0Q-2 -10 0 -23L1 0Z"/>
     <path d="M0 -16Q-9 -13 -6 -23Q-6 -30 0 -40Q7 -29 7 -22Q7 -16 0 -16Z"/>
     <path d="M0 -17Q-4 -17 -4 -24Q-3 -32 0 -38Z" fill="#f2ffd6" opacity=".23"/>
@@ -103,7 +108,10 @@ async function build() {
           const img = new Image();
           img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
           await img.decode();
-          const canvas = Object.assign(document.createElement('canvas'), { width: 1200, height: 534 });
+          const canvas = Object.assign(document.createElement('canvas'), {
+            width: 1200,
+            height: 534,
+          });
           canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0);
           return canvas.toDataURL('image/webp', 0.93).split(',')[1];
         },
@@ -115,7 +123,7 @@ async function build() {
     await browser.close();
   }
 }
-build().catch(err => {
+build().catch((err) => {
   console.error(err);
   process.exitCode = 1;
 });

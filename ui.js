@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const paths = {
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   backView: 'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',
@@ -29,24 +29,24 @@ const paths = {
   retry: 'M21 4v6h-6m6 0a9 9 0 1 0-1 7',
   info: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 11v5m0-9v.2',
   rain: 'M5 15A4 4 0 1 1 6 7a6 6 0 0 1 11.6 1A4 4 0 0 1 19 16m-9-3-2 5m7-5-3 8',
-  calendar: 'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16'
+  calendar: 'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16',
 };
-const icon = key =>
+const icon = (key) =>
   `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 document
   .querySelectorAll('[data-icon]')
-  .forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
+  .forEach((el) => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
 const num = (v, n = 0) =>
   valid(v)
     ? v.toLocaleString('id-ID', { minimumFractionDigits: n, maximumFractionDigits: n })
     : 'Tidak ada';
-const scoreText = p => (valid(p) ? num(p, 2) : 'Tanpa data');
+const scoreText = (p) => (valid(p) ? num(p, 2) : 'Tanpa data');
 const fmtDate = (date, short = false) =>
   new Date(date + 'T12:00:00+07:00').toLocaleDateString('id-ID', {
     day: 'numeric',
     month: short ? 'short' : 'long',
     year: 'numeric',
-    timeZone: config.zone
+    timeZone: config.zone,
   });
 const months = Array.from({ length: 12 }, (_, i) =>
   new Date(2025, i, 1).toLocaleDateString('id-ID', { month: 'long' })
@@ -63,11 +63,11 @@ const state = {
   dates: daysFrom(todayWIB()),
   selected: null,
   loading: true,
-  sorted: true
+  sorted: true,
 };
 let sim = null;
 const waitingRisk = () => !sim && !state.history && !state.forecastReady;
-const rowFor = k => (sim ? sim.rows[k] : state.forecast[k]?.[state.day]);
+const rowFor = (k) => (sim ? sim.rows[k] : state.forecast[k]?.[state.day]);
 const missingLabel = () => (sim ? 'Data simulasi belum lengkap' : 'Tanpa data');
 
 const irbi = Object.freeze({
@@ -75,18 +75,18 @@ const irbi = Object.freeze({
   year: 2025,
   index: 8.93,
   level: 'Sedang',
-  url: 'https://inarisk.bnpb.go.id/IRBI-2025/files/basic-html/page224.html'
+  url: 'https://inarisk.bnpb.go.id/IRBI-2025/files/basic-html/page224.html',
 });
 function annualIndex() {
   return `<a class="irbiLink" href="${irbi.url}" target="_blank" rel="noopener" aria-label="Indeks risiko banjir Kota Cimahi tahun 2025, 8,93, kelas sedang. Buka sumber BNPB di tab baru">
     <span><b>Risiko banjir ${irbi.year}</b><small>Indeks tahunan BNPB</small></span><strong>${irbi.level} <span>${num(irbi.index, 2)}</span></strong>${icon('external')}</a>`;
 }
-const localName = k => k.replace('Kab. ', 'Kabupaten ');
-const pastCount = k => (state.year < 0 ? G.kabs[k].events : G.kabs[k].per_year[state.year]);
-const score = k => rowFor(k)?.p;
-const value = k => (state.history ? pastCount(k) : score(k));
-const highest = () => Math.max(...names.map(k => value(k) || 0), 1);
-const flag = p => (valid(p) ? `<span class="flag ${statusOf(p)}">${statusOf(p)}</span>` : '');
+const localName = (k) => k.replace('Kab. ', 'Kabupaten ');
+const pastCount = (k) => (state.year < 0 ? G.kabs[k].events : G.kabs[k].per_year[state.year]);
+const score = (k) => rowFor(k)?.p;
+const value = (k) => (state.history ? pastCount(k) : score(k));
+const highest = () => Math.max(...names.map((k) => value(k) || 0), 1);
+const flag = (p) => (valid(p) ? `<span class="flag ${statusOf(p)}">${statusOf(p)}</span>` : '');
 const period = () =>
   sim?.date
     ? fmtDate(sim.date, true)
@@ -95,24 +95,34 @@ const period = () =>
         ? '2020 sampai 2025'
         : String(years[state.year])
       : fmtDate(state.dates[state.day], true);
-const rgb = h =>
+const rgb = (h) =>
   h
     .slice(1)
     .match(/../g)
-    .map(v => parseInt(v, 16));
+    .map((v) => parseInt(v, 16));
 const mix = (a, b, t) => a.map((n, i) => Math.round(n * (1 - t) + b[i] * t));
 const styles = getComputedStyle(document.documentElement);
-const token = key => styles.getPropertyValue('--' + key).trim();
+const token = (key) => styles.getPropertyValue('--' + key).trim();
 const ink = Object.fromEntries(
-  ['paper', 'surface', 'line', 'ink', 'sub', 'normal', 'alert', 'warning', 'sea', 'land', 'accent'].map(
-    key => [key, token(key)]
-  )
+  [
+    'paper',
+    'surface',
+    'line',
+    'ink',
+    'sub',
+    'normal',
+    'alert',
+    'warning',
+    'sea',
+    'land',
+    'accent',
+  ].map((key) => [key, token(key)])
 );
 const tint = (a, b, t) => 'rgb(' + mix(rgb(a), rgb(b), t) + ')';
 const shade = (a, b, t) =>
   '#' +
   mix(rgb(a), rgb(b), t)
-    .map(v => v.toString(16).padStart(2, '0'))
+    .map((v) => v.toString(16).padStart(2, '0'))
     .join('');
 const mapColors = {
   air: shade(ink.sea, ink.normal, 0.14),
@@ -120,15 +130,15 @@ const mapColors = {
   kuning: shade(ink.warning, ink.surface, 0.48),
   jingga: shade(ink.warning, ink.alert, 0.24),
   merah: shade(ink.alert, ink.surface, 0.48),
-  marun: ink.alert
+  marun: ink.alert,
 };
-const annualColors = [0.08, 0.21, 0.38, 0.55, 0.72, 0.92].map(t => shade(ink.sea, ink.normal, t));
+const annualColors = [0.08, 0.21, 0.38, 0.55, 0.72, 0.92].map((t) => shade(ink.sea, ink.normal, t));
 const timings = Object.freeze({
   fast: parseFloat(token('fast')),
   medium: parseFloat(token('medium')),
   outline: parseFloat(token('outline')),
   panel: parseFloat(token('panel')),
-  ease: token('ease')
+  ease: token('ease'),
 });
 function colorAt(v, history = state.history) {
   const c = mapColors;
@@ -138,6 +148,10 @@ function colorAt(v, history = state.history) {
   }
   if (v < config.waspada) return mix(rgb(c.air), rgb(c.laut), v / config.waspada);
   if (v < config.siaga)
-    return mix(rgb(c.kuning), rgb(c.jingga), (v - config.waspada) / (config.siaga - config.waspada));
+    return mix(
+      rgb(c.kuning),
+      rgb(c.jingga),
+      (v - config.waspada) / (config.siaga - config.waspada)
+    );
   return mix(rgb(c.merah), rgb(c.marun), (v - config.siaga) / (1 - config.siaga));
 }

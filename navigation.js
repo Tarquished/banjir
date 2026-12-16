@@ -1,5 +1,7 @@
 const activePage = () =>
-  ['manual', 'model', 'simulasi'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'peta';
+  ['manual', 'model', 'simulasi'].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : 'peta';
 function route() {
   const previous = document.body.dataset.route;
   if (!previous) {
@@ -8,7 +10,7 @@ function route() {
     return;
   }
   if (previous === activePage()) return;
-  const onMap = name => name === 'peta' || name === 'simulasi';
+  const onMap = (name) => name === 'peta' || name === 'simulasi';
   const switchMode = onMap(previous) && onMap(activePage());
   transitions.layout(() => showPage(switchMode), switchMode ? 'simulation' : 'page');
 }
@@ -22,11 +24,14 @@ function showPage(switchMode = false) {
   document.body.dataset.route = requested;
   layers(false);
   if ($('peta').classList.contains('wide')) setWide(false);
-  document.querySelectorAll('main').forEach(m => (m.hidden = m.id !== page));
+  document.querySelectorAll('main').forEach((m) => (m.hidden = m.id !== page));
   document
     .querySelectorAll('nav a')
-    .forEach(a =>
-      a.setAttribute('aria-current', a.hash === '#' + (simulation ? 'simulasi' : page) ? 'page' : 'false')
+    .forEach((a) =>
+      a.setAttribute(
+        'aria-current',
+        a.hash === '#' + (simulation ? 'simulasi' : page) ? 'page' : 'false'
+      )
     );
   if (!simulation && sim) leaveSimulation();
   if (requested === 'simulasi' && !sim) startSimulation();
@@ -49,7 +54,7 @@ function navigate(name) {
   history.pushState(null, '', hash);
   route();
 }
-document.addEventListener('click', event => {
+document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (
     !link ||

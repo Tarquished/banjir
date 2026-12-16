@@ -1,11 +1,11 @@
 const rainPresets = [...document.querySelectorAll('[data-rain]')];
 const compact = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 6 });
-const complete = r => r?.x?.length === M.features.length && r.x.every(valid) && valid(r.p);
+const complete = (r) => r?.x?.length === M.features.length && r.x.every(valid) && valid(r.p);
 const weatherDays = () =>
   state.forecastReady
     ? state.dates
         .map((date, i) => ({ date, i }))
-        .filter(({ i }) => mapNames.some(k => complete(state.forecast[k]?.[i])))
+        .filter(({ i }) => mapNames.some((k) => complete(state.forecast[k]?.[i])))
     : [];
 let rainFrame = 0;
 const layerToggles = ['showNames', 'showEvents', 'showStations'];
@@ -14,10 +14,12 @@ function snapshot() {
   return {
     mode: { history, year, day, selected, sorted },
     camera: atlas.snapshot(),
-    layers: layerToggles.map(id => $(id).checked),
+    layers: layerToggles.map((id) => $(id).checked),
     listScroll: $('list').scrollTop,
     detailScroll: $('detail').scrollTop,
-    open: [...$('detail').querySelectorAll('details[open]:not(.closing)')].map(el => el.className)
+    open: [...$('detail').querySelectorAll('details[open]:not(.closing)')].map(
+      (el) => el.className
+    ),
   };
 }
 function startSimulation() {
@@ -28,12 +30,13 @@ function startSimulation() {
     before: snapshot(),
     one: !!state.selected,
     day: state.history ? config.today : state.day,
-    rain: null
+    rain: null,
   };
   state.history = false;
   loadReference();
   render(true);
-  if (document.activeElement?.matches(':focus-visible')) $('rainTab').focus({ preventScroll: true });
+  if (document.activeElement?.matches(':focus-visible'))
+    $('rainTab').focus({ preventScroll: true });
 }
 function leaveSimulation() {
   if (!sim) return;
@@ -57,12 +60,12 @@ function leaveSimulation() {
 function loadReference() {
   sim.base = {};
   const days = weatherDays();
-  if (!days.some(d => d.i === sim.day)) {
+  if (!days.some((d) => d.i === sim.day)) {
     sim.day =
-      days.slice().sort((a, b) => Math.abs(a.i - config.today) - Math.abs(b.i - config.today))[0]?.i ??
-      config.today;
+      days.slice().sort((a, b) => Math.abs(a.i - config.today) - Math.abs(b.i - config.today))[0]
+        ?.i ?? config.today;
   }
-  sim.date = days.find(d => d.i === sim.day)?.date ?? null;
+  sim.date = days.find((d) => d.i === sim.day)?.date ?? null;
   if (sim.date)
     for (const k of mapNames) {
       const r = state.forecast[k]?.[sim.day];
@@ -109,7 +112,11 @@ function simulationContext() {
   $('rainControls').hidden = !ready;
   $('rainEmpty').hidden = ready;
   $('rainEmpty').querySelector('b').textContent =
-    state.loading && !n ? 'Memuat cuaca' : one && !k ? 'Pilih satu wilayah' : 'Data cuaca belum lengkap';
+    state.loading && !n
+      ? 'Memuat cuaca'
+      : one && !k
+        ? 'Pilih satu wilayah'
+        : 'Data cuaca belum lengkap';
   $('emptyNote').textContent = n
     ? one && k
       ? 'Coba tanggal lain atau pilih Input manual.'
@@ -145,7 +152,9 @@ function syncRain(keepNumber = false) {
     'aria-valuetext',
     valid(v) ? num(v, 1) + ' mm per hari' : 'Berbeda tiap wilayah, pilih jumlah hujan'
   );
-  rainPresets.forEach(b => b.setAttribute('aria-pressed', manual && +b.dataset.rain === sim.rain));
+  rainPresets.forEach((b) =>
+    b.setAttribute('aria-pressed', manual && +b.dataset.rain === sim.rain)
+  );
 }
 function renderSimSummary() {
   const n = Object.keys(sim.rows).length;
@@ -158,7 +167,9 @@ function renderSimSummary() {
     : '';
   const parts = Object.entries(counts);
   $('simDistribution').innerHTML = n
-    ? parts.map(([key, count]) => `<i class="${key}" style="width:${(100 * count) / n}%"></i>`).join('')
+    ? parts
+        .map(([key, count]) => `<i class="${key}" style="width:${(100 * count) / n}%"></i>`)
+        .join('')
     : '';
   $('simDistribution').hidden = $('counts').hidden = !n;
   const msg = !n
@@ -254,11 +265,11 @@ function commitOrder() {
     return;
   }
   const list = $('list'),
-    nodes = new Map([...list.children].map(b => [b.dataset.k, b]));
+    nodes = new Map([...list.children].map((b) => [b.dataset.k, b]));
   const order = rankedRegions();
   if (order.some((k, i) => list.children[i].dataset.k !== k)) {
     const focus = list.contains(document.activeElement) ? document.activeElement : null;
-    list.replaceChildren(...order.map(k => nodes.get(k)));
+    list.replaceChildren(...order.map((k) => nodes.get(k)));
     if (focus) focus.focus({ preventScroll: true });
   }
 }
@@ -300,23 +311,23 @@ $('manualTab').onclick = () => navigate('manual');
 $('exitTop').onclick = $('exitSim').onclick = () => navigate('peta');
 $('allRain').onclick = () => setScope(false);
 $('oneRain').onclick = () => setScope(true);
-$('rainDate').onchange = e => {
+$('rainDate').onchange = (e) => {
   if (rainFrame) flushRain();
   sim.day = +e.target.value;
   loadReference();
   render();
 };
-$('rainSlider').oninput = e => enterRain(e.target.valueAsNumber);
-$('rainSlider').onkeydown = e => {
+$('rainSlider').oninput = (e) => enterRain(e.target.valueAsNumber);
+$('rainSlider').onkeydown = (e) => {
   if (e.key === 'Home' && e.target.classList.contains('pending')) enterRain(0);
 };
-$('rainSlider').onclick = e => {
+$('rainSlider').onclick = (e) => {
   if (e.target.classList.contains('pending') && e.detail) enterRain(e.target.valueAsNumber);
 };
 $('rainSlider').onchange = $('rainNumber').onchange = commitOrder;
-$('rainNumber').oninput = e => enterRain(e.target.valueAsNumber, true);
+$('rainNumber').oninput = (e) => enterRain(e.target.valueAsNumber, true);
 rainPresets.forEach(
-  b =>
+  (b) =>
     (b.onclick = () => {
       enterRain(+b.dataset.rain);
       commitOrder();

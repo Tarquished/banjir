@@ -5,7 +5,7 @@ function detailIcon(name) {
     bars: 'M3 20h18M5 16V9h3v7M11 16V4h3v12M17 16v-5h3v5',
     math: 'M4 7h7M7.5 3.5v7M15 7h6M5 15l5 5M10 15l-5 5M15 16h6M15 19h6',
     hill: 'M2 19l9-15 6 10 2-3 4 8H2M8 9l2 1 2-1 2 1',
-    soil: 'M12 2c-1 2-4.5 5.2-4.5 8a4.5 4.5 0 0 0 9 0c0-2.8-3.5-6-4.5-8zM3 18h18M6 21h3m3 0h6'
+    soil: 'M12 2c-1 2-4.5 5.2-4.5 8a4.5 4.5 0 0 0 9 0c0-2.8-3.5-6-4.5-8zM3 18h18M6 21h3m3 0h6',
   };
   return drawing[name]
     ? `<svg class="icon" viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" aria-hidden="true"><path d="${drawing[name]}"/></svg>`
@@ -43,7 +43,7 @@ function inputDetails(k, r) {
     days = daysFrom(date),
     max = Math.max(1, ...x.slice(0, 4));
   const rain = [3, 2, 1, 0]
-    .map(j => {
+    .map((j) => {
       const iso = days[config.today - j];
       return `<div class="rainDay${j === 0 ? ' chosen' : ''}"><dt><time datetime="${iso}">${shortDay(iso)}</time></dt>
       <dd data-input="${j}"><span>${num(x[j], 1)}</span><i aria-hidden="true" style="--amount:${(100 * x[j]) / max}%"></i></dd></div>`;
@@ -98,7 +98,7 @@ function riskExplanation(k, r) {
     'Total 30 hari',
     'Kelembapan tanah',
     k === cimahi ? 'Elevasi stasiun Cimahi' : 'Elevasi rata-rata stasiun',
-    'Bulan'
+    'Bulan',
   ];
   const range =
     name === 'Normal'
@@ -135,7 +135,7 @@ function bindFolds(root) {
     while (heading.nextSibling) body.append(heading.nextSibling);
     panel.append(body);
     let motion = null;
-    heading.addEventListener('click', event => {
+    heading.addEventListener('click', (event) => {
       event.preventDefault();
       const expanding = !panel.open || panel.classList.contains('closing');
       const from = panel.open ? body.getBoundingClientRect().height : 0;
@@ -147,7 +147,7 @@ function bindFolds(root) {
       const duration = Math.min(480, 250 + height * 0.28);
       motion = body.animate([{ height: from + 'px' }, { height: to + 'px' }], {
         duration: expanding ? duration : duration * 0.8,
-        easing: timings.ease
+        easing: timings.ease,
       });
       motion.onfinish = () => {
         panel.open = expanding;

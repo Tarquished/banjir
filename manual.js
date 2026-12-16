@@ -40,7 +40,7 @@ function manualForm() {
     <div id="inputs">
       <button id="jumpResult" type="button" aria-label="Peluang banjir"><span>Peluang banjir</span><b></b>${icon('right')}</button>
       <div class="pair areaFields">
-        <label>Wilayah<select id="kab">${names.map(k => `<option>${k}</option>`).join('')}</select></label>
+        <label>Wilayah<select id="kab">${names.map((k) => `<option>${k}</option>`).join('')}</select></label>
         <label>Bulan<select id="bulan">${months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></label>
       </div>
       <div class="sourceLine"><span id="inputSource"></span><button id="useWeather">${icon('retry')}Gunakan cuaca</button></div>
@@ -87,13 +87,13 @@ function manualForm() {
 $('manual').innerHTML = manualForm();
 bindFolds($('manual'));
 const tracks = [...document.querySelectorAll('.track input')];
-const fieldValues = () => fields.map(id => $(id).valueAsNumber);
+const fieldValues = () => fields.map((id) => $(id).valueAsNumber);
 let limit = 150,
   manualEdited = false,
   sourceLabel = '',
   priorDaily = null;
 const referenceDate = () => sim?.day ?? (state.history ? config.today : state.day);
-const availableWeather = k => state.forecast[k]?.[referenceDate()];
+const availableWeather = (k) => state.forecast[k]?.[referenceDate()];
 
 function fillManual(k, values, source) {
   $('kab').value = k;
@@ -130,7 +130,7 @@ function prepareManual() {
         akum_7: 0,
         akum_30: 0,
         kelembapan_tanah: I.sm_median,
-        bulan: +todayWIB().slice(5, 7)
+        bulan: +todayWIB().slice(5, 7),
       },
       'Mulai dari nol'
     );
@@ -142,7 +142,7 @@ function updateWeatherButton() {
   if (complete(row)) $('useWeather').title = 'Gunakan cuaca ' + fmtDate(row.date, true);
 }
 function validateManual(x) {
-  const missing = x.findIndex(v => !valid(v) || v < 0);
+  const missing = x.findIndex((v) => !valid(v) || v < 0);
   if (missing !== -1) return [missing, 'Isi semua kolom dengan angka nol atau positif.'];
   if (x[6] < 0.03 || x[6] > 0.55) return [6, 'Kelembapan tanah harus antara 0,03 dan 0,55 m³/m³.'];
   const daily = sum(x.slice(0, 4));
@@ -153,7 +153,7 @@ function validateManual(x) {
 }
 function adjustTotals(x, target) {
   const daily = x.slice(0, 4);
-  if (!daily.every(v => valid(v) && v >= 0)) return;
+  if (!daily.every((v) => valid(v) && v >= 0)) return;
   const total = sum(daily);
   if (priorDaily !== null && fields.slice(0, 4).includes(target?.id)) {
     const delta = total - priorDaily;
@@ -209,20 +209,22 @@ function renderManual(k, x, error) {
     ['Elevasi stasiun', num(vector[8], 1) + ' m'],
     ['Bulan', months[vector[9] - 1]],
     ['Ambang Waspada', num(config.waspada, 3)],
-    ['Ambang Siaga', num(config.siaga, 4)]
+    ['Ambang Siaga', num(config.siaga, 4)],
   ];
-  $('manualBreakdown').innerHTML = rows.map(([name, v]) => `<dt>${name}</dt><dd>${v}</dd>`).join('');
+  $('manualBreakdown').innerHTML = rows
+    .map(([name, v]) => `<dt>${name}</dt><dd>${v}</dd>`)
+    .join('');
 }
 function updateManual(target) {
   const x = fieldValues();
   adjustTotals(x, target);
-  if (!target || !tracks.some(track => track.matches(':active')))
+  if (!target || !tracks.some((track) => track.matches(':active')))
     limit = Math.max(
       150,
       ...x
         .slice(0, 4)
         .filter(valid)
-        .map(v => Math.ceil(v / 50) * 50)
+        .map((v) => Math.ceil(v / 50) * 50)
     );
   for (const track of tracks) {
     const value = $(track.dataset.for).valueAsNumber;
@@ -233,7 +235,8 @@ function updateManual(target) {
   }
   $('soil').value = valid(x[6]) ? x[6] : I.sm_median;
   $('soil').style.setProperty('--rain', ((+$('soil').value - 0.03) / 0.52) * 100 + '%');
-  $('soilPct').textContent = valid(x[6]) && x[6] >= 0.03 && x[6] <= 0.55 ? num(x[6] * 100, 1) + '%' : '';
+  $('soilPct').textContent =
+    valid(x[6]) && x[6] >= 0.03 && x[6] <= 0.55 ? num(x[6] * 100, 1) + '%' : '';
   $('soil').setAttribute('aria-valuetext', $('soilPct').textContent);
   const [index, error] = validateManual(x);
   fields.forEach((key, i) => {
@@ -247,7 +250,7 @@ function updateManual(target) {
   updateWeatherButton();
   renderManual($('kab').value, x, error);
 }
-$('inputs').oninput = e => {
+$('inputs').oninput = (e) => {
   const target = e.target;
   if (target.id === 'kab' && !manualEdited && useWeather(target.value)) return;
   manualEdited = true;
@@ -261,7 +264,7 @@ $('inputs').oninput = e => {
 $('useWeather').onclick = () => {
   useWeather($('kab').value);
 };
-$('examples').onclick = e => {
+$('examples').onclick = (e) => {
   const button = e.target.closest('button');
   if (!button) return;
   const data = I.examples[+button.dataset.example];

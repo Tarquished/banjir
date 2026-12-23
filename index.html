@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Peta Risiko Banjir Jawa Barat</title>
+  <title>FloodCast</title>
+  <meta name="application-name" content="FloodCast">
+  <meta property="og:title" content="FloodCast">
   <meta name="description" content="Lihat perkiraan risiko banjir hari ini dan dua hari ke depan. Pilih kota atau kabupaten di Jawa Barat untuk melihat trennya.">
   <link rel="preload" as="image" href="dry.webp" fetchpriority="low">
   <link rel="preload" as="image" href="light.webp" fetchpriority="low">
@@ -11,13 +13,14 @@
   <link rel="preload" as="image" href="heavy.webp" fetchpriority="low">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="tokens.css?v=1e955c9c">
-  <link rel="stylesheet" href="base.css?v=b878804a">
+  <link rel="stylesheet" href="base.css?v=e36768b0">
   <link rel="stylesheet" href="peta.css?v=489617f2">
   <link rel="stylesheet" href="simulasi.css?v=337abe43">
   <link rel="stylesheet" href="metode.css?v=a4a2038c">
 </head>
 <body>
 <header>
+  <a class="brand" href="#peta" aria-label="FloodCast, buka peta">Flood<span>Cast</span></a>
   <nav aria-label="Menu utama" id="nav">
     <a href="#peta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15m6-12v15"/></svg>Peta</a>
     <a href="#simulasi" id="scenario"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Simulasi</a>

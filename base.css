@@ -77,9 +77,17 @@ thead th:first-child { padding-left: 5px }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 .icon, nav svg { width: 20px; height: 20px; flex: none }
 header {
-  display: flex; justify-content: center; min-height: var(--header);
+  display: grid; grid-template-columns: 1fr auto 1fr; min-height: var(--header);
   border-bottom: 1px solid var(--line); background: var(--surface)
 }
+.brand {
+  justify-self: start; align-self: center; margin-inline-start: var(--gutter);
+  color: var(--ink); font-size: 21px; font-weight: 700; line-height: 44px;
+  letter-spacing: -.045em; text-decoration: none; border-radius: 6px;
+  transition: color var(--fast) var(--ease), scale var(--medium) var(--ease)
+}
+.brand span, .brand:hover { color: var(--accent) }
+.brand:active { scale: .97 }
 nav, .manualNav { display: flex; gap: clamp(14px, 2vw, 32px) }
 nav { position: relative; align-items: center; gap: 0 }
 nav a { width: clamp(100px, 8.5vw, 122px); gap: 7px; color: #3a5666; font-size: 15px; font-weight: 500 }
@@ -122,6 +130,7 @@ nav a[aria-current=page] svg { transform: translateY(-1px) }
   html:not(.split) { scroll-padding-block: 52px calc(var(--dock) + 6px) }
   html:not(.split) body { padding-bottom: var(--dock) }
   html:not(.split) header { min-height: 0; padding-top: env(safe-area-inset-top); border: 0 }
+  html:not(.split) .brand { grid-column: 2; margin: 0; font-size: 19px }
   html:not(.split) nav {
     position: fixed; z-index: 20; bottom: 0; inset-inline: 0; background: var(--surface);
     height: var(--dock); padding-bottom: env(safe-area-inset-bottom); gap: 0; border-top: 1px solid var(--line)
@@ -134,6 +143,14 @@ nav a[aria-current=page] svg { transform: translateY(-1px) }
 }
 .split header { min-height: 46px; font-size: var(--label) }
 .split nav a { width: min(32vw,114px) }
+@media (max-width: 580px) {
+  .split header { grid-template-columns: auto 1fr; padding-inline-end: 6px }
+  .split .brand { font-size: 17px; margin-inline: 10px }
+  .split nav a { flex: 1; min-width: 0; width: auto; font-size: 13px; padding: 0; gap: 4px }
+}
+@media (max-width: 410px) {
+  .split nav svg { display: none }
+}
 @media (pointer:coarse) {
   button, nav a { min-width: 44px }
 }
